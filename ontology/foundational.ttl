@@ -1,31 +1,56 @@
 @prefix fo31: <https://hiltonroscoe.com/ns/gufo/xpath-functions#> .
 @prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 
 # Board IRI https://hiltonroscoe.com/ns/gufo/xpath-functions# , prefix fo31.
-# Scaffold. No domain class is declared.
-# Imports, before any domain axiom: gUFO and markup.
+# Confirmed before any domain class. Domain classes are in library.ttl.
+#
+# Reference rows, before any domain axiom.
+# gUFO http://purl.org/nemo/gufo# is imported.
+# markup https://hiltonroscoe.com/ns/gufo/markup# is imported.
 # markup:alignsWith stays declared in markup.
+# XPath 3.1 https://hiltonroscoe.com/ns/gufo/xpath31# is imported.
+# The cited edition and the modeled edition are both
+# XML Path Language (XPath) 3.1, 21 March 2017.
+# A call, a dynamic context, a focus, and a dynamic error stay there.
+# XDM 3.1 https://hiltonroscoe.com/ns/gufo/xdm# is imported.
+# The cited edition and the modeled edition are both
+# XQuery and XPath Data Model (XDM) 3.1, 21 March 2017.
+# A function item is xdm:FunctionItem. This ontology does not redeclare it.
+# XDM 3.0 is an earlier edition and is not this import.
+# Datatype values stay in the values module reached through that closure.
+# This spine does not import the values module and does not redeclare a value.
+# XML 1.0 and XML 1.1 are both cited. Neither is imported.
+# XPath 1.0 is cited and is not imported. Its function result is a node-set,
+# a boolean, a number, or a string, which is false of a signature here.
+# Namespaces in XML is not imported. An expanded name stays xdm:ExpandedQName.
+# Serialization is not imported. The output namespace declares no function here.
+# This spine does not import its own IRI.
 
 <https://hiltonroscoe.com/ns/gufo/xpath-functions#> a owl:Ontology ;
     owl:imports <http://purl.org/nemo/gufo#> ,
-                <https://hiltonroscoe.com/ns/gufo/markup#> ;
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <https://hiltonroscoe.com/ns/gufo/xpath31#> ,
+                <https://hiltonroscoe.com/ns/gufo/xdm#> ;
     dc:title "gUFO Functions and Operators 3.1 spine"@en ;
     rdfs:comment """
         Spine of XPath and XQuery Functions and Operators 3.1,
         W3C Recommendation 21 March 2017.
-        gUFO and markup are imported.
+        gUFO, markup, XPath 3.1, and XDM 3.1 are imported.
         No domain class is declared in this file.
         fo31:specQuote is declared for local fidelity checks and must stay unused.
         Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber.
+        This module does not import the coverage vocabulary.
     """@en .
 
 fo31:specQuote a owl:AnnotationProperty ;
     rdfs:label "specification quotation"@en ;
     rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
 
-# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# Shared annotation properties. Declared here so the merged ontology is OWL 2 DL.
 # This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+skos:definition a owl:AnnotationProperty .
 cov:clauseNumber a owl:AnnotationProperty .

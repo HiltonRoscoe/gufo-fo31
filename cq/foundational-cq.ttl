@@ -1,13 +1,19 @@
 @prefix fo31: <https://hiltonroscoe.com/ns/gufo/xpath-functions#> .
+@prefix xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#> .
+@prefix xdm: <https://hiltonroscoe.com/ns/gufo/xdm#> .
+@prefix xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
 @prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 
 # The gate executes this file. A negative is cq:form inconsistency or disjoint.
+# A negative entailment, including an expected count of 0, fails the gate.
 <https://hiltonroscoe.com/ns/gufo/xpath-functions#foundational-cq> a owl:Ontology ;
     dc:title "gUFO Functions and Operators 3.1 competency questions"@en ;
-    rdfs:comment "Scaffold. The spine imports gUFO and markup. No domain class is declared."@en .
+    rdfs:comment "The spine imports gUFO, markup, XPath 3.1, and XDM. A user-callable signature is a function item. An operator signature is not. fn:deep-equal is a signature, and its comparison is not an axiom."@en .
 
 <https://hiltonroscoe.com/ns/gufo/xpath-functions#cq-imports-gufo> a cq:Question ;
     cq:id "imports-gufo" ;
@@ -27,4 +33,161 @@
     cq:sparql """
         PREFIX owl: <http://www.w3.org/2002/07/owl#>
         ASK { <https://hiltonroscoe.com/ns/gufo/xpath-functions#> owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xpath-functions#cq-imports-xpath31> a cq:Question ;
+    cq:id "imports-xpath31" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xpath-functions#> owl:imports <https://hiltonroscoe.com/ns/gufo/xpath31#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xpath-functions#cq-imports-xdm> a cq:Question ;
+    cq:id "imports-xdm" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xpath-functions#> owl:imports <https://hiltonroscoe.com/ns/gufo/xdm#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xpath-functions#cq-abs-is-function-item> a cq:Question ;
+    cq:id "abs-is-function-item" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX fo31: <https://hiltonroscoe.com/ns/gufo/xpath-functions#>
+        PREFIX xdm: <https://hiltonroscoe.com/ns/gufo/xdm#>
+        ASK { fo31:fnAbs a fo31:FunctionSignature , xdm:FunctionItem }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xpath-functions#cq-operator-not-function-item> a cq:Question ;
+    cq:id "operator-not-function-item" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX fo31: <https://hiltonroscoe.com/ns/gufo/xpath-functions#>
+        PREFIX xdm: <https://hiltonroscoe.com/ns/gufo/xdm#>
+        ASK {
+            fo31:opNumericAdd a fo31:OperatorSignature , fo31:Signature .
+            FILTER NOT EXISTS { fo31:opNumericAdd a xdm:FunctionItem }
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xpath-functions#cq-library-defines> a cq:Question ;
+    cq:id "library-defines-abs" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX fo31: <https://hiltonroscoe.com/ns/gufo/xpath-functions#>
+        ASK { fo31:functionLibrary fo31:definesSignature fo31:fnAbs }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xpath-functions#cq-call> a cq:Question ;
+    cq:id "call-uses-xpath-function-call" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX fo31: <https://hiltonroscoe.com/ns/gufo/xpath-functions#>
+        PREFIX xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#>
+        ASK { fo31:sampleCall a xpath31:FunctionCall ; xpath31:hasFunction fo31:fnAbs }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xpath-functions#cq-deep-equal> a cq:Question ;
+    cq:id "deep-equal-is-a-signature" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX fo31: <https://hiltonroscoe.com/ns/gufo/xpath-functions#>
+        ASK { fo31:fnDeepEqual a fo31:SequenceFunction , fo31:FunctionSignature }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xpath-functions#cq-application> a cq:Question ;
+    cq:id "application-is-an-event" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX fo31: <https://hiltonroscoe.com/ns/gufo/xpath-functions#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { fo31:sampleApplication a fo31:FunctionApplication , gufo:Event ; fo31:applies fo31:fnAbs }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xpath-functions#cq-failure> a cq:Question ;
+    cq:id "failure-is-a-dynamic-error" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX fo31: <https://hiltonroscoe.com/ns/gufo/xpath-functions#>
+        PREFIX xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#>
+        ASK { fo31:sampleFailure a fo31:FunctionFailure , xpath31:DynamicError }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xpath-functions#cq-aligns> a cq:Question ;
+    cq:id "library-aligns-with-xpath10" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX fo31: <https://hiltonroscoe.com/ns/gufo/xpath-functions#>
+        PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { fo31:FunctionAndOperatorLibrary markup:alignsWith xpath:FunctionLibrary }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xpath-functions#cq-signature-node> a cq:Question ;
+    cq:id "signature-disjoint-node" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left fo31:FunctionSignature ;
+    cq:right xdm:Node .
+
+<https://hiltonroscoe.com/ns/gufo/xpath-functions#cq-operator-function> a cq:Question ;
+    cq:id "operator-disjoint-function" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left fo31:OperatorSignature ;
+    cq:right fo31:FunctionSignature .
+
+<https://hiltonroscoe.com/ns/gufo/xpath-functions#cq-application-signature> a cq:Question ;
+    cq:id "application-disjoint-signature" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left fo31:FunctionApplication ;
+    cq:right fo31:FunctionSignature .
+
+<https://hiltonroscoe.com/ns/gufo/xpath-functions#cq-probe-node> a cq:Question ;
+    cq:id "probe-signature-not-node" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix fo31: <https://hiltonroscoe.com/ns/gufo/xpath-functions#> .
+        @prefix xdm: <https://hiltonroscoe.com/ns/gufo/xdm#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/xpath-functions#probe-node> a owl:Ontology .
+        fo31:fnAbs a xdm:ElementNode .
+        xdm:ElementNode rdfs:subClassOf xdm:Node .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xpath-functions#cq-probe-operator> a cq:Question ;
+    cq:id "probe-operator-not-function" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix fo31: <https://hiltonroscoe.com/ns/gufo/xpath-functions#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/xpath-functions#probe-operator> a owl:Ontology .
+        fo31:OperatorSignature rdfs:subClassOf fo31:FunctionSignature .
         """ .

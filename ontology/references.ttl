@@ -1,0 +1,226 @@
+@prefix fo31: <https://hiltonroscoe.com/ns/gufo/xpath-functions#> .
+@prefix xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#> .
+@prefix xdm: <https://hiltonroscoe.com/ns/gufo/xdm#> .
+@prefix xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+
+<https://hiltonroscoe.com/ns/gufo/xpath-functions#references> a owl:Ontology ;
+    dc:title "gUFO Functions and Operators 3.1 references"@en ;
+    rdfs:comment "Citation records for the recommendation of 21 March 2017. Not part of the reasoned ontology. This module does not import a modeled ontology."@en .
+
+fo31:ref-functions-31 a cit:Citation ;
+    cit:citedEdition "XPath and XQuery Functions and Operators 3.1, 21 March 2017" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xpath-functions#> ;
+    cit:modeledEdition "XPath and XQuery Functions and Operators 3.1, 21 March 2017" ;
+    rdfs:label "functions and operators 3.1"@en ;
+    rdfs:comment "This ontology. Signatures are individuals. Bodies, operator tables, and IEEE 754 edge cases are not axioms."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xpath-functions#> cit:modeledEdition "XPath and XQuery Functions and Operators 3.1, 21 March 2017" .
+
+fo31:ref-charmod a cit:Citation ;
+    cit:citedEdition "Character Model for the World Wide Web 1.0: Fundamentals" ;
+    rdfs:label "Character Model for the World Wide Web 1.0: Fundamentals"@en ;
+    rdfs:comment "Cited by the recommendation of 21 March 2017. This ontology does not model that document."@en .
+
+fo31:ref-html5 a cit:Citation ;
+    cit:citedEdition "HTML5: A vocabulary and associated APIs for HTML and XHTML" ;
+    rdfs:label "HTML5: A vocabulary and associated APIs for HTML and XHTML"@en ;
+    rdfs:comment "Cited by the recommendation of 21 March 2017. This ontology does not model that document."@en .
+
+fo31:ref-olson a cit:Citation ;
+    cit:citedEdition "IANA Timezone Database" ;
+    rdfs:label "IANA Timezone Database"@en ;
+    rdfs:comment "Cited by the recommendation of 21 March 2017. This ontology does not model that document."@en .
+
+fo31:ref-ieee754-2008 a cit:Citation ;
+    cit:citedEdition "IEEE 754-2008" ;
+    rdfs:label "IEEE 754-2008"@en ;
+    rdfs:comment "Cited for numeric edge cases. Those edge cases are not axioms of a signature."@en .
+
+fo31:ref-ISO3166 a cit:Citation ;
+    cit:citedEdition "ISO 3166-1" ;
+    rdfs:label "ISO 3166-1"@en ;
+    rdfs:comment "Cited by the recommendation of 21 March 2017. This ontology does not model that document."@en .
+
+fo31:ref-ISO8601 a cit:Citation ;
+    cit:citedEdition "ISO 8601" ;
+    rdfs:label "ISO 8601"@en ;
+    rdfs:comment "Cited for a value space or a numeric format. The value space is not axiomatized, and no datatype class is declared here."@en .
+
+fo31:ref-ISO10967 a cit:Citation ;
+    cit:citedEdition "ISO 10967" ;
+    rdfs:label "ISO 10967"@en ;
+    rdfs:comment "Cited for a value space or a numeric format. The value space is not axiomatized, and no datatype class is declared here."@en .
+
+fo31:ref-ISO15924 a cit:Citation ;
+    cit:citedEdition "ISO 15924" ;
+    rdfs:label "ISO 15924"@en ;
+    rdfs:comment "Cited by the recommendation of 21 March 2017. This ontology does not model that document."@en .
+
+fo31:ref-ISO15924_register a cit:Citation ;
+    cit:citedEdition "ISO 15924 Register" ;
+    rdfs:label "ISO 15924 Register"@en ;
+    rdfs:comment "Cited by the recommendation of 21 March 2017. This ontology does not model that document."@en .
+
+fo31:ref-LEIRI a cit:Citation ;
+    cit:citedEdition "Legacy extended IRIs for XML resource identification" ;
+    rdfs:label "Legacy extended IRIs for XML resource identification"@en ;
+    rdfs:comment "Cited by the recommendation of 21 March 2017. This ontology does not model that document."@en .
+
+fo31:ref-rfc2376 a cit:Citation ;
+    cit:citedEdition "RFC 2376" ;
+    rdfs:label "RFC 2376"@en ;
+    rdfs:comment "Cited by the recommendation of 21 March 2017. This ontology does not model that document."@en .
+
+fo31:ref-rfc3986 a cit:Citation ;
+    cit:citedEdition "RFC 3986" ;
+    rdfs:label "RFC 3986"@en ;
+    rdfs:comment "Cited by the recommendation of 21 March 2017. This ontology does not model that document."@en .
+
+fo31:ref-rfc3987 a cit:Citation ;
+    cit:citedEdition "RFC 3987" ;
+    rdfs:label "RFC 3987"@en ;
+    rdfs:comment "Cited by the recommendation of 21 March 2017. This ontology does not model that document."@en .
+
+fo31:ref-rfc7159 a cit:Citation ;
+    cit:citedEdition "RFC 7159" ;
+    rdfs:label "RFC 7159"@en ;
+    rdfs:comment "Cited by the recommendation of 21 March 2017. This ontology does not model that document."@en .
+
+fo31:ref-rfc7303 a cit:Citation ;
+    cit:citedEdition "RFC 7303" ;
+    rdfs:label "RFC 7303"@en ;
+    rdfs:comment "Cited by the recommendation of 21 March 2017. This ontology does not model that document."@en .
+
+fo31:ref-UNICODE-TR15 a cit:Citation ;
+    cit:citedEdition "UAX #15" ;
+    rdfs:label "UAX #15"@en ;
+    rdfs:comment "Cited by the recommendation of 21 March 2017. This ontology does not model that document."@en .
+
+fo31:ref-Unicode a cit:Citation ;
+    cit:citedEdition "The Unicode Standard" ;
+    rdfs:label "The Unicode Standard"@en ;
+    rdfs:comment "Cited by the recommendation of 21 March 2017. This ontology does not model that document."@en .
+
+fo31:ref-UNICODE-TR10 a cit:Citation ;
+    cit:citedEdition "UTS #10" ;
+    rdfs:label "UTS #10"@en ;
+    rdfs:comment "Cited for a collation algorithm. The algorithm is not an axiom. A Unicode collation is fo31:UnicodeCollation."@en .
+
+fo31:ref-UNICODE-TR35 a cit:Citation ;
+    cit:citedEdition "UTS #35" ;
+    rdfs:label "UTS #35"@en ;
+    rdfs:comment "Cited by the recommendation of 21 March 2017. This ontology does not model that document."@en .
+
+fo31:ref-xml a cit:Citation ;
+    cit:citedEdition "Extensible Markup Language (XML) 1.0 (Fifth Edition), 26 November 2008" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> ;
+    cit:modeledEdition "XML 1.0 Fifth Edition, 26 November 2008" ;
+    rdfs:label "Extensible Markup Language (XML) 1.0 (Fifth Edition)"@en ;
+    rdfs:comment "Not imported. XML 1.1 is also a normative entry, and this library declares no element."@en .
+
+fo31:ref-xml11 a cit:Citation ;
+    cit:citedEdition "Extensible Markup Language (XML) 1.1 (Second Edition), 16 August 2006" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml11#> ;
+    cit:modeledEdition "XML 1.1 (Second Edition), 16 August 2006" ;
+    rdfs:label "Extensible Markup Language (XML) 1.1 Recommendation"@en ;
+    rdfs:comment "Not imported. XML 1.0 is also a normative entry, and this library declares no element."@en .
+
+fo31:ref-xpath a cit:Citation ;
+    cit:citedEdition "XML Path Language (XPath) Version 1.0, 16 November 1999" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xpath10#> ;
+    cit:modeledEdition "XPath 1.0, 16 November 1999" ;
+    rdfs:label "XML Path Language (XPath) Version 1.0"@en ;
+    rdfs:comment "Not imported. A function there yields a node-set, a boolean, a number, or a string. A signature here yields an XDM sequence. The link is markup:alignsWith, not a subclass."@en .
+
+fo31:ref-xpath-31 a cit:Citation ;
+    cit:citedEdition "XML Path Language (XPath) 3.1, 21 March 2017" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xpath31#> ;
+    cit:modeledEdition "XML Path Language (XPath) 3.1, 21 March 2017" ;
+    rdfs:label "XML Path Language (XPath) 3.1"@en ;
+    rdfs:comment "Imported. A call, a dynamic context, a focus, and a dynamic error stay in that ontology. This module does not redeclare them."@en .
+
+fo31:ref-xslt10 a cit:Citation ;
+    cit:citedEdition "XSL Transformations (XSLT) Version 1.0, 16 November 1999" ;
+    rdfs:label "XSL Transformations (XSLT) Version 1.0"@en ;
+    rdfs:comment "Cited only. This library does not declare a stylesheet class."@en .
+
+fo31:ref-xslt20 a cit:Citation ;
+    cit:citedEdition "XSL Transformations (XSLT) Version 2.0 (Second Edition), 23 January 2007" ;
+    rdfs:label "XSL Transformations (XSLT) Version 2.0"@en ;
+    rdfs:comment "Cited only. This library does not declare a stylesheet class."@en .
+
+fo31:ref-xslt-30 a cit:Citation ;
+    cit:citedEdition "XSL Transformations (XSLT) Version 3.0, 7 February 2017" ;
+    rdfs:label "XSL Transformations (XSLT) Version 3.0"@en ;
+    rdfs:comment "The bibliography of this recommendation cites the 7 February 2017 Candidate Recommendation. This library does not declare a stylesheet class."@en .
+
+fo31:ref-xpath-datamodel-30 a cit:Citation ;
+    cit:citedEdition "XQuery and XPath Data Model (XDM) 3.0, 8 April 2014" ;
+    rdfs:label "XQuery and XPath Data Model (XDM) 3.0"@en ;
+    rdfs:comment "An earlier edition of the data model. The imported ontology is the 21 March 2017 edition. This record does not point at that ontology."@en .
+
+fo31:ref-xpath-datamodel-31 a cit:Citation ;
+    cit:citedEdition "XQuery and XPath Data Model (XDM) 3.1, 21 March 2017" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xdm#> ;
+    cit:modeledEdition "XQuery and XPath Data Model (XDM) 3.1, 21 March 2017" ;
+    rdfs:label "XQuery and XPath Data Model (XDM) 3.1"@en ;
+    rdfs:comment "Imported. A function item is xdm:FunctionItem. A sequence, a node, a map, and an array stay in that ontology. This module does not redeclare them."@en .
+
+fo31:ref-xslt-xquery-serialization-31 a cit:Citation ;
+    cit:citedEdition "XSLT and XQuery Serialization 3.1, 21 March 2017" ;
+    rdfs:label "XSLT and XQuery Serialization 3.1"@en ;
+    rdfs:comment "Not imported. Output parameters stay with https://hiltonroscoe.com/ns/gufo/serialization# . The output namespace declares no function in this library."@en .
+
+fo31:ref-xquery-semantics a cit:Citation ;
+    cit:citedEdition "XQuery 1.0 and XPath 2.0 Formal Semantics (Second Edition), 14 December 2010" ;
+    rdfs:label "XQuery 1.0 and XPath 2.0 Formal Semantics"@en ;
+    rdfs:comment "Cited and not axiomatized. Inference rules are not OWL axioms of this library."@en .
+
+fo31:ref-xquery-31 a cit:Citation ;
+    cit:citedEdition "XQuery 3.1: An XML Query Language, 21 March 2017" ;
+    rdfs:label "XQuery 3.1: An XML Query Language"@en ;
+    rdfs:comment "A host language. The host is xpath31:HostLanguage. This module does not declare a query class."@en .
+
+fo31:ref-xinclude a cit:Citation ;
+    cit:citedEdition "XML Inclusions (XInclude) Version 1.0 (Second Edition), 15 November 2006" ;
+    rdfs:label "XML Inclusions (XInclude) Version 1.0 (Second Edition)"@en ;
+    rdfs:comment "Cited only. This library does not declare an inclusion class."@en .
+
+fo31:ref-xmlschema-2 a cit:Citation ;
+    cit:citedEdition "XML Schema Part 2: Datatypes Second Edition, 28 October 2004" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xsddt#> ;
+    cit:modeledEdition "W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes, 5 April 2012" ;
+    rdfs:label "XML Schema Part 2: Datatypes Second Edition"@en ;
+    rdfs:comment "An implementation may support this edition, the 2012 edition, or both. This spine does not import the values module and does not redeclare a value class."@en .
+
+fo31:ref-xmlschema11-2 a cit:Citation ;
+    cit:citedEdition "W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes, 5 April 2012" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xsddt#> ;
+    cit:modeledEdition "W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes, 5 April 2012" ;
+    rdfs:label "Schema 1.1 Part 2"@en ;
+    rdfs:comment "Atomic values and datatypes stay in the values module reached through the data-model closure. This spine does not import that module."@en .
+
+fo31:ref-xml-names a cit:Citation ;
+    cit:citedEdition "Namespaces in XML 1.0 (Third Edition), 8 December 2009" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> ;
+    cit:modeledEdition "Namespaces in XML 1.0 Third Edition, 8 December 2009" ;
+    rdfs:label "Namespaces in XML"@en ;
+    rdfs:comment "Not imported. An expanded name stays xdm:ExpandedQName. This module does not subclass a namespace class."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xml#> cit:modeledEdition "XML 1.0 Fifth Edition, 26 November 2008" .
+<https://hiltonroscoe.com/ns/gufo/xml11#> cit:modeledEdition "XML 1.1 (Second Edition), 16 August 2006" .
+<https://hiltonroscoe.com/ns/gufo/xpath10#> cit:modeledEdition "XPath 1.0, 16 November 1999" .
+<https://hiltonroscoe.com/ns/gufo/xpath31#> cit:modeledEdition "XML Path Language (XPath) 3.1, 21 March 2017" .
+<https://hiltonroscoe.com/ns/gufo/xdm#> cit:modeledEdition "XQuery and XPath Data Model (XDM) 3.1, 21 March 2017" .
+<https://hiltonroscoe.com/ns/gufo/xsddt#> cit:modeledEdition "W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes, 5 April 2012" .
+<https://hiltonroscoe.com/ns/gufo/xmlns#> cit:modeledEdition "Namespaces in XML 1.0 Third Edition, 8 December 2009" .

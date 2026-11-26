@@ -1,9 +1,2166 @@
 @prefix fo31: <https://hiltonroscoe.com/ns/gufo/xpath-functions#> .
+@prefix xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#> .
+@prefix xdm: <https://hiltonroscoe.com/ns/gufo/xdm#> .
+@prefix xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
 @prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
+
 
 <https://hiltonroscoe.com/ns/gufo/xpath-functions#coverage> a owl:Ontology ;
     dc:title "gUFO Functions and Operators 3.1 clause coverage"@en ;
-    rdfs:comment "Scaffold. No leaf yet. Not part of the reasoned ontology."@en .
+    rdfs:comment "One registry entry per manifest leaf. Not part of the reasoned ontology. Signature bodies stay recorded."@en .
+
+fo31:Coverage-1_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "1.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy fo31:FunctionsAndOperatorsRecommendation ;
+    cov:addressedBy fo31:FunctionAndOperatorLibrary ;
+    rdfs:label "1.1 coverage"@en .
+
+fo31:Coverage-1_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "1.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy fo31:NamespaceBinding ;
+    rdfs:label "1.2 coverage"@en .
+
+fo31:Coverage-1_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "1.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy fo31:FunctionSignature ;
+    cov:addressedBy fo31:OperatorSignature ;
+    rdfs:label "1.3 coverage"@en .
+
+fo31:Coverage-1_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "1.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy fo31:Signature ;
+    rdfs:label "1.4 coverage"@en .
+
+fo31:Coverage-1_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "1.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy fo31:FunctionOption ;
+    rdfs:label "1.5 coverage"@en .
+
+fo31:Coverage-1_6_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "1.6.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 1.6.1 (Item Types) describes types. An item is xdm:Item and a sequence is xdm:Sequence. Atomic values stay in the values module. This module does not redeclare those classes."@en ;
+    rdfs:label "1.6.1 coverage"@en .
+
+fo31:Coverage-1_6_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "1.6.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 1.6.2 (Schema Type Hierarchy) describes types. An item is xdm:Item and a sequence is xdm:Sequence. Atomic values stay in the values module. This module does not redeclare those classes."@en ;
+    rdfs:label "1.6.2 coverage"@en .
+
+fo31:Coverage-1_6_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "1.6.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 1.6.3 (Atomic Type Hierarchy) describes types. An item is xdm:Item and a sequence is xdm:Sequence. Atomic values stay in the values module. This module does not redeclare those classes."@en ;
+    rdfs:label "1.6.3 coverage"@en .
+
+fo31:Coverage-1_7_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "1.7.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 1.7.1 (Strings, characters, and codepoints) fixes terminology for strings, names, or conformance words. Those words are not a second class of value."@en ;
+    rdfs:label "1.7.1 coverage"@en .
+
+fo31:Coverage-1_7_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "1.7.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 1.7.2 (Namespaces and URIs) fixes terminology for strings, names, or conformance words. Those words are not a second class of value."@en ;
+    rdfs:label "1.7.2 coverage"@en .
+
+fo31:Coverage-1_7_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "1.7.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 1.7.3 (Conformance terminology) fixes terminology for strings, names, or conformance words. Those words are not a second class of value."@en ;
+    rdfs:label "1.7.3 coverage"@en .
+
+fo31:Coverage-1_7_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "1.7.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 1.7.4 (Properties of functions) introduces execution scope, context dependence, focus dependence, and determinism, which are fo31:ExecutionScope, fo31:ContextDependentFunction, fo31:FocusDependentFunction, fo31:DeterministicFunction, and fo31:NondeterministicFunction. The pairwise identity procedure is not an OWL axiom and is not fo31:fnDeepEqual."@en ;
+    rdfs:label "1.7.4 coverage"@en .
+
+fo31:Coverage-2_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:node-name is the individual fo31:fnNodeName. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "2.1 coverage"@en .
+
+fo31:Coverage-2_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:nilled is the individual fo31:fnNilled. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "2.2 coverage"@en .
+
+fo31:Coverage-2_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:string is the individual fo31:fnString. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "2.3 coverage"@en .
+
+fo31:Coverage-2_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:data is the individual fo31:fnData. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "2.4 coverage"@en .
+
+fo31:Coverage-2_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:base-uri is the individual fo31:fnBaseUri. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "2.5 coverage"@en .
+
+fo31:Coverage-2_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:document-uri is the individual fo31:fnDocumentUri. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "2.6 coverage"@en .
+
+fo31:Coverage-3_1_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.1.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:error is the individual fo31:fnError. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "3.1.1 coverage"@en .
+
+fo31:Coverage-3_2_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:trace is the individual fo31:fnTrace. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "3.2.1 coverage"@en .
+
+fo31:Coverage-4_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 4.1 (Numeric types) names types that stay in the data model or the values module. This module does not redeclare a numeric, string, or duration class."@en ;
+    rdfs:label "4.1 coverage"@en .
+
+fo31:Coverage-4_2_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.2.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:numeric-add is the individual fo31:opNumericAdd. The operator or function table, including IEEE 754 edge cases, is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "4.2.1 coverage"@en .
+
+fo31:Coverage-4_2_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.2.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:numeric-subtract is the individual fo31:opNumericSubtract. The operator or function table, including IEEE 754 edge cases, is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "4.2.2 coverage"@en .
+
+fo31:Coverage-4_2_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.2.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:numeric-multiply is the individual fo31:opNumericMultiply. The operator or function table, including IEEE 754 edge cases, is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "4.2.3 coverage"@en .
+
+fo31:Coverage-4_2_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.2.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:numeric-divide is the individual fo31:opNumericDivide. The operator or function table, including IEEE 754 edge cases, is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "4.2.4 coverage"@en .
+
+fo31:Coverage-4_2_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.2.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:numeric-integer-divide is the individual fo31:opNumericIntegerDivide. The operator or function table, including IEEE 754 edge cases, is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "4.2.5 coverage"@en .
+
+fo31:Coverage-4_2_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.2.6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:numeric-mod is the individual fo31:opNumericMod. The operator or function table, including IEEE 754 edge cases, is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "4.2.6 coverage"@en .
+
+fo31:Coverage-4_2_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.2.7" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:numeric-unary-plus is the individual fo31:opNumericUnaryPlus. The operator or function table, including IEEE 754 edge cases, is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "4.2.7 coverage"@en .
+
+fo31:Coverage-4_2_8 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.2.8" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:numeric-unary-minus is the individual fo31:opNumericUnaryMinus. The operator or function table, including IEEE 754 edge cases, is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "4.2.8 coverage"@en .
+
+fo31:Coverage-4_3_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.3.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:numeric-equal is the individual fo31:opNumericEqual. The operator or function table, including IEEE 754 edge cases, is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "4.3.1 coverage"@en .
+
+fo31:Coverage-4_3_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.3.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:numeric-less-than is the individual fo31:opNumericLessThan. The operator or function table, including IEEE 754 edge cases, is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "4.3.2 coverage"@en .
+
+fo31:Coverage-4_3_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.3.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:numeric-greater-than is the individual fo31:opNumericGreaterThan. The operator or function table, including IEEE 754 edge cases, is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "4.3.3 coverage"@en .
+
+fo31:Coverage-4_4_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:abs is the individual fo31:fnAbs. The operator or function table, including IEEE 754 edge cases, is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "4.4.1 coverage"@en .
+
+fo31:Coverage-4_4_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:ceiling is the individual fo31:fnCeiling. The operator or function table, including IEEE 754 edge cases, is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "4.4.2 coverage"@en .
+
+fo31:Coverage-4_4_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:floor is the individual fo31:fnFloor. The operator or function table, including IEEE 754 edge cases, is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "4.4.3 coverage"@en .
+
+fo31:Coverage-4_4_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:round is the individual fo31:fnRound. The operator or function table, including IEEE 754 edge cases, is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "4.4.4 coverage"@en .
+
+fo31:Coverage-4_4_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:round-half-to-even is the individual fo31:fnRoundHalfToEven. The operator or function table, including IEEE 754 edge cases, is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "4.4.5 coverage"@en .
+
+fo31:Coverage-4_5_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.5.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:number is the individual fo31:fnNumber. The operator or function table, including IEEE 754 edge cases, is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "4.5.1 coverage"@en .
+
+fo31:Coverage-4_6_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.6.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:format-integer is the individual fo31:fnFormatInteger. The operator or function table, including IEEE 754 edge cases, is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "4.6.1 coverage"@en .
+
+fo31:Coverage-4_7_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.7.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy fo31:DecimalFormat ;
+    rdfs:label "4.7.1 coverage"@en .
+
+fo31:Coverage-4_7_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.7.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:format-number is the individual fo31:fnFormatNumber. The operator or function table, including IEEE 754 edge cases, is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "4.7.2 coverage"@en .
+
+fo31:Coverage-4_7_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.7.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 4.7.3 (Syntax of the picture string) states a picture string or a decimal-format detail. fo31:DecimalFormat names the format. The picture grammar is not an OWL axiom."@en ;
+    rdfs:label "4.7.3 coverage"@en .
+
+fo31:Coverage-4_7_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.7.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 4.7.4 (Analyzing the picture string) states a picture string or a decimal-format detail. fo31:DecimalFormat names the format. The picture grammar is not an OWL axiom."@en ;
+    rdfs:label "4.7.4 coverage"@en .
+
+fo31:Coverage-4_7_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.7.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 4.7.5 (Formatting the number) states a picture string or a decimal-format detail. fo31:DecimalFormat names the format. The picture grammar is not an OWL axiom."@en ;
+    rdfs:label "4.7.5 coverage"@en .
+
+fo31:Coverage-4_8_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.8.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "math:pi is the individual fo31:mathPi. The operator or function table, including IEEE 754 edge cases, is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "4.8.1 coverage"@en .
+
+fo31:Coverage-4_8_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.8.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "math:exp is the individual fo31:mathExp. The operator or function table, including IEEE 754 edge cases, is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "4.8.2 coverage"@en .
+
+fo31:Coverage-4_8_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.8.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "math:exp10 is the individual fo31:mathExp10. The operator or function table, including IEEE 754 edge cases, is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "4.8.3 coverage"@en .
+
+fo31:Coverage-4_8_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.8.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "math:log is the individual fo31:mathLog. The operator or function table, including IEEE 754 edge cases, is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "4.8.4 coverage"@en .
+
+fo31:Coverage-4_8_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.8.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "math:log10 is the individual fo31:mathLog10. The operator or function table, including IEEE 754 edge cases, is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "4.8.5 coverage"@en .
+
+fo31:Coverage-4_8_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.8.6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "math:pow is the individual fo31:mathPow. The operator or function table, including IEEE 754 edge cases, is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "4.8.6 coverage"@en .
+
+fo31:Coverage-4_8_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.8.7" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "math:sqrt is the individual fo31:mathSqrt. The operator or function table, including IEEE 754 edge cases, is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "4.8.7 coverage"@en .
+
+fo31:Coverage-4_8_8 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.8.8" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "math:sin is the individual fo31:mathSin. The operator or function table, including IEEE 754 edge cases, is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "4.8.8 coverage"@en .
+
+fo31:Coverage-4_8_9 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.8.9" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "math:cos is the individual fo31:mathCos. The operator or function table, including IEEE 754 edge cases, is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "4.8.9 coverage"@en .
+
+fo31:Coverage-4_8_10 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.8.10" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "math:tan is the individual fo31:mathTan. The operator or function table, including IEEE 754 edge cases, is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "4.8.10 coverage"@en .
+
+fo31:Coverage-4_8_11 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.8.11" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "math:asin is the individual fo31:mathAsin. The operator or function table, including IEEE 754 edge cases, is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "4.8.11 coverage"@en .
+
+fo31:Coverage-4_8_12 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.8.12" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "math:acos is the individual fo31:mathAcos. The operator or function table, including IEEE 754 edge cases, is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "4.8.12 coverage"@en .
+
+fo31:Coverage-4_8_13 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.8.13" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "math:atan is the individual fo31:mathAtan. The operator or function table, including IEEE 754 edge cases, is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "4.8.13 coverage"@en .
+
+fo31:Coverage-4_8_14 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.8.14" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "math:atan2 is the individual fo31:mathAtan2. The operator or function table, including IEEE 754 edge cases, is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "4.8.14 coverage"@en .
+
+fo31:Coverage-4_9_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.9.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:random-number-generator is the individual fo31:fnRandomNumberGenerator. The operator or function table, including IEEE 754 edge cases, is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "4.9.1 coverage"@en .
+
+fo31:Coverage-5_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 5.1 (String types) names types that stay in the data model or the values module. This module does not redeclare a numeric, string, or duration class."@en ;
+    rdfs:label "5.1 coverage"@en .
+
+fo31:Coverage-5_2_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.2.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:codepoints-to-string is the individual fo31:fnCodepointsToString. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "5.2.1 coverage"@en .
+
+fo31:Coverage-5_2_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.2.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:string-to-codepoints is the individual fo31:fnStringToCodepoints. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "5.2.2 coverage"@en .
+
+fo31:Coverage-5_3_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.3.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy fo31:Collation ;
+    rdfs:label "5.3.1 coverage"@en .
+
+fo31:Coverage-5_3_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.3.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 5.3.2 (The Unicode Codepoint Collation) states a collation rule. fo31:Collation names the rule. The comparison algorithm, including the Unicode Collation Algorithm, is not an OWL axiom."@en ;
+    rdfs:label "5.3.2 coverage"@en .
+
+fo31:Coverage-5_3_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.3.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 5.3.3 (The Unicode Collation Algorithm) states a collation rule. fo31:Collation names the rule. The comparison algorithm, including the Unicode Collation Algorithm, is not an OWL axiom."@en ;
+    rdfs:label "5.3.3 coverage"@en .
+
+fo31:Coverage-5_3_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.3.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 5.3.4 (The HTML ASCII Case-Insensitive Collation) states a collation rule. fo31:Collation names the rule. The comparison algorithm, including the Unicode Collation Algorithm, is not an OWL axiom."@en ;
+    rdfs:label "5.3.4 coverage"@en .
+
+fo31:Coverage-5_3_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.3.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 5.3.5 (Choosing a collation) states a collation rule. fo31:Collation names the rule. The comparison algorithm, including the Unicode Collation Algorithm, is not an OWL axiom."@en ;
+    rdfs:label "5.3.5 coverage"@en .
+
+fo31:Coverage-5_3_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.3.6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:compare is the individual fo31:fnCompare. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "5.3.6 coverage"@en .
+
+fo31:Coverage-5_3_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.3.7" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:codepoint-equal is the individual fo31:fnCodepointEqual. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "5.3.7 coverage"@en .
+
+fo31:Coverage-5_3_8 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.3.8" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:collation-key is the individual fo31:fnCollationKey. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "5.3.8 coverage"@en .
+
+fo31:Coverage-5_3_9 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.3.9" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:contains-token is the individual fo31:fnContainsToken. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "5.3.9 coverage"@en .
+
+fo31:Coverage-5_4_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.4.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:concat is the individual fo31:fnConcat. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "5.4.1 coverage"@en .
+
+fo31:Coverage-5_4_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.4.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:string-join is the individual fo31:fnStringJoin. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "5.4.2 coverage"@en .
+
+fo31:Coverage-5_4_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.4.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:substring is the individual fo31:fnSubstring. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "5.4.3 coverage"@en .
+
+fo31:Coverage-5_4_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.4.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:string-length is the individual fo31:fnStringLength. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "5.4.4 coverage"@en .
+
+fo31:Coverage-5_4_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.4.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:normalize-space is the individual fo31:fnNormalizeSpace. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "5.4.5 coverage"@en .
+
+fo31:Coverage-5_4_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.4.6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:normalize-unicode is the individual fo31:fnNormalizeUnicode. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "5.4.6 coverage"@en .
+
+fo31:Coverage-5_4_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.4.7" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:upper-case is the individual fo31:fnUpperCase. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "5.4.7 coverage"@en .
+
+fo31:Coverage-5_4_8 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.4.8" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:lower-case is the individual fo31:fnLowerCase. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "5.4.8 coverage"@en .
+
+fo31:Coverage-5_4_9 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.4.9" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:translate is the individual fo31:fnTranslate. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "5.4.9 coverage"@en .
+
+fo31:Coverage-5_5_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.5.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:contains is the individual fo31:fnContains. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "5.5.1 coverage"@en .
+
+fo31:Coverage-5_5_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.5.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:starts-with is the individual fo31:fnStartsWith. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "5.5.2 coverage"@en .
+
+fo31:Coverage-5_5_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.5.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:ends-with is the individual fo31:fnEndsWith. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "5.5.3 coverage"@en .
+
+fo31:Coverage-5_5_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.5.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:substring-before is the individual fo31:fnSubstringBefore. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "5.5.4 coverage"@en .
+
+fo31:Coverage-5_5_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.5.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:substring-after is the individual fo31:fnSubstringAfter. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "5.5.5 coverage"@en .
+
+fo31:Coverage-5_6_1_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.6.1.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 5.6.1.1 (Matching the Start and End of the String) states a string procedure. fo31:RegularExpression names a pattern. The match and the replacement are not OWL axioms."@en ;
+    rdfs:label "5.6.1.1 coverage"@en .
+
+fo31:Coverage-5_6_1_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.6.1.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 5.6.1.2 (Reluctant Quantifiers) states a string procedure. fo31:RegularExpression names a pattern. The match and the replacement are not OWL axioms."@en ;
+    rdfs:label "5.6.1.2 coverage"@en .
+
+fo31:Coverage-5_6_1_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.6.1.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 5.6.1.3 (Captured Sub-Expressions) states a string procedure. fo31:RegularExpression names a pattern. The match and the replacement are not OWL axioms."@en ;
+    rdfs:label "5.6.1.3 coverage"@en .
+
+fo31:Coverage-5_6_1_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.6.1.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 5.6.1.4 (Back-References) states a string procedure. fo31:RegularExpression names a pattern. The match and the replacement are not OWL axioms."@en ;
+    rdfs:label "5.6.1.4 coverage"@en .
+
+fo31:Coverage-5_6_1_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.6.1.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 5.6.1.5 (Unicode Block Names) states a string procedure. fo31:RegularExpression names a pattern. The match and the replacement are not OWL axioms."@en ;
+    rdfs:label "5.6.1.5 coverage"@en .
+
+fo31:Coverage-5_6_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.6.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 5.6.2 (Flags) states a string procedure. fo31:RegularExpression names a pattern. The match and the replacement are not OWL axioms."@en ;
+    rdfs:label "5.6.2 coverage"@en .
+
+fo31:Coverage-5_6_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.6.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:matches is the individual fo31:fnMatches. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "5.6.3 coverage"@en .
+
+fo31:Coverage-5_6_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.6.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:replace is the individual fo31:fnReplace. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "5.6.4 coverage"@en .
+
+fo31:Coverage-5_6_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.6.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:tokenize is the individual fo31:fnTokenize. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "5.6.5 coverage"@en .
+
+fo31:Coverage-5_6_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.6.6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:analyze-string is the individual fo31:fnAnalyzeString. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "5.6.6 coverage"@en .
+
+fo31:Coverage-6_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:resolve-uri is the individual fo31:fnResolveUri. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "6.1 coverage"@en .
+
+fo31:Coverage-6_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:encode-for-uri is the individual fo31:fnEncodeForUri. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "6.2 coverage"@en .
+
+fo31:Coverage-6_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:iri-to-uri is the individual fo31:fnIriToUri. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "6.3 coverage"@en .
+
+fo31:Coverage-6_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:escape-html-uri is the individual fo31:fnEscapeHtmlUri. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "6.4 coverage"@en .
+
+fo31:Coverage-7_1_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.1.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:true is the individual fo31:fnTrue. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "7.1.1 coverage"@en .
+
+fo31:Coverage-7_1_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.1.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:false is the individual fo31:fnFalse. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "7.1.2 coverage"@en .
+
+fo31:Coverage-7_2_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.2.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:boolean-equal is the individual fo31:opBooleanEqual. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "7.2.1 coverage"@en .
+
+fo31:Coverage-7_2_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.2.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:boolean-less-than is the individual fo31:opBooleanLessThan. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "7.2.2 coverage"@en .
+
+fo31:Coverage-7_2_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.2.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:boolean-greater-than is the individual fo31:opBooleanGreaterThan. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "7.2.3 coverage"@en .
+
+fo31:Coverage-7_3_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.3.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:boolean is the individual fo31:fnBoolean. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "7.3.1 coverage"@en .
+
+fo31:Coverage-7_3_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.3.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:not is the individual fo31:fnNot. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "7.3.2 coverage"@en .
+
+fo31:Coverage-8_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "8.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 8.1 (Two totally ordered subtypes of duration) names types that stay in the data model or the values module. This module does not redeclare a numeric, string, or duration class."@en ;
+    rdfs:label "8.1 coverage"@en .
+
+fo31:Coverage-8_2_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "8.2.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:yearMonthDuration-less-than is the individual fo31:opYearMonthDurationLessThan. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "8.2.1 coverage"@en .
+
+fo31:Coverage-8_2_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "8.2.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:yearMonthDuration-greater-than is the individual fo31:opYearMonthDurationGreaterThan. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "8.2.2 coverage"@en .
+
+fo31:Coverage-8_2_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "8.2.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:dayTimeDuration-less-than is the individual fo31:opDayTimeDurationLessThan. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "8.2.3 coverage"@en .
+
+fo31:Coverage-8_2_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "8.2.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:dayTimeDuration-greater-than is the individual fo31:opDayTimeDurationGreaterThan. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "8.2.4 coverage"@en .
+
+fo31:Coverage-8_2_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "8.2.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:duration-equal is the individual fo31:opDurationEqual. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "8.2.5 coverage"@en .
+
+fo31:Coverage-8_3_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "8.3.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:years-from-duration is the individual fo31:fnYearsFromDuration. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "8.3.1 coverage"@en .
+
+fo31:Coverage-8_3_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "8.3.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:months-from-duration is the individual fo31:fnMonthsFromDuration. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "8.3.2 coverage"@en .
+
+fo31:Coverage-8_3_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "8.3.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:days-from-duration is the individual fo31:fnDaysFromDuration. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "8.3.3 coverage"@en .
+
+fo31:Coverage-8_3_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "8.3.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:hours-from-duration is the individual fo31:fnHoursFromDuration. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "8.3.4 coverage"@en .
+
+fo31:Coverage-8_3_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "8.3.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:minutes-from-duration is the individual fo31:fnMinutesFromDuration. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "8.3.5 coverage"@en .
+
+fo31:Coverage-8_3_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "8.3.6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:seconds-from-duration is the individual fo31:fnSecondsFromDuration. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "8.3.6 coverage"@en .
+
+fo31:Coverage-8_4_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "8.4.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:add-yearMonthDurations is the individual fo31:opAddYearMonthDurations. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "8.4.1 coverage"@en .
+
+fo31:Coverage-8_4_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "8.4.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:subtract-yearMonthDurations is the individual fo31:opSubtractYearMonthDurations. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "8.4.2 coverage"@en .
+
+fo31:Coverage-8_4_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "8.4.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:multiply-yearMonthDuration is the individual fo31:opMultiplyYearMonthDuration. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "8.4.3 coverage"@en .
+
+fo31:Coverage-8_4_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "8.4.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:divide-yearMonthDuration is the individual fo31:opDivideYearMonthDuration. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "8.4.4 coverage"@en .
+
+fo31:Coverage-8_4_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "8.4.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:divide-yearMonthDuration-by-yearMonthDuration is the individual fo31:opDivideYearMonthDurationByYearMonthDuration. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "8.4.5 coverage"@en .
+
+fo31:Coverage-8_4_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "8.4.6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:add-dayTimeDurations is the individual fo31:opAddDayTimeDurations. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "8.4.6 coverage"@en .
+
+fo31:Coverage-8_4_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "8.4.7" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:subtract-dayTimeDurations is the individual fo31:opSubtractDayTimeDurations. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "8.4.7 coverage"@en .
+
+fo31:Coverage-8_4_8 a cov:ClauseCoverage ;
+    cov:clauseNumber "8.4.8" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:multiply-dayTimeDuration is the individual fo31:opMultiplyDayTimeDuration. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "8.4.8 coverage"@en .
+
+fo31:Coverage-8_4_9 a cov:ClauseCoverage ;
+    cov:clauseNumber "8.4.9" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:divide-dayTimeDuration is the individual fo31:opDivideDayTimeDuration. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "8.4.9 coverage"@en .
+
+fo31:Coverage-8_4_10 a cov:ClauseCoverage ;
+    cov:clauseNumber "8.4.10" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:divide-dayTimeDuration-by-dayTimeDuration is the individual fo31:opDivideDayTimeDurationByDayTimeDuration. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "8.4.10 coverage"@en .
+
+fo31:Coverage-9_1_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.1.1" ;
+    cov:status "not-applicable" ;
+    rdfs:label "9.1.1 coverage"@en .
+
+fo31:Coverage-9_2_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.2.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 9.2.1 (Examples) states a procedure or a table. OWL 2 DL does not state that procedure. Signatures stay individuals of fo31:Signature, and this section does not add one class per operator."@en ;
+    rdfs:label "9.2.1 coverage"@en .
+
+fo31:Coverage-9_3_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.3.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:dateTime is the individual fo31:fnDateTime. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "9.3.1 coverage"@en .
+
+fo31:Coverage-9_4_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.4.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:dateTime-equal is the individual fo31:opDateTimeEqual. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "9.4.1 coverage"@en .
+
+fo31:Coverage-9_4_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.4.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:dateTime-less-than is the individual fo31:opDateTimeLessThan. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "9.4.2 coverage"@en .
+
+fo31:Coverage-9_4_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.4.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:dateTime-greater-than is the individual fo31:opDateTimeGreaterThan. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "9.4.3 coverage"@en .
+
+fo31:Coverage-9_4_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.4.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:date-equal is the individual fo31:opDateEqual. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "9.4.4 coverage"@en .
+
+fo31:Coverage-9_4_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.4.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:date-less-than is the individual fo31:opDateLessThan. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "9.4.5 coverage"@en .
+
+fo31:Coverage-9_4_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.4.6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:date-greater-than is the individual fo31:opDateGreaterThan. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "9.4.6 coverage"@en .
+
+fo31:Coverage-9_4_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.4.7" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:time-equal is the individual fo31:opTimeEqual. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "9.4.7 coverage"@en .
+
+fo31:Coverage-9_4_8 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.4.8" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:time-less-than is the individual fo31:opTimeLessThan. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "9.4.8 coverage"@en .
+
+fo31:Coverage-9_4_9 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.4.9" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:time-greater-than is the individual fo31:opTimeGreaterThan. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "9.4.9 coverage"@en .
+
+fo31:Coverage-9_4_10 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.4.10" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:gYearMonth-equal is the individual fo31:opGYearMonthEqual. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "9.4.10 coverage"@en .
+
+fo31:Coverage-9_4_11 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.4.11" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:gYear-equal is the individual fo31:opGYearEqual. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "9.4.11 coverage"@en .
+
+fo31:Coverage-9_4_12 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.4.12" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:gMonthDay-equal is the individual fo31:opGMonthDayEqual. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "9.4.12 coverage"@en .
+
+fo31:Coverage-9_4_13 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.4.13" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:gMonth-equal is the individual fo31:opGMonthEqual. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "9.4.13 coverage"@en .
+
+fo31:Coverage-9_4_14 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.4.14" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:gDay-equal is the individual fo31:opGDayEqual. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "9.4.14 coverage"@en .
+
+fo31:Coverage-9_5_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.5.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:year-from-dateTime is the individual fo31:fnYearFromDateTime. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "9.5.1 coverage"@en .
+
+fo31:Coverage-9_5_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.5.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:month-from-dateTime is the individual fo31:fnMonthFromDateTime. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "9.5.2 coverage"@en .
+
+fo31:Coverage-9_5_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.5.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:day-from-dateTime is the individual fo31:fnDayFromDateTime. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "9.5.3 coverage"@en .
+
+fo31:Coverage-9_5_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.5.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:hours-from-dateTime is the individual fo31:fnHoursFromDateTime. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "9.5.4 coverage"@en .
+
+fo31:Coverage-9_5_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.5.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:minutes-from-dateTime is the individual fo31:fnMinutesFromDateTime. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "9.5.5 coverage"@en .
+
+fo31:Coverage-9_5_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.5.6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:seconds-from-dateTime is the individual fo31:fnSecondsFromDateTime. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "9.5.6 coverage"@en .
+
+fo31:Coverage-9_5_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.5.7" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:timezone-from-dateTime is the individual fo31:fnTimezoneFromDateTime. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "9.5.7 coverage"@en .
+
+fo31:Coverage-9_5_8 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.5.8" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:year-from-date is the individual fo31:fnYearFromDate. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "9.5.8 coverage"@en .
+
+fo31:Coverage-9_5_9 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.5.9" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:month-from-date is the individual fo31:fnMonthFromDate. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "9.5.9 coverage"@en .
+
+fo31:Coverage-9_5_10 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.5.10" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:day-from-date is the individual fo31:fnDayFromDate. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "9.5.10 coverage"@en .
+
+fo31:Coverage-9_5_11 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.5.11" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:timezone-from-date is the individual fo31:fnTimezoneFromDate. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "9.5.11 coverage"@en .
+
+fo31:Coverage-9_5_12 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.5.12" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:hours-from-time is the individual fo31:fnHoursFromTime. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "9.5.12 coverage"@en .
+
+fo31:Coverage-9_5_13 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.5.13" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:minutes-from-time is the individual fo31:fnMinutesFromTime. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "9.5.13 coverage"@en .
+
+fo31:Coverage-9_5_14 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.5.14" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:seconds-from-time is the individual fo31:fnSecondsFromTime. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "9.5.14 coverage"@en .
+
+fo31:Coverage-9_5_15 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.5.15" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:timezone-from-time is the individual fo31:fnTimezoneFromTime. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "9.5.15 coverage"@en .
+
+fo31:Coverage-9_6_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.6.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:adjust-dateTime-to-timezone is the individual fo31:fnAdjustDateTimeToTimezone. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "9.6.1 coverage"@en .
+
+fo31:Coverage-9_6_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.6.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:adjust-date-to-timezone is the individual fo31:fnAdjustDateToTimezone. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "9.6.2 coverage"@en .
+
+fo31:Coverage-9_6_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.6.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:adjust-time-to-timezone is the individual fo31:fnAdjustTimeToTimezone. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "9.6.3 coverage"@en .
+
+fo31:Coverage-9_7_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.7.1" ;
+    cov:status "not-applicable" ;
+    rdfs:label "9.7.1 coverage"@en .
+
+fo31:Coverage-9_7_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.7.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:subtract-dateTimes is the individual fo31:opSubtractDateTimes. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "9.7.2 coverage"@en .
+
+fo31:Coverage-9_7_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.7.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:subtract-dates is the individual fo31:opSubtractDates. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "9.7.3 coverage"@en .
+
+fo31:Coverage-9_7_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.7.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:subtract-times is the individual fo31:opSubtractTimes. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "9.7.4 coverage"@en .
+
+fo31:Coverage-9_7_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.7.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:add-yearMonthDuration-to-dateTime is the individual fo31:opAddYearMonthDurationToDateTime. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "9.7.5 coverage"@en .
+
+fo31:Coverage-9_7_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.7.6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:add-dayTimeDuration-to-dateTime is the individual fo31:opAddDayTimeDurationToDateTime. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "9.7.6 coverage"@en .
+
+fo31:Coverage-9_7_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.7.7" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:subtract-yearMonthDuration-from-dateTime is the individual fo31:opSubtractYearMonthDurationFromDateTime. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "9.7.7 coverage"@en .
+
+fo31:Coverage-9_7_8 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.7.8" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:subtract-dayTimeDuration-from-dateTime is the individual fo31:opSubtractDayTimeDurationFromDateTime. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "9.7.8 coverage"@en .
+
+fo31:Coverage-9_7_9 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.7.9" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:add-yearMonthDuration-to-date is the individual fo31:opAddYearMonthDurationToDate. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "9.7.9 coverage"@en .
+
+fo31:Coverage-9_7_10 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.7.10" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:add-dayTimeDuration-to-date is the individual fo31:opAddDayTimeDurationToDate. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "9.7.10 coverage"@en .
+
+fo31:Coverage-9_7_11 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.7.11" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:subtract-yearMonthDuration-from-date is the individual fo31:opSubtractYearMonthDurationFromDate. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "9.7.11 coverage"@en .
+
+fo31:Coverage-9_7_12 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.7.12" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:subtract-dayTimeDuration-from-date is the individual fo31:opSubtractDayTimeDurationFromDate. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "9.7.12 coverage"@en .
+
+fo31:Coverage-9_7_13 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.7.13" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:add-dayTimeDuration-to-time is the individual fo31:opAddDayTimeDurationToTime. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "9.7.13 coverage"@en .
+
+fo31:Coverage-9_7_14 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.7.14" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:subtract-dayTimeDuration-from-time is the individual fo31:opSubtractDayTimeDurationFromTime. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "9.7.14 coverage"@en .
+
+fo31:Coverage-9_8_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.8.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:format-dateTime is the individual fo31:fnFormatDateTime. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "9.8.1 coverage"@en .
+
+fo31:Coverage-9_8_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.8.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:format-date is the individual fo31:fnFormatDate. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "9.8.2 coverage"@en .
+
+fo31:Coverage-9_8_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.8.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:format-time is the individual fo31:fnFormatTime. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "9.8.3 coverage"@en .
+
+fo31:Coverage-9_8_4_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.8.4.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 9.8.4.1 (The picture string) states a date or time picture. The picture grammar is not an OWL axiom, and no second date class is declared."@en ;
+    rdfs:label "9.8.4.1 coverage"@en .
+
+fo31:Coverage-9_8_4_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.8.4.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 9.8.4.2 (The Width Modifier) states a date or time picture. The picture grammar is not an OWL axiom, and no second date class is declared."@en ;
+    rdfs:label "9.8.4.2 coverage"@en .
+
+fo31:Coverage-9_8_4_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.8.4.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 9.8.4.3 (Formatting Integer-Valued Date/Time Components) states a date or time picture. The picture grammar is not an OWL axiom, and no second date class is declared."@en ;
+    rdfs:label "9.8.4.3 coverage"@en .
+
+fo31:Coverage-9_8_4_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.8.4.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 9.8.4.4 (Formatting the Year Component) states a date or time picture. The picture grammar is not an OWL axiom, and no second date class is declared."@en ;
+    rdfs:label "9.8.4.4 coverage"@en .
+
+fo31:Coverage-9_8_4_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.8.4.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 9.8.4.5 (Formatting Fractional Seconds) states a date or time picture. The picture grammar is not an OWL axiom, and no second date class is declared."@en ;
+    rdfs:label "9.8.4.5 coverage"@en .
+
+fo31:Coverage-9_8_4_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.8.4.6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 9.8.4.6 (Formatting timezones) states a date or time picture. The picture grammar is not an OWL axiom, and no second date class is declared."@en ;
+    rdfs:label "9.8.4.6 coverage"@en .
+
+fo31:Coverage-9_8_4_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.8.4.7" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 9.8.4.7 (Formatting Other Components) states a date or time picture. The picture grammar is not an OWL axiom, and no second date class is declared."@en ;
+    rdfs:label "9.8.4.7 coverage"@en .
+
+fo31:Coverage-9_8_4_8 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.8.4.8" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 9.8.4.8 (The language, calendar, and place arguments) states a date or time picture. The picture grammar is not an OWL axiom, and no second date class is declared."@en ;
+    rdfs:label "9.8.4.8 coverage"@en .
+
+fo31:Coverage-9_8_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.8.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 9.8.5 (Examples of date and time formatting) states a date or time picture. The picture grammar is not an OWL axiom, and no second date class is declared."@en ;
+    rdfs:label "9.8.5 coverage"@en .
+
+fo31:Coverage-9_9_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.9.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:parse-ietf-date is the individual fo31:fnParseIetfDate. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "9.9.1 coverage"@en .
+
+fo31:Coverage-10_1_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "10.1.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:resolve-QName is the individual fo31:fnResolveQName. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "10.1.1 coverage"@en .
+
+fo31:Coverage-10_1_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "10.1.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:QName is the individual fo31:fnQName. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "10.1.2 coverage"@en .
+
+fo31:Coverage-10_2_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "10.2.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:QName-equal is the individual fo31:opQNameEqual. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "10.2.1 coverage"@en .
+
+fo31:Coverage-10_2_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "10.2.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:prefix-from-QName is the individual fo31:fnPrefixFromQName. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "10.2.2 coverage"@en .
+
+fo31:Coverage-10_2_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "10.2.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:local-name-from-QName is the individual fo31:fnLocalNameFromQName. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "10.2.3 coverage"@en .
+
+fo31:Coverage-10_2_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "10.2.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:namespace-uri-from-QName is the individual fo31:fnNamespaceUriFromQName. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "10.2.4 coverage"@en .
+
+fo31:Coverage-10_2_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "10.2.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:namespace-uri-for-prefix is the individual fo31:fnNamespaceUriForPrefix. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "10.2.5 coverage"@en .
+
+fo31:Coverage-10_2_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "10.2.6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:in-scope-prefixes is the individual fo31:fnInScopePrefixes. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "10.2.6 coverage"@en .
+
+fo31:Coverage-11_1_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "11.1.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:hexBinary-equal is the individual fo31:opHexBinaryEqual. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "11.1.1 coverage"@en .
+
+fo31:Coverage-11_1_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "11.1.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:hexBinary-less-than is the individual fo31:opHexBinaryLessThan. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "11.1.2 coverage"@en .
+
+fo31:Coverage-11_1_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "11.1.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:hexBinary-greater-than is the individual fo31:opHexBinaryGreaterThan. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "11.1.3 coverage"@en .
+
+fo31:Coverage-11_1_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "11.1.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:base64Binary-equal is the individual fo31:opBase64BinaryEqual. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "11.1.4 coverage"@en .
+
+fo31:Coverage-11_1_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "11.1.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:base64Binary-less-than is the individual fo31:opBase64BinaryLessThan. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "11.1.5 coverage"@en .
+
+fo31:Coverage-11_1_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "11.1.6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:base64Binary-greater-than is the individual fo31:opBase64BinaryGreaterThan. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "11.1.6 coverage"@en .
+
+fo31:Coverage-12_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "12.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:NOTATION-equal is the individual fo31:opNOTATIONEqual. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "12.1 coverage"@en .
+
+fo31:Coverage-13_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "13.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:name is the individual fo31:fnName. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "13.1 coverage"@en .
+
+fo31:Coverage-13_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "13.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:local-name is the individual fo31:fnLocalName. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "13.2 coverage"@en .
+
+fo31:Coverage-13_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "13.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:namespace-uri is the individual fo31:fnNamespaceUri. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "13.3 coverage"@en .
+
+fo31:Coverage-13_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "13.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:lang is the individual fo31:fnLang. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "13.4 coverage"@en .
+
+fo31:Coverage-13_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "13.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:root is the individual fo31:fnRoot. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "13.5 coverage"@en .
+
+fo31:Coverage-13_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "13.6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:path is the individual fo31:fnPath. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "13.6 coverage"@en .
+
+fo31:Coverage-13_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "13.7" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:has-children is the individual fo31:fnHasChildren. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "13.7 coverage"@en .
+
+fo31:Coverage-13_8 a cov:ClauseCoverage ;
+    cov:clauseNumber "13.8" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:innermost is the individual fo31:fnInnermost. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "13.8 coverage"@en .
+
+fo31:Coverage-13_9 a cov:ClauseCoverage ;
+    cov:clauseNumber "13.9" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:outermost is the individual fo31:fnOutermost. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "13.9 coverage"@en .
+
+fo31:Coverage-14_1_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "14.1.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:empty is the individual fo31:fnEmpty. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "14.1.1 coverage"@en .
+
+fo31:Coverage-14_1_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "14.1.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:exists is the individual fo31:fnExists. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "14.1.2 coverage"@en .
+
+fo31:Coverage-14_1_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "14.1.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:head is the individual fo31:fnHead. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "14.1.3 coverage"@en .
+
+fo31:Coverage-14_1_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "14.1.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:tail is the individual fo31:fnTail. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "14.1.4 coverage"@en .
+
+fo31:Coverage-14_1_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "14.1.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:insert-before is the individual fo31:fnInsertBefore. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "14.1.5 coverage"@en .
+
+fo31:Coverage-14_1_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "14.1.6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:remove is the individual fo31:fnRemove. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "14.1.6 coverage"@en .
+
+fo31:Coverage-14_1_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "14.1.7" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:reverse is the individual fo31:fnReverse. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "14.1.7 coverage"@en .
+
+fo31:Coverage-14_1_8 a cov:ClauseCoverage ;
+    cov:clauseNumber "14.1.8" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:subsequence is the individual fo31:fnSubsequence. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "14.1.8 coverage"@en .
+
+fo31:Coverage-14_1_9 a cov:ClauseCoverage ;
+    cov:clauseNumber "14.1.9" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:unordered is the individual fo31:fnUnordered. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "14.1.9 coverage"@en .
+
+fo31:Coverage-14_2_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "14.2.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:distinct-values is the individual fo31:fnDistinctValues. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "14.2.1 coverage"@en .
+
+fo31:Coverage-14_2_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "14.2.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:index-of is the individual fo31:fnIndexOf. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "14.2.2 coverage"@en .
+
+fo31:Coverage-14_2_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "14.2.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:deep-equal is the individual fo31:fnDeepEqual, a sequence-function signature. Pairwise comparison of nodes, maps, arrays, and function items is not an OWL axiom of this individual, and this section is not one class per operator."@en ;
+    rdfs:label "14.2.3 coverage"@en .
+
+fo31:Coverage-14_3_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "14.3.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:zero-or-one is the individual fo31:fnZeroOrOne. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "14.3.1 coverage"@en .
+
+fo31:Coverage-14_3_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "14.3.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:one-or-more is the individual fo31:fnOneOrMore. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "14.3.2 coverage"@en .
+
+fo31:Coverage-14_3_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "14.3.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:exactly-one is the individual fo31:fnExactlyOne. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "14.3.3 coverage"@en .
+
+fo31:Coverage-14_4_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "14.4.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:count is the individual fo31:fnCount. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "14.4.1 coverage"@en .
+
+fo31:Coverage-14_4_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "14.4.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:avg is the individual fo31:fnAvg. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "14.4.2 coverage"@en .
+
+fo31:Coverage-14_4_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "14.4.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:max is the individual fo31:fnMax. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "14.4.3 coverage"@en .
+
+fo31:Coverage-14_4_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "14.4.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:min is the individual fo31:fnMin. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "14.4.4 coverage"@en .
+
+fo31:Coverage-14_4_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "14.4.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:sum is the individual fo31:fnSum. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "14.4.5 coverage"@en .
+
+fo31:Coverage-14_5_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "14.5.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:id is the individual fo31:fnId. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "14.5.1 coverage"@en .
+
+fo31:Coverage-14_5_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "14.5.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:element-with-id is the individual fo31:fnElementWithId. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "14.5.2 coverage"@en .
+
+fo31:Coverage-14_5_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "14.5.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:idref is the individual fo31:fnIdref. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "14.5.3 coverage"@en .
+
+fo31:Coverage-14_5_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "14.5.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:generate-id is the individual fo31:fnGenerateId. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "14.5.4 coverage"@en .
+
+fo31:Coverage-14_6_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "14.6.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:doc is the individual fo31:fnDoc. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "14.6.1 coverage"@en .
+
+fo31:Coverage-14_6_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "14.6.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:doc-available is the individual fo31:fnDocAvailable. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "14.6.2 coverage"@en .
+
+fo31:Coverage-14_6_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "14.6.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:collection is the individual fo31:fnCollection. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "14.6.3 coverage"@en .
+
+fo31:Coverage-14_6_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "14.6.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:uri-collection is the individual fo31:fnUriCollection. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "14.6.4 coverage"@en .
+
+fo31:Coverage-14_6_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "14.6.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:unparsed-text is the individual fo31:fnUnparsedText. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "14.6.5 coverage"@en .
+
+fo31:Coverage-14_6_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "14.6.6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:unparsed-text-lines is the individual fo31:fnUnparsedTextLines. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "14.6.6 coverage"@en .
+
+fo31:Coverage-14_6_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "14.6.7" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:unparsed-text-available is the individual fo31:fnUnparsedTextAvailable. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "14.6.7 coverage"@en .
+
+fo31:Coverage-14_6_8 a cov:ClauseCoverage ;
+    cov:clauseNumber "14.6.8" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:environment-variable is the individual fo31:fnEnvironmentVariable. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "14.6.8 coverage"@en .
+
+fo31:Coverage-14_6_9 a cov:ClauseCoverage ;
+    cov:clauseNumber "14.6.9" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:available-environment-variables is the individual fo31:fnAvailableEnvironmentVariables. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "14.6.9 coverage"@en .
+
+fo31:Coverage-14_7_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "14.7.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:parse-xml is the individual fo31:fnParseXml. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "14.7.1 coverage"@en .
+
+fo31:Coverage-14_7_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "14.7.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:parse-xml-fragment is the individual fo31:fnParseXmlFragment. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "14.7.2 coverage"@en .
+
+fo31:Coverage-14_7_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "14.7.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:serialize is the individual fo31:fnSerialize. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "14.7.3 coverage"@en .
+
+fo31:Coverage-15_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "15.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:position is the individual fo31:fnPosition. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "15.1 coverage"@en .
+
+fo31:Coverage-15_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "15.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:last is the individual fo31:fnLast. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "15.2 coverage"@en .
+
+fo31:Coverage-15_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "15.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:current-dateTime is the individual fo31:fnCurrentDateTime. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "15.3 coverage"@en .
+
+fo31:Coverage-15_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "15.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:current-date is the individual fo31:fnCurrentDate. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "15.4 coverage"@en .
+
+fo31:Coverage-15_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "15.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:current-time is the individual fo31:fnCurrentTime. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "15.5 coverage"@en .
+
+fo31:Coverage-15_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "15.6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:implicit-timezone is the individual fo31:fnImplicitTimezone. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "15.6 coverage"@en .
+
+fo31:Coverage-15_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "15.7" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:default-collation is the individual fo31:fnDefaultCollation. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "15.7 coverage"@en .
+
+fo31:Coverage-15_8 a cov:ClauseCoverage ;
+    cov:clauseNumber "15.8" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:default-language is the individual fo31:fnDefaultLanguage. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "15.8 coverage"@en .
+
+fo31:Coverage-15_9 a cov:ClauseCoverage ;
+    cov:clauseNumber "15.9" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:static-base-uri is the individual fo31:fnStaticBaseUri. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "15.9 coverage"@en .
+
+fo31:Coverage-16_1_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "16.1.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:function-lookup is the individual fo31:fnFunctionLookup. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "16.1.1 coverage"@en .
+
+fo31:Coverage-16_1_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "16.1.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:function-name is the individual fo31:fnFunctionName. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "16.1.2 coverage"@en .
+
+fo31:Coverage-16_1_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "16.1.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:function-arity is the individual fo31:fnFunctionArity. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "16.1.3 coverage"@en .
+
+fo31:Coverage-16_2_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "16.2.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:for-each is the individual fo31:fnForEach. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "16.2.1 coverage"@en .
+
+fo31:Coverage-16_2_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "16.2.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:filter is the individual fo31:fnFilter. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "16.2.2 coverage"@en .
+
+fo31:Coverage-16_2_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "16.2.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:fold-left is the individual fo31:fnFoldLeft. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "16.2.3 coverage"@en .
+
+fo31:Coverage-16_2_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "16.2.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:fold-right is the individual fo31:fnFoldRight. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "16.2.4 coverage"@en .
+
+fo31:Coverage-16_2_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "16.2.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:for-each-pair is the individual fo31:fnForEachPair. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "16.2.5 coverage"@en .
+
+fo31:Coverage-16_2_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "16.2.6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:sort is the individual fo31:fnSort. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "16.2.6 coverage"@en .
+
+fo31:Coverage-16_2_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "16.2.7" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:apply is the individual fo31:fnApply. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "16.2.7 coverage"@en .
+
+fo31:Coverage-16_3_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "16.3.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:load-xquery-module is the individual fo31:fnLoadXqueryModule. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "16.3.1 coverage"@en .
+
+fo31:Coverage-16_3_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "16.3.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:transform is the individual fo31:fnTransform. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "16.3.2 coverage"@en .
+
+fo31:Coverage-17_1_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "17.1.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "op:same-key is the individual fo31:opSameKey. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "17.1.1 coverage"@en .
+
+fo31:Coverage-17_1_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "17.1.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "map:merge is the individual fo31:mapMerge. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "17.1.2 coverage"@en .
+
+fo31:Coverage-17_1_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "17.1.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "map:size is the individual fo31:mapSize. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "17.1.3 coverage"@en .
+
+fo31:Coverage-17_1_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "17.1.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "map:keys is the individual fo31:mapKeys. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "17.1.4 coverage"@en .
+
+fo31:Coverage-17_1_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "17.1.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "map:contains is the individual fo31:mapContains. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "17.1.5 coverage"@en .
+
+fo31:Coverage-17_1_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "17.1.6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "map:get is the individual fo31:mapGet. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "17.1.6 coverage"@en .
+
+fo31:Coverage-17_1_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "17.1.7" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "map:find is the individual fo31:mapFind. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "17.1.7 coverage"@en .
+
+fo31:Coverage-17_1_8 a cov:ClauseCoverage ;
+    cov:clauseNumber "17.1.8" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "map:put is the individual fo31:mapPut. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "17.1.8 coverage"@en .
+
+fo31:Coverage-17_1_9 a cov:ClauseCoverage ;
+    cov:clauseNumber "17.1.9" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "map:entry is the individual fo31:mapEntry. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "17.1.9 coverage"@en .
+
+fo31:Coverage-17_1_10 a cov:ClauseCoverage ;
+    cov:clauseNumber "17.1.10" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "map:remove is the individual fo31:mapRemove. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "17.1.10 coverage"@en .
+
+fo31:Coverage-17_1_11 a cov:ClauseCoverage ;
+    cov:clauseNumber "17.1.11" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "map:for-each is the individual fo31:mapForEach. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "17.1.11 coverage"@en .
+
+fo31:Coverage-17_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "17.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 17.2 (Other Operations on Maps) states a map, array, or JSON conversion. A map is xdm:MapItem and an array is xdm:ArrayItem. The conversion rules are not OWL axioms."@en ;
+    rdfs:label "17.2 coverage"@en .
+
+fo31:Coverage-17_3_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "17.3.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "array:size is the individual fo31:arraySize. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "17.3.1 coverage"@en .
+
+fo31:Coverage-17_3_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "17.3.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "array:get is the individual fo31:arrayGet. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "17.3.2 coverage"@en .
+
+fo31:Coverage-17_3_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "17.3.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "array:put is the individual fo31:arrayPut. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "17.3.3 coverage"@en .
+
+fo31:Coverage-17_3_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "17.3.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "array:append is the individual fo31:arrayAppend. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "17.3.4 coverage"@en .
+
+fo31:Coverage-17_3_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "17.3.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "array:subarray is the individual fo31:arraySubarray. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "17.3.5 coverage"@en .
+
+fo31:Coverage-17_3_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "17.3.6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "array:remove is the individual fo31:arrayRemove. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "17.3.6 coverage"@en .
+
+fo31:Coverage-17_3_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "17.3.7" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "array:insert-before is the individual fo31:arrayInsertBefore. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "17.3.7 coverage"@en .
+
+fo31:Coverage-17_3_8 a cov:ClauseCoverage ;
+    cov:clauseNumber "17.3.8" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "array:head is the individual fo31:arrayHead. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "17.3.8 coverage"@en .
+
+fo31:Coverage-17_3_9 a cov:ClauseCoverage ;
+    cov:clauseNumber "17.3.9" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "array:tail is the individual fo31:arrayTail. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "17.3.9 coverage"@en .
+
+fo31:Coverage-17_3_10 a cov:ClauseCoverage ;
+    cov:clauseNumber "17.3.10" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "array:reverse is the individual fo31:arrayReverse. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "17.3.10 coverage"@en .
+
+fo31:Coverage-17_3_11 a cov:ClauseCoverage ;
+    cov:clauseNumber "17.3.11" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "array:join is the individual fo31:arrayJoin. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "17.3.11 coverage"@en .
+
+fo31:Coverage-17_3_12 a cov:ClauseCoverage ;
+    cov:clauseNumber "17.3.12" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "array:for-each is the individual fo31:arrayForEach. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "17.3.12 coverage"@en .
+
+fo31:Coverage-17_3_13 a cov:ClauseCoverage ;
+    cov:clauseNumber "17.3.13" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "array:filter is the individual fo31:arrayFilter. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "17.3.13 coverage"@en .
+
+fo31:Coverage-17_3_14 a cov:ClauseCoverage ;
+    cov:clauseNumber "17.3.14" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "array:fold-left is the individual fo31:arrayFoldLeft. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "17.3.14 coverage"@en .
+
+fo31:Coverage-17_3_15 a cov:ClauseCoverage ;
+    cov:clauseNumber "17.3.15" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "array:fold-right is the individual fo31:arrayFoldRight. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "17.3.15 coverage"@en .
+
+fo31:Coverage-17_3_16 a cov:ClauseCoverage ;
+    cov:clauseNumber "17.3.16" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "array:for-each-pair is the individual fo31:arrayForEachPair. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "17.3.16 coverage"@en .
+
+fo31:Coverage-17_3_17 a cov:ClauseCoverage ;
+    cov:clauseNumber "17.3.17" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "array:sort is the individual fo31:arraySort. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "17.3.17 coverage"@en .
+
+fo31:Coverage-17_3_18 a cov:ClauseCoverage ;
+    cov:clauseNumber "17.3.18" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "array:flatten is the individual fo31:arrayFlatten. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "17.3.18 coverage"@en .
+
+fo31:Coverage-17_4_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "17.4.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 17.4.1 (Representing JSON using maps and arrays) states a map, array, or JSON conversion. A map is xdm:MapItem and an array is xdm:ArrayItem. The conversion rules are not OWL axioms."@en ;
+    rdfs:label "17.4.1 coverage"@en .
+
+fo31:Coverage-17_4_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "17.4.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 17.4.2 (XML Representation of JSON) states a map, array, or JSON conversion. A map is xdm:MapItem and an array is xdm:ArrayItem. The conversion rules are not OWL axioms."@en ;
+    rdfs:label "17.4.2 coverage"@en .
+
+fo31:Coverage-17_5_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "17.5.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:parse-json is the individual fo31:fnParseJson. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "17.5.1 coverage"@en .
+
+fo31:Coverage-17_5_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "17.5.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:json-doc is the individual fo31:fnJsonDoc. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "17.5.2 coverage"@en .
+
+fo31:Coverage-17_5_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "17.5.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:json-to-xml is the individual fo31:fnJsonToXml. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "17.5.3 coverage"@en .
+
+fo31:Coverage-17_5_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "17.5.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "fn:xml-to-json is the individual fo31:fnXmlToJson. The function body or operator table is not an OWL axiom, and this section is not one class per operator."@en ;
+    rdfs:label "17.5.4 coverage"@en .
+
+fo31:Coverage-18_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "18.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 18.1 (Constructor functions for XML Schema built-in atomic types) states constructor or cast behavior for schema datatypes. fo31:ConstructorFunction is the signature class. Per-type constructors are datatype names, not one class per type, and the conversion table is not an OWL axiom."@en ;
+    rdfs:label "18.1 coverage"@en .
+
+fo31:Coverage-18_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "18.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 18.2 (Constructor functions for xs:QName and xs:NOTATION) states constructor or cast behavior for schema datatypes. fo31:ConstructorFunction is the signature class. Per-type constructors are datatype names, not one class per type, and the conversion table is not an OWL axiom."@en ;
+    rdfs:label "18.2 coverage"@en .
+
+fo31:Coverage-18_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "18.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 18.3 (Constructor functions for XML Schema built-in list types) states constructor or cast behavior for schema datatypes. fo31:ConstructorFunction is the signature class. Per-type constructors are datatype names, not one class per type, and the conversion table is not an OWL axiom."@en ;
+    rdfs:label "18.3 coverage"@en .
+
+fo31:Coverage-18_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "18.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 18.4 (Constructor functions for XML Schema built-in union types) states constructor or cast behavior for schema datatypes. fo31:ConstructorFunction is the signature class. Per-type constructors are datatype names, not one class per type, and the conversion table is not an OWL axiom."@en ;
+    rdfs:label "18.4 coverage"@en .
+
+fo31:Coverage-18_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "18.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 18.5 (Constructor functions for user-defined types) states constructor or cast behavior for schema datatypes. fo31:ConstructorFunction is the signature class. Per-type constructors are datatype names, not one class per type, and the conversion table is not an OWL axiom."@en ;
+    rdfs:label "18.5 coverage"@en .
+
+fo31:Coverage-19_1_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "19.1.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 19.1.1 (Casting to xs:string and xs:untypedAtomic) states a casting table. fo31:Cast is the conversion event. The allowed pairs are not OWL axioms."@en ;
+    rdfs:label "19.1.1 coverage"@en .
+
+fo31:Coverage-19_1_2_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "19.1.2.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 19.1.2.1 (Casting to xs:float) states a casting table. fo31:Cast is the conversion event. The allowed pairs are not OWL axioms."@en ;
+    rdfs:label "19.1.2.1 coverage"@en .
+
+fo31:Coverage-19_1_2_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "19.1.2.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 19.1.2.2 (Casting to xs:double) states a casting table. fo31:Cast is the conversion event. The allowed pairs are not OWL axioms."@en ;
+    rdfs:label "19.1.2.2 coverage"@en .
+
+fo31:Coverage-19_1_2_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "19.1.2.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 19.1.2.3 (Casting to xs:decimal) states a casting table. fo31:Cast is the conversion event. The allowed pairs are not OWL axioms."@en ;
+    rdfs:label "19.1.2.3 coverage"@en .
+
+fo31:Coverage-19_1_2_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "19.1.2.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 19.1.2.4 (Casting to xs:integer) states a casting table. fo31:Cast is the conversion event. The allowed pairs are not OWL axioms."@en ;
+    rdfs:label "19.1.2.4 coverage"@en .
+
+fo31:Coverage-19_1_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "19.1.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 19.1.3 (Casting to duration types) states a casting table. fo31:Cast is the conversion event. The allowed pairs are not OWL axioms."@en ;
+    rdfs:label "19.1.3 coverage"@en .
+
+fo31:Coverage-19_1_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "19.1.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 19.1.4 (Casting to date and time types) states a casting table. fo31:Cast is the conversion event. The allowed pairs are not OWL axioms."@en ;
+    rdfs:label "19.1.4 coverage"@en .
+
+fo31:Coverage-19_1_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "19.1.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 19.1.5 (Casting to xs:boolean) states a casting table. fo31:Cast is the conversion event. The allowed pairs are not OWL axioms."@en ;
+    rdfs:label "19.1.5 coverage"@en .
+
+fo31:Coverage-19_1_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "19.1.6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 19.1.6 (Casting to xs:base64Binary and xs:hexBinary) states a casting table. fo31:Cast is the conversion event. The allowed pairs are not OWL axioms."@en ;
+    rdfs:label "19.1.6 coverage"@en .
+
+fo31:Coverage-19_1_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "19.1.7" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 19.1.7 (Casting to xs:anyURI) states a casting table. fo31:Cast is the conversion event. The allowed pairs are not OWL axioms."@en ;
+    rdfs:label "19.1.7 coverage"@en .
+
+fo31:Coverage-19_1_8 a cov:ClauseCoverage ;
+    cov:clauseNumber "19.1.8" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 19.1.8 (Casting to xs:QName and xs:NOTATION) states a casting table. fo31:Cast is the conversion event. The allowed pairs are not OWL axioms."@en ;
+    rdfs:label "19.1.8 coverage"@en .
+
+fo31:Coverage-19_1_9 a cov:ClauseCoverage ;
+    cov:clauseNumber "19.1.9" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 19.1.9 (Casting to xs:ENTITY) states a casting table. fo31:Cast is the conversion event. The allowed pairs are not OWL axioms."@en ;
+    rdfs:label "19.1.9 coverage"@en .
+
+fo31:Coverage-19_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "19.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 19.2 (Casting from xs:string and xs:untypedAtomic) states a casting table. fo31:Cast is the conversion event. The allowed pairs are not OWL axioms."@en ;
+    rdfs:label "19.2 coverage"@en .
+
+fo31:Coverage-19_3_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "19.3.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 19.3.1 (Casting to derived types) states a casting table. fo31:Cast is the conversion event. The allowed pairs are not OWL axioms."@en ;
+    rdfs:label "19.3.1 coverage"@en .
+
+fo31:Coverage-19_3_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "19.3.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 19.3.2 (Casting from derived types to parent types) states a casting table. fo31:Cast is the conversion event. The allowed pairs are not OWL axioms."@en ;
+    rdfs:label "19.3.2 coverage"@en .
+
+fo31:Coverage-19_3_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "19.3.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 19.3.3 (Casting within a branch of the type hierarchy) states a casting table. fo31:Cast is the conversion event. The allowed pairs are not OWL axioms."@en ;
+    rdfs:label "19.3.3 coverage"@en .
+
+fo31:Coverage-19_3_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "19.3.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 19.3.4 (Casting across the type hierarchy) states a casting table. fo31:Cast is the conversion event. The allowed pairs are not OWL axioms."@en ;
+    rdfs:label "19.3.4 coverage"@en .
+
+fo31:Coverage-19_3_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "19.3.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 19.3.5 (Casting to union types) states a casting table. fo31:Cast is the conversion event. The allowed pairs are not OWL axioms."@en ;
+    rdfs:label "19.3.5 coverage"@en .
+
+fo31:Coverage-19_3_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "19.3.6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 19.3.6 (Casting to list types) states a casting table. fo31:Cast is the conversion event. The allowed pairs are not OWL axioms."@en ;
+    rdfs:label "19.3.6 coverage"@en .
+
+fo31:Coverage-A_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "A.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section A.1 (Normative references) is a bibliography. The entries are citation records in the references module. They are not domain classes."@en ;
+    rdfs:label "A.1 coverage"@en .
+
+fo31:Coverage-A_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "A.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section A.2 (Non-normative references) is a bibliography. The entries are citation records in the references module. They are not domain classes."@en ;
+    rdfs:label "A.2 coverage"@en .
+
+fo31:Coverage-B a cov:ClauseCoverage ;
+    cov:clauseNumber "B" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section B (Error summary) lists error codes. fo31:FunctionFailure is the failure situation. One class per code would not state the condition."@en ;
+    rdfs:label "B coverage"@en .
+
+fo31:Coverage-C_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "C.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section C.1 (Schema for the result of fn:analyze-string) points at schema documents. XML is not imported. The signatures stay individuals of fo31:Signature."@en ;
+    rdfs:label "C.1 coverage"@en .
+
+fo31:Coverage-C_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "C.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section C.2 (Schema for the result of fn:json-to-xml) points at schema documents. XML is not imported. The signatures stay individuals of fo31:Signature."@en ;
+    rdfs:label "C.2 coverage"@en .
+
+fo31:Coverage-D_1_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "D.1.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section D.1.1 (Functions Defined in XSLT) is non-normative. Example functions and compatibility notes are not signatures of this library."@en ;
+    rdfs:label "D.1.1 coverage"@en .
+
+fo31:Coverage-D_1_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "D.1.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section D.1.2 (Functions Defined in XForms) is non-normative. Example functions and compatibility notes are not signatures of this library."@en ;
+    rdfs:label "D.1.2 coverage"@en .
+
+fo31:Coverage-D_1_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "D.1.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section D.1.3 (Function Defined in XQuery Update 1.0) is non-normative. Example functions and compatibility notes are not signatures of this library."@en ;
+    rdfs:label "D.1.3 coverage"@en .
+
+fo31:Coverage-D_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "D.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section D.2 (Functions Defined by Community Groups) is non-normative. Example functions and compatibility notes are not signatures of this library."@en ;
+    rdfs:label "D.2 coverage"@en .
+
+fo31:Coverage-D_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "D.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section D.3 (The FunctX Library) is non-normative. Example functions and compatibility notes are not signatures of this library."@en ;
+    rdfs:label "D.3 coverage"@en .
+
+fo31:Coverage-D_4_1_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "D.4.1.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section D.4.1.1 (eg:if-empty) is non-normative. Example functions and compatibility notes are not signatures of this library."@en ;
+    rdfs:label "D.4.1.1 coverage"@en .
+
+fo31:Coverage-D_4_1_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "D.4.1.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section D.4.1.2 (eg:if-absent) is non-normative. Example functions and compatibility notes are not signatures of this library."@en ;
+    rdfs:label "D.4.1.2 coverage"@en .
+
+fo31:Coverage-D_4_2_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "D.4.2.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section D.4.2.1 (eg:value-union) is non-normative. Example functions and compatibility notes are not signatures of this library."@en ;
+    rdfs:label "D.4.2.1 coverage"@en .
+
+fo31:Coverage-D_4_2_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "D.4.2.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section D.4.2.2 (eg:value-intersect) is non-normative. Example functions and compatibility notes are not signatures of this library."@en ;
+    rdfs:label "D.4.2.2 coverage"@en .
+
+fo31:Coverage-D_4_2_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "D.4.2.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section D.4.2.3 (eg:value-except) is non-normative. Example functions and compatibility notes are not signatures of this library."@en ;
+    rdfs:label "D.4.2.3 coverage"@en .
+
+fo31:Coverage-D_4_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "D.4.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section D.4.3 (eg:index-of-node) is non-normative. Example functions and compatibility notes are not signatures of this library."@en ;
+    rdfs:label "D.4.3 coverage"@en .
+
+fo31:Coverage-D_4_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "D.4.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section D.4.4 (eg:string-pad) is non-normative. Example functions and compatibility notes are not signatures of this library."@en ;
+    rdfs:label "D.4.4 coverage"@en .
+
+fo31:Coverage-D_4_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "D.4.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section D.4.5 (eg:distinct-nodes-stable) is non-normative. Example functions and compatibility notes are not signatures of this library."@en ;
+    rdfs:label "D.4.5 coverage"@en .
+
+fo31:Coverage-D_4_6_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "D.4.6.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section D.4.6.1 (eg:highest) is non-normative. Example functions and compatibility notes are not signatures of this library."@en ;
+    rdfs:label "D.4.6.1 coverage"@en .
+
+fo31:Coverage-D_4_6_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "D.4.6.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section D.4.6.2 (eg:lowest) is non-normative. Example functions and compatibility notes are not signatures of this library."@en ;
+    rdfs:label "D.4.6.2 coverage"@en .
+
+fo31:Coverage-E a cov:ClauseCoverage ;
+    cov:clauseNumber "E" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section E (Checklist of implementation-defined features (Non-Normative)) is non-normative. Example functions and compatibility notes are not signatures of this library."@en ;
+    rdfs:label "E coverage"@en .
+
+fo31:Coverage-F_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "F.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section F.1 (Substantive changes) is non-normative. Example functions and compatibility notes are not signatures of this library."@en ;
+    rdfs:label "F.1 coverage"@en .
+
+fo31:Coverage-F_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "F.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section F.2 (Editorial and procedural changes) is non-normative. Example functions and compatibility notes are not signatures of this library."@en ;
+    rdfs:label "F.2 coverage"@en .
+
+fo31:Coverage-F_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "F.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section F.3 (Changes since the Candidate Recommendation of 18 December 2014) is non-normative. Example functions and compatibility notes are not signatures of this library."@en ;
+    rdfs:label "F.3 coverage"@en .
+
+fo31:Coverage-F_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "F.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section F.4 (Changes since the Candidate Recommendation of 13 December 2016) is non-normative. Example functions and compatibility notes are not signatures of this library."@en ;
+    rdfs:label "F.4 coverage"@en .
+
+fo31:Coverage-F_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "F.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section F.5 (Changes since the Proposed Recommendation of 17 January 2017) is non-normative. Example functions and compatibility notes are not signatures of this library."@en ;
+    rdfs:label "F.5 coverage"@en .
+
+fo31:Coverage-G a cov:ClauseCoverage ;
+    cov:clauseNumber "G" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section G (Compatibility with Previous Versions (Non-Normative)) is non-normative. Example functions and compatibility notes are not signatures of this library."@en ;
+    rdfs:label "G coverage"@en .

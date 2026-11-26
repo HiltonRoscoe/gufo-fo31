@@ -1,0 +1,465 @@
+FILE references/REC-xpath-functions-31-20170321.html
+SECTIONS
+xpath-and-xquery-functions-and-operators-3-1		  XPath and XQuery Functions and Operators 3.1           
+w3c-recommendation-21-march-2017	xpath-and-xquery-functions-and-operators-3-1	  W3C Recommendation 21 March 2017          
+abstract	xpath-and-xquery-functions-and-operators-3-1	  Abstract          
+status-of-this-document	xpath-and-xquery-functions-and-operators-3-1	  Status of this Document          
+select-op	xpath-and-xquery-functions-and-operators-3-1	  Table of Contents          
+1-introduction	xpath-and-xquery-functions-and-operators-3-1	  1 Introduction             
+1-1-conformance	1-introduction	  1.1 Conformance                
+1-2-namespaces-and-prefixes	1-introduction	  1.2 Namespaces and prefixes                
+1-3-function-overloading	1-introduction	  1.3 Function overloading                
+1-4-function-signatures-and-descriptions	1-introduction	  1.4 Function signatures and descriptions                
+1-5-options	1-introduction	  1.5 Options                
+option-parameter-conventions	1-introduction	  1.6 Type System                
+1-6-1-item-types	option-parameter-conventions	  1.6.1 Item Types                   
+1-6-2-schema-type-hierarchy	option-parameter-conventions	  1.6.2 Schema Type Hierarchy                   
+1-6-3-atomic-type-hierarchy	option-parameter-conventions	  1.6.3 Atomic Type Hierarchy                   
+1-7-terminology	1-introduction	  1.7 Terminology                
+1-7-1-strings-characters-and-codepoints	1-7-terminology	  1.7.1 Strings, characters, and codepoints                   
+codepoint	1-7-terminology	  1.7.2 Namespaces and URIs                   
+dt-uri	1-7-terminology	  1.7.3 Conformance terminology                   
+implementation-dependent	1-7-terminology	  1.7.4 Properties of functions                   
+dt-nondeterministic-wrt-ordering	xpath-and-xquery-functions-and-operators-3-1	  2 Accessors             
+2-1-fn-node-name	dt-nondeterministic-wrt-ordering	  2.1 fn:node-name                
+2-2-fn-nilled	dt-nondeterministic-wrt-ordering	  2.2 fn:nilled                
+2-3-fn-string	dt-nondeterministic-wrt-ordering	  2.3 fn:string                
+2-4-fn-data	dt-nondeterministic-wrt-ordering	  2.4 fn:data                
+2-5-fn-base-uri	dt-nondeterministic-wrt-ordering	  2.5 fn:base-uri                
+2-6-fn-document-uri	dt-nondeterministic-wrt-ordering	  2.6 fn:document-uri                
+3-errors-and-diagnostics	xpath-and-xquery-functions-and-operators-3-1	  3 Errors and diagnostics             
+3-1-raising-errors	3-errors-and-diagnostics	  3.1 Raising errors                
+3-1-1-fn-error	3-1-raising-errors	  3.1.1 fn:error                   
+3-2-diagnostic-tracing	3-errors-and-diagnostics	  3.2 Diagnostic tracing                
+3-2-1-fn-trace	3-2-diagnostic-tracing	  3.2.1 fn:trace                   
+4-functions-and-operators-on-numerics	xpath-and-xquery-functions-and-operators-3-1	  4 Functions and operators on numerics             
+4-1-numeric-types	4-functions-and-operators-on-numerics	  4.1 Numeric types                
+4-2-arithmetic-operators-on-numeric-values	4-functions-and-operators-on-numerics	  4.2 Arithmetic operators on numeric values                
+4-2-1-op-numeric-add	4-2-arithmetic-operators-on-numeric-values	  4.2.1 op:numeric-add                   
+4-2-2-op-numeric-subtract	4-2-arithmetic-operators-on-numeric-values	  4.2.2 op:numeric-subtract                   
+4-2-3-op-numeric-multiply	4-2-arithmetic-operators-on-numeric-values	  4.2.3 op:numeric-multiply                   
+4-2-4-op-numeric-divide	4-2-arithmetic-operators-on-numeric-values	  4.2.4 op:numeric-divide                   
+4-2-5-op-numeric-integer-divide	4-2-arithmetic-operators-on-numeric-values	  4.2.5 op:numeric-integer-divide                   
+4-2-6-op-numeric-mod	4-2-arithmetic-operators-on-numeric-values	  4.2.6 op:numeric-mod                   
+4-2-7-op-numeric-unary-plus	4-2-arithmetic-operators-on-numeric-values	  4.2.7 op:numeric-unary-plus                   
+4-2-8-op-numeric-unary-minus	4-2-arithmetic-operators-on-numeric-values	  4.2.8 op:numeric-unary-minus                   
+4-3-comparison-operators-on-numeric-values	4-functions-and-operators-on-numerics	  4.3 Comparison operators on numeric values                
+4-3-1-op-numeric-equal	4-3-comparison-operators-on-numeric-values	  4.3.1 op:numeric-equal                   
+4-3-2-op-numeric-less-than	4-3-comparison-operators-on-numeric-values	  4.3.2 op:numeric-less-than                   
+4-3-3-op-numeric-greater-than	4-3-comparison-operators-on-numeric-values	  4.3.3 op:numeric-greater-than                   
+4-4-functions-on-numeric-values	4-functions-and-operators-on-numerics	  4.4 Functions on numeric values                
+4-4-1-fn-abs	4-4-functions-on-numeric-values	  4.4.1 fn:abs                   
+4-4-2-fn-ceiling	4-4-functions-on-numeric-values	  4.4.2 fn:ceiling                   
+4-4-3-fn-floor	4-4-functions-on-numeric-values	  4.4.3 fn:floor                   
+4-4-4-fn-round	4-4-functions-on-numeric-values	  4.4.4 fn:round                   
+4-4-5-fn-round-half-to-even	4-4-functions-on-numeric-values	  4.4.5 fn:round-half-to-even                   
+4-5-parsing-numbers	4-functions-and-operators-on-numerics	  4.5 Parsing numbers                
+4-5-1-fn-number	4-5-parsing-numbers	  4.5.1 fn:number                   
+4-6-formatting-integers	4-functions-and-operators-on-numerics	  4.6 Formatting integers                
+4-6-1-fn-format-integer	4-6-formatting-integers	  4.6.1 fn:format-integer                   
+4-7-formatting-numbers	4-functions-and-operators-on-numerics	  4.7 Formatting numbers                
+4-7-1-defining-a-decimal-format	4-7-formatting-numbers	  4.7.1 Defining a decimal format                   
+dt-optional-digit-character	4-7-formatting-numbers	  4.7.2 fn:format-number                   
+4-7-3-syntax-of-the-picture-string	4-7-formatting-numbers	  4.7.3 Syntax of the picture string                   
+dt-picture-string	4-7-formatting-numbers	  4.7.4 Analyzing the picture string                   
+4-7-5-formatting-the-number	4-7-formatting-numbers	  4.7.5 Formatting the number                   
+4-8-trigonometric-and-exponential-functions	4-functions-and-operators-on-numerics	  4.8 Trigonometric and exponential functions                
+4-8-1-math-pi	4-8-trigonometric-and-exponential-functions	  4.8.1 math:pi                   
+4-8-2-math-exp	4-8-trigonometric-and-exponential-functions	  4.8.2 math:exp                   
+4-8-3-math-exp10	4-8-trigonometric-and-exponential-functions	  4.8.3 math:exp10                   
+4-8-4-math-log	4-8-trigonometric-and-exponential-functions	  4.8.4 math:log                   
+4-8-5-math-log10	4-8-trigonometric-and-exponential-functions	  4.8.5 math:log10                   
+4-8-6-math-pow	4-8-trigonometric-and-exponential-functions	  4.8.6 math:pow                   
+4-8-7-math-sqrt	4-8-trigonometric-and-exponential-functions	  4.8.7 math:sqrt                   
+4-8-8-math-sin	4-8-trigonometric-and-exponential-functions	  4.8.8 math:sin                   
+4-8-9-math-cos	4-8-trigonometric-and-exponential-functions	  4.8.9 math:cos                   
+4-8-10-math-tan	4-8-trigonometric-and-exponential-functions	  4.8.10 math:tan                   
+4-8-11-math-asin	4-8-trigonometric-and-exponential-functions	  4.8.11 math:asin                   
+4-8-12-math-acos	4-8-trigonometric-and-exponential-functions	  4.8.12 math:acos                   
+4-8-13-math-atan	4-8-trigonometric-and-exponential-functions	  4.8.13 math:atan                   
+4-8-14-math-atan2	4-8-trigonometric-and-exponential-functions	  4.8.14 math:atan2                   
+4-9-random-numbers	4-functions-and-operators-on-numerics	  4.9 Random Numbers                
+4-9-1-fn-random-number-generator	4-9-random-numbers	  4.9.1 fn:random-number-generator                   
+5-functions-on-strings	xpath-and-xquery-functions-and-operators-3-1	  5 Functions on strings             
+5-1-string-types	5-functions-on-strings	  5.1 String types                
+5-2-functions-to-assemble-and-disassemble-strings	5-functions-on-strings	  5.2 Functions to assemble and disassemble strings                
+5-2-1-fn-codepoints-to-string	5-2-functions-to-assemble-and-disassemble-strings	  5.2.1 fn:codepoints-to-string                   
+5-2-2-fn-string-to-codepoints	5-2-functions-to-assemble-and-disassemble-strings	  5.2.2 fn:string-to-codepoints                   
+5-3-comparison-of-strings	5-functions-on-strings	  5.3 Comparison of strings                
+5-3-1-collations	5-3-comparison-of-strings	  5.3.1 Collations                   
+5-3-2-the-unicode-codepoint-collation	5-3-comparison-of-strings	  5.3.2 The Unicode Codepoint Collation                   
+dt-codepoint-collation	5-3-comparison-of-strings	  5.3.3 The Unicode Collation Algorithm                   
+5-3-4-the-html-ascii-case-insensitive-collation	5-3-comparison-of-strings	  5.3.4 The HTML ASCII Case-Insensitive Collation                   
+5-3-5-choosing-a-collation	5-3-comparison-of-strings	  5.3.5 Choosing a collation                   
+5-3-6-fn-compare	5-3-comparison-of-strings	  5.3.6 fn:compare                   
+5-3-7-fn-codepoint-equal	5-3-comparison-of-strings	  5.3.7 fn:codepoint-equal                   
+5-3-8-fn-collation-key	5-3-comparison-of-strings	  5.3.8 fn:collation-key                   
+5-3-9-fn-contains-token	5-3-comparison-of-strings	  5.3.9 fn:contains-token                   
+5-4-functions-on-string-values	5-functions-on-strings	  5.4 Functions on string values                
+5-4-1-fn-concat	5-4-functions-on-string-values	  5.4.1 fn:concat                   
+5-4-2-fn-string-join	5-4-functions-on-string-values	  5.4.2 fn:string-join                   
+xyz	5-4-functions-on-string-values	  5.4.3 fn:substring                   
+5-4-4-fn-string-length	5-4-functions-on-string-values	  5.4.4 fn:string-length                   
+5-4-5-fn-normalize-space	5-4-functions-on-string-values	  5.4.5 fn:normalize-space                   
+5-4-6-fn-normalize-unicode	5-4-functions-on-string-values	  5.4.6 fn:normalize-unicode                   
+5-4-7-fn-upper-case	5-4-functions-on-string-values	  5.4.7 fn:upper-case                   
+5-4-8-fn-lower-case	5-4-functions-on-string-values	  5.4.8 fn:lower-case                   
+5-4-9-fn-translate	5-4-functions-on-string-values	  5.4.9 fn:translate                   
+5-5-functions-based-on-substring-matching	5-functions-on-strings	  5.5 Functions based on substring matching                
+5-5-1-fn-contains	5-5-functions-based-on-substring-matching	  5.5.1 fn:contains                   
+5-5-2-fn-starts-with	5-5-functions-based-on-substring-matching	  5.5.2 fn:starts-with                   
+5-5-3-fn-ends-with	5-5-functions-based-on-substring-matching	  5.5.3 fn:ends-with                   
+5-5-4-fn-substring-before	5-5-functions-based-on-substring-matching	  5.5.4 fn:substring-before                   
+5-5-5-fn-substring-after	5-5-functions-based-on-substring-matching	  5.5.5 fn:substring-after                   
+5-6-string-functions-that-use-regular-expressions	5-functions-on-strings	  5.6 String functions that use regular expressions                
+5-6-1-regular-expression-syntax	5-6-string-functions-that-use-regular-expressions	  5.6.1 Regular expression syntax                   
+5-6-1-1-matching-the-start-and-end-of-the-string	5-6-1-regular-expression-syntax	  5.6.1.1 Matching the Start and End of the String                      
+5-6-1-2-reluctant-quantifiers	5-6-1-regular-expression-syntax	  5.6.1.2 Reluctant Quantifiers                      
+5-6-1-3-captured-sub-expressions	5-6-1-regular-expression-syntax	  5.6.1.3 Captured Sub-Expressions                      
+dt-capturing-subexpression	5-6-1-regular-expression-syntax	  5.6.1.4 Back-References                      
+5-6-1-5-unicode-block-names	5-6-1-regular-expression-syntax	  5.6.1.5 Unicode Block Names                      
+5-6-2-flags	5-6-string-functions-that-use-regular-expressions	  5.6.2 Flags                   
+5-6-3-fn-matches	5-6-string-functions-that-use-regular-expressions	  5.6.3 fn:matches                   
+5-6-4-fn-replace	5-6-string-functions-that-use-regular-expressions	  5.6.4 fn:replace                   
+5-6-5-fn-tokenize	5-6-string-functions-that-use-regular-expressions	  5.6.5 fn:tokenize                   
+5-6-6-fn-analyze-string	5-6-string-functions-that-use-regular-expressions	  5.6.6 fn:analyze-string                   
+6-functions-that-manipulate-uris	xpath-and-xquery-functions-and-operators-3-1	  6 Functions that manipulate URIs             
+6-1-fn-resolve-uri	6-functions-that-manipulate-uris	  6.1 fn:resolve-uri                
+6-2-fn-encode-for-uri	6-functions-that-manipulate-uris	  6.2 fn:encode-for-uri                
+6-3-fn-iri-to-uri	6-functions-that-manipulate-uris	  6.3 fn:iri-to-uri                
+6-4-fn-escape-html-uri	6-functions-that-manipulate-uris	  6.4 fn:escape-html-uri                
+7-functions-and-operators-on-boolean-values	xpath-and-xquery-functions-and-operators-3-1	  7 Functions and operators on Boolean values             
+7-1-boolean-constant-functions	7-functions-and-operators-on-boolean-values	  7.1 Boolean constant functions                
+7-1-1-fn-true	7-1-boolean-constant-functions	  7.1.1 fn:true                   
+7-1-2-fn-false	7-1-boolean-constant-functions	  7.1.2 fn:false                   
+7-2-operators-on-boolean-values	7-functions-and-operators-on-boolean-values	  7.2 Operators on Boolean values                
+7-2-1-op-boolean-equal	7-2-operators-on-boolean-values	  7.2.1 op:boolean-equal                   
+7-2-2-op-boolean-less-than	7-2-operators-on-boolean-values	  7.2.2 op:boolean-less-than                   
+7-2-3-op-boolean-greater-than	7-2-operators-on-boolean-values	  7.2.3 op:boolean-greater-than                   
+7-3-functions-on-boolean-values	7-functions-and-operators-on-boolean-values	  7.3 Functions on Boolean values                
+7-3-1-fn-boolean	7-3-functions-on-boolean-values	  7.3.1 fn:boolean                   
+7-3-2-fn-not	7-3-functions-on-boolean-values	  7.3.2 fn:not                   
+8-functions-and-operators-on-durations	xpath-and-xquery-functions-and-operators-3-1	  8 Functions and operators on durations             
+8-1-two-totally-ordered-subtypes-of-duration	8-functions-and-operators-on-durations	  8.1 Two totally ordered subtypes of duration                
+8-2-comparison-operators-on-durations	8-functions-and-operators-on-durations	  8.2 Comparison operators on durations                
+8-2-1-op-yearmonthduration-less-than	8-2-comparison-operators-on-durations	  8.2.1 op:yearMonthDuration-less-than                   
+8-2-2-op-yearmonthduration-greater-than	8-2-comparison-operators-on-durations	  8.2.2 op:yearMonthDuration-greater-than                   
+8-2-3-op-daytimeduration-less-than	8-2-comparison-operators-on-durations	  8.2.3 op:dayTimeDuration-less-than                   
+8-2-4-op-daytimeduration-greater-than	8-2-comparison-operators-on-durations	  8.2.4 op:dayTimeDuration-greater-than                   
+8-2-5-op-duration-equal	8-2-comparison-operators-on-durations	  8.2.5 op:duration-equal                   
+8-3-component-extraction-functions-on-durations	8-functions-and-operators-on-durations	  8.3 Component extraction functions on durations                
+8-3-1-fn-years-from-duration	8-3-component-extraction-functions-on-durations	  8.3.1 fn:years-from-duration                   
+8-3-2-fn-months-from-duration	8-3-component-extraction-functions-on-durations	  8.3.2 fn:months-from-duration                   
+8-3-3-fn-days-from-duration	8-3-component-extraction-functions-on-durations	  8.3.3 fn:days-from-duration                   
+8-3-4-fn-hours-from-duration	8-3-component-extraction-functions-on-durations	  8.3.4 fn:hours-from-duration                   
+8-3-5-fn-minutes-from-duration	8-3-component-extraction-functions-on-durations	  8.3.5 fn:minutes-from-duration                   
+8-3-6-fn-seconds-from-duration	8-3-component-extraction-functions-on-durations	  8.3.6 fn:seconds-from-duration                   
+8-4-arithmetic-operators-on-durations	8-functions-and-operators-on-durations	  8.4 Arithmetic operators on durations                
+8-4-1-op-add-yearmonthdurations	8-4-arithmetic-operators-on-durations	  8.4.1 op:add-yearMonthDurations                   
+8-4-2-op-subtract-yearmonthdurations	8-4-arithmetic-operators-on-durations	  8.4.2 op:subtract-yearMonthDurations                   
+8-4-3-op-multiply-yearmonthduration	8-4-arithmetic-operators-on-durations	  8.4.3 op:multiply-yearMonthDuration                   
+8-4-4-op-divide-yearmonthduration	8-4-arithmetic-operators-on-durations	  8.4.4 op:divide-yearMonthDuration                   
+8-4-5-op-divide-yearmonthduration-by-yearmonthduration	8-4-arithmetic-operators-on-durations	  8.4.5 op:divide-yearMonthDuration-by-yearMonthDuration                   
+8-4-6-op-add-daytimedurations	8-4-arithmetic-operators-on-durations	  8.4.6 op:add-dayTimeDurations                   
+8-4-7-op-subtract-daytimedurations	8-4-arithmetic-operators-on-durations	  8.4.7 op:subtract-dayTimeDurations                   
+8-4-8-op-multiply-daytimeduration	8-4-arithmetic-operators-on-durations	  8.4.8 op:multiply-dayTimeDuration                   
+8-4-9-op-divide-daytimeduration	8-4-arithmetic-operators-on-durations	  8.4.9 op:divide-dayTimeDuration                   
+8-4-10-op-divide-daytimeduration-by-daytimeduration	8-4-arithmetic-operators-on-durations	  8.4.10 op:divide-dayTimeDuration-by-dayTimeDuration                   
+9-functions-and-operators-on-dates-and-times	xpath-and-xquery-functions-and-operators-3-1	  9 Functions and operators on dates and times             
+9-1-date-and-time-types	9-functions-and-operators-on-dates-and-times	  9.1 Date and time types                
+9-1-1-limits-and-precision	9-1-date-and-time-types	  9.1.1 Limits and precision                   
+9-2-date-time-datatype-values	9-functions-and-operators-on-dates-and-times	  9.2 Date/time datatype values                
+9-2-1-examples	9-2-date-time-datatype-values	  9.2.1 Examples                   
+9-3-constructing-a-datetime	9-functions-and-operators-on-dates-and-times	  9.3 Constructing a dateTime                
+9-3-1-fn-datetime	9-3-constructing-a-datetime	  9.3.1 fn:dateTime                   
+9-4-comparison-operators-on-duration-date-and-time-values	9-functions-and-operators-on-dates-and-times	  9.4 Comparison operators on duration, date and time values                
+9-4-1-op-datetime-equal	9-4-comparison-operators-on-duration-date-and-time-values	  9.4.1 op:dateTime-equal                   
+9-4-2-op-datetime-less-than	9-4-comparison-operators-on-duration-date-and-time-values	  9.4.2 op:dateTime-less-than                   
+9-4-3-op-datetime-greater-than	9-4-comparison-operators-on-duration-date-and-time-values	  9.4.3 op:dateTime-greater-than                   
+9-4-4-op-date-equal	9-4-comparison-operators-on-duration-date-and-time-values	  9.4.4 op:date-equal                   
+9-4-5-op-date-less-than	9-4-comparison-operators-on-duration-date-and-time-values	  9.4.5 op:date-less-than                   
+9-4-6-op-date-greater-than	9-4-comparison-operators-on-duration-date-and-time-values	  9.4.6 op:date-greater-than                   
+9-4-7-op-time-equal	9-4-comparison-operators-on-duration-date-and-time-values	  9.4.7 op:time-equal                   
+9-4-8-op-time-less-than	9-4-comparison-operators-on-duration-date-and-time-values	  9.4.8 op:time-less-than                   
+9-4-9-op-time-greater-than	9-4-comparison-operators-on-duration-date-and-time-values	  9.4.9 op:time-greater-than                   
+9-4-10-op-gyearmonth-equal	9-4-comparison-operators-on-duration-date-and-time-values	  9.4.10 op:gYearMonth-equal                   
+9-4-11-op-gyear-equal	9-4-comparison-operators-on-duration-date-and-time-values	  9.4.11 op:gYear-equal                   
+9-4-12-op-gmonthday-equal	9-4-comparison-operators-on-duration-date-and-time-values	  9.4.12 op:gMonthDay-equal                   
+9-4-13-op-gmonth-equal	9-4-comparison-operators-on-duration-date-and-time-values	  9.4.13 op:gMonth-equal                   
+9-4-14-op-gday-equal	9-4-comparison-operators-on-duration-date-and-time-values	  9.4.14 op:gDay-equal                   
+9-5-component-extraction-functions-on-dates-and-times	9-functions-and-operators-on-dates-and-times	  9.5 Component extraction functions on dates and times                
+9-5-1-fn-year-from-datetime	9-5-component-extraction-functions-on-dates-and-times	  9.5.1 fn:year-from-dateTime                   
+9-5-2-fn-month-from-datetime	9-5-component-extraction-functions-on-dates-and-times	  9.5.2 fn:month-from-dateTime                   
+9-5-3-fn-day-from-datetime	9-5-component-extraction-functions-on-dates-and-times	  9.5.3 fn:day-from-dateTime                   
+9-5-4-fn-hours-from-datetime	9-5-component-extraction-functions-on-dates-and-times	  9.5.4 fn:hours-from-dateTime                   
+9-5-5-fn-minutes-from-datetime	9-5-component-extraction-functions-on-dates-and-times	  9.5.5 fn:minutes-from-dateTime                   
+9-5-6-fn-seconds-from-datetime	9-5-component-extraction-functions-on-dates-and-times	  9.5.6 fn:seconds-from-dateTime                   
+9-5-7-fn-timezone-from-datetime	9-5-component-extraction-functions-on-dates-and-times	  9.5.7 fn:timezone-from-dateTime                   
+9-5-8-fn-year-from-date	9-5-component-extraction-functions-on-dates-and-times	  9.5.8 fn:year-from-date                   
+9-5-9-fn-month-from-date	9-5-component-extraction-functions-on-dates-and-times	  9.5.9 fn:month-from-date                   
+9-5-10-fn-day-from-date	9-5-component-extraction-functions-on-dates-and-times	  9.5.10 fn:day-from-date                   
+9-5-11-fn-timezone-from-date	9-5-component-extraction-functions-on-dates-and-times	  9.5.11 fn:timezone-from-date                   
+9-5-12-fn-hours-from-time	9-5-component-extraction-functions-on-dates-and-times	  9.5.12 fn:hours-from-time                   
+9-5-13-fn-minutes-from-time	9-5-component-extraction-functions-on-dates-and-times	  9.5.13 fn:minutes-from-time                   
+9-5-14-fn-seconds-from-time	9-5-component-extraction-functions-on-dates-and-times	  9.5.14 fn:seconds-from-time                   
+9-5-15-fn-timezone-from-time	9-5-component-extraction-functions-on-dates-and-times	  9.5.15 fn:timezone-from-time                   
+9-6-timezone-adjustment-functions-on-dates-and-time-values	9-functions-and-operators-on-dates-and-times	  9.6 Timezone adjustment functions on dates and time values                
+9-6-1-fn-adjust-datetime-to-timezone	9-6-timezone-adjustment-functions-on-dates-and-time-values	  9.6.1 fn:adjust-dateTime-to-timezone                   
+9-6-2-fn-adjust-date-to-timezone	9-6-timezone-adjustment-functions-on-dates-and-time-values	  9.6.2 fn:adjust-date-to-timezone                   
+9-6-3-fn-adjust-time-to-timezone	9-6-timezone-adjustment-functions-on-dates-and-time-values	  9.6.3 fn:adjust-time-to-timezone                   
+9-7-arithmetic-operators-on-durations-dates-and-times	9-functions-and-operators-on-dates-and-times	  9.7 Arithmetic operators on durations, dates and times                
+9-7-1-limits-and-precision	9-7-arithmetic-operators-on-durations-dates-and-times	  9.7.1 Limits and precision                   
+9-7-2-op-subtract-datetimes	9-7-arithmetic-operators-on-durations-dates-and-times	  9.7.2 op:subtract-dateTimes                   
+9-7-3-op-subtract-dates	9-7-arithmetic-operators-on-durations-dates-and-times	  9.7.3 op:subtract-dates                   
+9-7-4-op-subtract-times	9-7-arithmetic-operators-on-durations-dates-and-times	  9.7.4 op:subtract-times                   
+9-7-5-op-add-yearmonthduration-to-datetime	9-7-arithmetic-operators-on-durations-dates-and-times	  9.7.5 op:add-yearMonthDuration-to-dateTime                   
+9-7-6-op-add-daytimeduration-to-datetime	9-7-arithmetic-operators-on-durations-dates-and-times	  9.7.6 op:add-dayTimeDuration-to-dateTime                   
+9-7-7-op-subtract-yearmonthduration-from-datetime	9-7-arithmetic-operators-on-durations-dates-and-times	  9.7.7 op:subtract-yearMonthDuration-from-dateTime                   
+9-7-8-op-subtract-daytimeduration-from-datetime	9-7-arithmetic-operators-on-durations-dates-and-times	  9.7.8 op:subtract-dayTimeDuration-from-dateTime                   
+9-7-9-op-add-yearmonthduration-to-date	9-7-arithmetic-operators-on-durations-dates-and-times	  9.7.9 op:add-yearMonthDuration-to-date                   
+9-7-10-op-add-daytimeduration-to-date	9-7-arithmetic-operators-on-durations-dates-and-times	  9.7.10 op:add-dayTimeDuration-to-date                   
+9-7-11-op-subtract-yearmonthduration-from-date	9-7-arithmetic-operators-on-durations-dates-and-times	  9.7.11 op:subtract-yearMonthDuration-from-date                   
+9-7-12-op-subtract-daytimeduration-from-date	9-7-arithmetic-operators-on-durations-dates-and-times	  9.7.12 op:subtract-dayTimeDuration-from-date                   
+9-7-13-op-add-daytimeduration-to-time	9-7-arithmetic-operators-on-durations-dates-and-times	  9.7.13 op:add-dayTimeDuration-to-time                   
+9-7-14-op-subtract-daytimeduration-from-time	9-7-arithmetic-operators-on-durations-dates-and-times	  9.7.14 op:subtract-dayTimeDuration-from-time                   
+9-8-formatting-dates-and-times	9-functions-and-operators-on-dates-and-times	  9.8 Formatting dates and times                
+9-8-1-fn-format-datetime	9-8-formatting-dates-and-times	  9.8.1 fn:format-dateTime                   
+9-8-2-fn-format-date	9-8-formatting-dates-and-times	  9.8.2 fn:format-date                   
+9-8-3-fn-format-time	9-8-formatting-dates-and-times	  9.8.3 fn:format-time                   
+9-8-4-the-date-time-formatting-functions	9-8-formatting-dates-and-times	  9.8.4 The date/time formatting functions                   
+dt-date-formatting-function	9-8-4-the-date-time-formatting-functions	  9.8.4.1 The picture string                      
+9-8-4-2-the-width-modifier	9-8-4-the-date-time-formatting-functions	  9.8.4.2 The Width Modifier                      
+9-8-4-3-formatting-integer-valued-date-time-components	9-8-4-the-date-time-formatting-functions	  9.8.4.3 Formatting Integer-Valued Date/Time Components                      
+9-8-4-4-formatting-the-year-component	9-8-4-the-date-time-formatting-functions	  9.8.4.4 Formatting the Year Component                      
+9-8-4-5-formatting-fractional-seconds	9-8-4-the-date-time-formatting-functions	  9.8.4.5 Formatting Fractional Seconds                      
+9-8-4-6-formatting-timezones	9-8-4-the-date-time-formatting-functions	  9.8.4.6 Formatting timezones                      
+9-8-4-7-formatting-other-components	9-8-4-the-date-time-formatting-functions	  9.8.4.7 Formatting Other Components                      
+9-8-4-8-the-language-calendar-and-place-arguments	9-8-4-the-date-time-formatting-functions	  9.8.4.8 The language, calendar, and place arguments                      
+9-8-5-examples-of-date-and-time-formatting	9-8-formatting-dates-and-times	  9.8.5 Examples of date and time formatting                   
+9-9-parsing-dates-and-times	9-functions-and-operators-on-dates-and-times	  9.9 Parsing dates and times                
+9-9-1-fn-parse-ietf-date	9-9-parsing-dates-and-times	  9.9.1 fn:parse-ietf-date                   
+10-functions-related-to-qnames	xpath-and-xquery-functions-and-operators-3-1	  10 Functions related to QNames             
+10-1-functions-to-create-a-qname	10-functions-related-to-qnames	  10.1 Functions to create a QName                
+10-1-1-fn-resolve-qname	10-1-functions-to-create-a-qname	  10.1.1 fn:resolve-QName                   
+10-1-2-fn-qname	10-1-functions-to-create-a-qname	  10.1.2 fn:QName                   
+10-2-functions-and-operators-related-to-qnames	10-functions-related-to-qnames	  10.2 Functions and operators related to QNames                
+10-2-1-op-qname-equal	10-2-functions-and-operators-related-to-qnames	  10.2.1 op:QName-equal                   
+10-2-2-fn-prefix-from-qname	10-2-functions-and-operators-related-to-qnames	  10.2.2 fn:prefix-from-QName                   
+10-2-3-fn-local-name-from-qname	10-2-functions-and-operators-related-to-qnames	  10.2.3 fn:local-name-from-QName                   
+10-2-4-fn-namespace-uri-from-qname	10-2-functions-and-operators-related-to-qnames	  10.2.4 fn:namespace-uri-from-QName                   
+10-2-5-fn-namespace-uri-for-prefix	10-2-functions-and-operators-related-to-qnames	  10.2.5 fn:namespace-uri-for-prefix                   
+10-2-6-fn-in-scope-prefixes	10-2-functions-and-operators-related-to-qnames	  10.2.6 fn:in-scope-prefixes                   
+11-operators-on-base64binary-and-hexbinary	xpath-and-xquery-functions-and-operators-3-1	  11 Operators on base64Binary and hexBinary             
+11-1-comparisons-of-base64binary-and-hexbinary-values	11-operators-on-base64binary-and-hexbinary	  11.1 Comparisons of base64Binary and hexBinary values                
+11-1-1-op-hexbinary-equal	11-1-comparisons-of-base64binary-and-hexbinary-values	  11.1.1 op:hexBinary-equal                   
+11-1-2-op-hexbinary-less-than	11-1-comparisons-of-base64binary-and-hexbinary-values	  11.1.2 op:hexBinary-less-than                   
+11-1-3-op-hexbinary-greater-than	11-1-comparisons-of-base64binary-and-hexbinary-values	  11.1.3 op:hexBinary-greater-than                   
+11-1-4-op-base64binary-equal	11-1-comparisons-of-base64binary-and-hexbinary-values	  11.1.4 op:base64Binary-equal                   
+11-1-5-op-base64binary-less-than	11-1-comparisons-of-base64binary-and-hexbinary-values	  11.1.5 op:base64Binary-less-than                   
+11-1-6-op-base64binary-greater-than	11-1-comparisons-of-base64binary-and-hexbinary-values	  11.1.6 op:base64Binary-greater-than                   
+12-operators-on-notation	xpath-and-xquery-functions-and-operators-3-1	  12 Operators on NOTATION             
+12-1-op-notation-equal	12-operators-on-notation	  12.1 op:NOTATION-equal                
+13-functions-and-operators-on-nodes	xpath-and-xquery-functions-and-operators-3-1	  13 Functions and operators on nodes             
+13-1-fn-name	13-functions-and-operators-on-nodes	  13.1 fn:name                
+13-2-fn-local-name	13-functions-and-operators-on-nodes	  13.2 fn:local-name                
+13-3-fn-namespace-uri	13-functions-and-operators-on-nodes	  13.3 fn:namespace-uri                
+13-4-fn-lang	13-functions-and-operators-on-nodes	  13.4 fn:lang                
+13-5-fn-root	13-functions-and-operators-on-nodes	  13.5 fn:root                
+13-6-fn-path	13-functions-and-operators-on-nodes	  13.6 fn:path                
+ID21256	13-functions-and-operators-on-nodes	  13.7 fn:has-children                
+13-8-fn-innermost	13-functions-and-operators-on-nodes	  13.8 fn:innermost                
+13-9-fn-outermost	13-functions-and-operators-on-nodes	  13.9 fn:outermost                
+14-functions-and-operators-on-sequences	xpath-and-xquery-functions-and-operators-3-1	  14 Functions and operators on sequences             
+14-1-general-functions-and-operators-on-sequences	14-functions-and-operators-on-sequences	  14.1 General functions and operators on sequences                
+14-1-1-fn-empty	14-1-general-functions-and-operators-on-sequences	  14.1.1 fn:empty                   
+14-1-2-fn-exists	14-1-general-functions-and-operators-on-sequences	  14.1.2 fn:exists                   
+14-1-3-fn-head	14-1-general-functions-and-operators-on-sequences	  14.1.3 fn:head                   
+14-1-4-fn-tail	14-1-general-functions-and-operators-on-sequences	  14.1.4 fn:tail                   
+14-1-5-fn-insert-before	14-1-general-functions-and-operators-on-sequences	  14.1.5 fn:insert-before                   
+14-1-6-fn-remove	14-1-general-functions-and-operators-on-sequences	  14.1.6 fn:remove                   
+14-1-7-fn-reverse	14-1-general-functions-and-operators-on-sequences	  14.1.7 fn:reverse                   
+14-1-8-fn-subsequence	14-1-general-functions-and-operators-on-sequences	  14.1.8 fn:subsequence                   
+14-1-9-fn-unordered	14-1-general-functions-and-operators-on-sequences	  14.1.9 fn:unordered                   
+14-2-functions-that-compare-values-in-sequences	14-functions-and-operators-on-sequences	  14.2 Functions that compare values in sequences                
+14-2-1-fn-distinct-values	14-2-functions-that-compare-values-in-sequences	  14.2.1 fn:distinct-values                   
+14-2-2-fn-index-of	14-2-functions-that-compare-values-in-sequences	  14.2.2 fn:index-of                   
+14-2-3-fn-deep-equal	14-2-functions-that-compare-values-in-sequences	  14.2.3 fn:deep-equal                   
+14-3-functions-that-test-the-cardinality-of-sequences	14-functions-and-operators-on-sequences	  14.3 Functions that test the cardinality of sequences                
+14-3-1-fn-zero-or-one	14-3-functions-that-test-the-cardinality-of-sequences	  14.3.1 fn:zero-or-one                   
+14-3-2-fn-one-or-more	14-3-functions-that-test-the-cardinality-of-sequences	  14.3.2 fn:one-or-more                   
+14-3-3-fn-exactly-one	14-3-functions-that-test-the-cardinality-of-sequences	  14.3.3 fn:exactly-one                   
+14-4-aggregate-functions	14-functions-and-operators-on-sequences	  14.4 Aggregate functions                
+14-4-1-fn-count	14-4-aggregate-functions	  14.4.1 fn:count                   
+14-4-2-fn-avg	14-4-aggregate-functions	  14.4.2 fn:avg                   
+14-4-3-fn-max	14-4-aggregate-functions	  14.4.3 fn:max                   
+14-4-4-fn-min	14-4-aggregate-functions	  14.4.4 fn:min                   
+14-4-5-fn-sum	14-4-aggregate-functions	  14.4.5 fn:sum                   
+14-5-functions-on-node-identifiers	14-functions-and-operators-on-sequences	  14.5 Functions on node identifiers                
+14-5-1-fn-id	14-5-functions-on-node-identifiers	  14.5.1 fn:id                   
+ID21256	14-5-functions-on-node-identifiers	  14.5.2 fn:element-with-id                   
+ID21256	14-5-functions-on-node-identifiers	  14.5.3 fn:idref                   
+ID30561	14-5-functions-on-node-identifiers	  14.5.4 fn:generate-id                   
+14-6-functions-giving-access-to-external-information	14-functions-and-operators-on-sequences	  14.6 Functions giving access to external information                
+14-6-1-fn-doc	14-6-functions-giving-access-to-external-information	  14.6.1 fn:doc                   
+14-6-2-fn-doc-available	14-6-functions-giving-access-to-external-information	  14.6.2 fn:doc-available                   
+14-6-3-fn-collection	14-6-functions-giving-access-to-external-information	  14.6.3 fn:collection                   
+14-6-4-fn-uri-collection	14-6-functions-giving-access-to-external-information	  14.6.4 fn:uri-collection                   
+14-6-5-fn-unparsed-text	14-6-functions-giving-access-to-external-information	  14.6.5 fn:unparsed-text                   
+14-6-6-fn-unparsed-text-lines	14-6-functions-giving-access-to-external-information	  14.6.6 fn:unparsed-text-lines                   
+14-6-7-fn-unparsed-text-available	14-6-functions-giving-access-to-external-information	  14.6.7 fn:unparsed-text-available                   
+14-6-8-fn-environment-variable	14-6-functions-giving-access-to-external-information	  14.6.8 fn:environment-variable                   
+14-6-9-fn-available-environment-variables	14-6-functions-giving-access-to-external-information	  14.6.9 fn:available-environment-variables                   
+14-7-parsing-and-serializing	14-functions-and-operators-on-sequences	  14.7 Parsing and serializing                
+14-7-1-fn-parse-xml	14-7-parsing-and-serializing	  14.7.1 fn:parse-xml                   
+14-7-2-fn-parse-xml-fragment	14-7-parsing-and-serializing	  14.7.2 fn:parse-xml-fragment                   
+14-7-3-fn-serialize	14-7-parsing-and-serializing	  14.7.3 fn:serialize                   
+15-context-functions	xpath-and-xquery-functions-and-operators-3-1	  15 Context functions             
+15-1-fn-position	15-context-functions	  15.1 fn:position                
+15-2-fn-last	15-context-functions	  15.2 fn:last                
+15-3-fn-current-datetime	15-context-functions	  15.3 fn:current-dateTime                
+15-4-fn-current-date	15-context-functions	  15.4 fn:current-date                
+15-5-fn-current-time	15-context-functions	  15.5 fn:current-time                
+15-6-fn-implicit-timezone	15-context-functions	  15.6 fn:implicit-timezone                
+15-7-fn-default-collation	15-context-functions	  15.7 fn:default-collation                
+15-8-fn-default-language	15-context-functions	  15.8 fn:default-language                
+15-9-fn-static-base-uri	15-context-functions	  15.9 fn:static-base-uri                
+16-higher-order-functions	xpath-and-xquery-functions-and-operators-3-1	  16 Higher-order functions             
+16-1-functions-on-functions	16-higher-order-functions	  16.1 Functions on functions                
+dt-higher-order	16-1-functions-on-functions	  16.1.1 fn:function-lookup                   
+16-1-2-fn-function-name	16-1-functions-on-functions	  16.1.2 fn:function-name                   
+16-1-3-fn-function-arity	16-1-functions-on-functions	  16.1.3 fn:function-arity                   
+16-2-basic-higher-order-functions	16-higher-order-functions	  16.2 Basic higher-order functions                
+16-2-1-fn-for-each	16-2-basic-higher-order-functions	  16.2.1 fn:for-each                   
+16-2-2-fn-filter	16-2-basic-higher-order-functions	  16.2.2 fn:filter                   
+16-2-3-fn-fold-left	16-2-basic-higher-order-functions	  16.2.3 fn:fold-left                   
+16-2-4-fn-fold-right	16-2-basic-higher-order-functions	  16.2.4 fn:fold-right                   
+16-2-5-fn-for-each-pair	16-2-basic-higher-order-functions	  16.2.5 fn:for-each-pair                   
+16-2-6-fn-sort	16-2-basic-higher-order-functions	  16.2.6 fn:sort                   
+16-2-7-fn-apply	16-2-basic-higher-order-functions	  16.2.7 fn:apply                   
+16-3-dynamic-loading	16-higher-order-functions	  16.3 Dynamic Loading                
+16-3-1-fn-load-xquery-module	16-3-dynamic-loading	  16.3.1 fn:load-xquery-module                   
+16-3-2-fn-transform	16-3-dynamic-loading	  16.3.2 fn:transform                   
+17-maps-and-arrays	xpath-and-xquery-functions-and-operators-3-1	  17 Maps and Arrays             
+17-1-functions-that-operate-on-maps	17-maps-and-arrays	  17.1 Functions that Operate on Maps                
+dt-same-key	17-1-functions-that-operate-on-maps	  17.1.1 op:same-key                   
+17-1-2-map-merge	17-1-functions-that-operate-on-maps	  17.1.2 map:merge                   
+17-1-3-map-size	17-1-functions-that-operate-on-maps	  17.1.3 map:size                   
+17-1-4-map-keys	17-1-functions-that-operate-on-maps	  17.1.4 map:keys                   
+17-1-5-map-contains	17-1-functions-that-operate-on-maps	  17.1.5 map:contains                   
+17-1-6-map-get	17-1-functions-that-operate-on-maps	  17.1.6 map:get                   
+17-1-7-map-find	17-1-functions-that-operate-on-maps	  17.1.7 map:find                   
+17-1-8-map-put	17-1-functions-that-operate-on-maps	  17.1.8 map:put                   
+17-1-9-map-entry	17-1-functions-that-operate-on-maps	  17.1.9 map:entry                   
+17-1-10-map-remove	17-1-functions-that-operate-on-maps	  17.1.10 map:remove                   
+17-1-11-map-for-each	17-1-functions-that-operate-on-maps	  17.1.11 map:for-each                   
+17-2-other-operations-on-maps	17-maps-and-arrays	  17.2 Other Operations on Maps                 
+17-3-functions-that-operate-on-arrays	17-maps-and-arrays	  17.3 Functions that Operate on Arrays                
+17-3-1-array-size	17-3-functions-that-operate-on-arrays	  17.3.1 array:size                   
+17-3-2-array-get	17-3-functions-that-operate-on-arrays	  17.3.2 array:get                   
+17-3-3-array-put	17-3-functions-that-operate-on-arrays	  17.3.3 array:put                   
+17-3-4-array-append	17-3-functions-that-operate-on-arrays	  17.3.4 array:append                   
+17-3-5-array-subarray	17-3-functions-that-operate-on-arrays	  17.3.5 array:subarray                   
+17-3-6-array-remove	17-3-functions-that-operate-on-arrays	  17.3.6 array:remove                   
+17-3-7-array-insert-before	17-3-functions-that-operate-on-arrays	  17.3.7 array:insert-before                   
+17-3-8-array-head	17-3-functions-that-operate-on-arrays	  17.3.8 array:head                   
+17-3-9-array-tail	17-3-functions-that-operate-on-arrays	  17.3.9 array:tail                   
+17-3-10-array-reverse	17-3-functions-that-operate-on-arrays	  17.3.10 array:reverse                   
+17-3-11-array-join	17-3-functions-that-operate-on-arrays	  17.3.11 array:join                   
+17-3-12-array-for-each	17-3-functions-that-operate-on-arrays	  17.3.12 array:for-each                   
+17-3-13-array-filter	17-3-functions-that-operate-on-arrays	  17.3.13 array:filter                   
+17-3-14-array-fold-left	17-3-functions-that-operate-on-arrays	  17.3.14 array:fold-left                   
+17-3-15-array-fold-right	17-3-functions-that-operate-on-arrays	  17.3.15 array:fold-right                   
+17-3-16-array-for-each-pair	17-3-functions-that-operate-on-arrays	  17.3.16 array:for-each-pair                   
+17-3-17-array-sort	17-3-functions-that-operate-on-arrays	  17.3.17 array:sort                   
+17-3-18-array-flatten	17-3-functions-that-operate-on-arrays	  17.3.18 array:flatten                   
+17-4-conversion-to-and-from-json	17-maps-and-arrays	  17.4 Conversion to and from JSON                
+17-4-1-representing-json-using-maps-and-arrays	17-4-conversion-to-and-from-json	  17.4.1 Representing JSON using maps and arrays                   
+17-4-2-xml-representation-of-json	17-4-conversion-to-and-from-json	  17.4.2 XML Representation of JSON                   
+d5e47542	17-maps-and-arrays	  17.5 Functions on JSON Data                
+17-5-1-fn-parse-json	d5e47542	  17.5.1 fn:parse-json                   
+17-5-2-fn-json-doc	d5e47542	  17.5.2 fn:json-doc                   
+17-5-3-fn-json-to-xml	d5e47542	  17.5.3 fn:json-to-xml                   
+17-5-4-fn-xml-to-json	d5e47542	  17.5.4 fn:xml-to-json                   
+18-constructor-functions	xpath-and-xquery-functions-and-operators-3-1	  18 Constructor functions             
+18-1-constructor-functions-for-xml-schema-built-in-atomic-types	18-constructor-functions	  18.1 Constructor functions for XML Schema built-in atomic types                
+18-2-constructor-functions-for-xs-qname-and-xs-notation	18-constructor-functions	  18.2 Constructor functions for xs:QName and xs:NOTATION                
+18-3-constructor-functions-for-xml-schema-built-in-list-types	18-constructor-functions	  18.3 Constructor functions for XML Schema built-in list types                
+18-4-constructor-functions-for-xml-schema-built-in-union-types	18-constructor-functions	  18.4 Constructor functions for XML Schema built-in union types                
+18-5-constructor-functions-for-user-defined-types	18-constructor-functions	  18.5 Constructor functions for user-defined types                
+19-casting	xpath-and-xquery-functions-and-operators-3-1	  19 Casting             
+dt-cast-primitive-type	19-casting	  19.1 Casting from primitive types to primitive types                
+19-1-1-casting-to-xs-string-and-xs-untypedatomic	dt-cast-primitive-type	  19.1.1 Casting to xs:string and xs:untypedAtomic                   
+19-1-2-casting-to-numeric-types	dt-cast-primitive-type	  19.1.2 Casting to numeric types                   
+19-1-2-1-casting-to-xs-float	19-1-2-casting-to-numeric-types	  19.1.2.1 Casting to xs:float                      
+19-1-2-2-casting-to-xs-double	19-1-2-casting-to-numeric-types	  19.1.2.2 Casting to xs:double                      
+19-1-2-3-casting-to-xs-decimal	19-1-2-casting-to-numeric-types	  19.1.2.3 Casting to xs:decimal                      
+19-1-2-4-casting-to-xs-integer	19-1-2-casting-to-numeric-types	  19.1.2.4 Casting to xs:integer                      
+19-1-3-casting-to-duration-types	dt-cast-primitive-type	  19.1.3 Casting to duration types                   
+19-1-4-casting-to-date-and-time-types	dt-cast-primitive-type	  19.1.4 Casting to date and time types                   
+19-1-5-casting-to-xs-boolean	dt-cast-primitive-type	  19.1.5 Casting to xs:boolean                    
+19-1-6-casting-to-xs-base64binary-and-xs-hexbinary	dt-cast-primitive-type	  19.1.6 Casting to xs:base64Binary and xs:hexBinary                   
+19-1-7-casting-to-xs-anyuri	dt-cast-primitive-type	  19.1.7 Casting to xs:anyURI                   
+19-1-8-casting-to-xs-qname-and-xs-notation	dt-cast-primitive-type	  19.1.8 Casting to xs:QName and xs:NOTATION                   
+19-1-9-casting-to-xs-entity	dt-cast-primitive-type	  19.1.9 Casting to xs:ENTITY                   
+19-2-casting-from-xs-string-and-xs-untypedatomic	19-casting	  19.2 Casting from xs:string and xs:untypedAtomic                
+19-3-casting-involving-non-primitive-types	19-casting	  19.3 Casting involving non-primitive types                
+19-3-1-casting-to-derived-types	19-3-casting-involving-non-primitive-types	  19.3.1 Casting to derived types                   
+19-3-2-casting-from-derived-types-to-parent-types	19-3-casting-involving-non-primitive-types	  19.3.2 Casting from derived types to parent types                   
+19-3-3-casting-within-a-branch-of-the-type-hierarchy	19-3-casting-involving-non-primitive-types	  19.3.3 Casting within a branch of the type hierarchy                   
+19-3-4-casting-across-the-type-hierarchy	19-3-casting-involving-non-primitive-types	  19.3.4 Casting across the type hierarchy                   
+19-3-5-casting-to-union-types	19-3-casting-involving-non-primitive-types	  19.3.5 Casting to union types                   
+19-3-6-casting-to-list-types	19-3-casting-involving-non-primitive-types	  19.3.6 Casting to list types                   
+a-references	xpath-and-xquery-functions-and-operators-3-1	  A References             
+a-1-normative-references	a-references	  A.1 Normative references                
+xml-names	a-references	  A.2 Non-normative references                
+Working-With-Timezones	xpath-and-xquery-functions-and-operators-3-1	  B Error summary             
+ERRFOXT0006	xpath-and-xquery-functions-and-operators-3-1	  C Schemas             
+c-1-schema-for-the-result-of-fn-analyze-string	ERRFOXT0006	  C.1 Schema for the result of   fn:analyze-string  
+c-2-schema-for-the-result-of-fn-json-to-xml	ERRFOXT0006	  C.2 Schema for the result of   fn:json-to-xml  
+d-other-functions-non-normative	xpath-and-xquery-functions-and-operators-3-1	  D Other Functions (Non-Normative)             
+d-1-xpath-functions-defined-in-other-w3c-recommendations	d-other-functions-non-normative	  D.1 XPath Functions Defined in Other W3C Recommendations                
+d-1-1-functions-defined-in-xslt	d-1-xpath-functions-defined-in-other-w3c-recommendations	  D.1.1 Functions Defined in XSLT                   
+d-1-2-functions-defined-in-xforms	d-1-xpath-functions-defined-in-other-w3c-recommendations	  D.1.2 Functions Defined in XForms                   
+d-1-3-function-defined-in-xquery-update-1-0	d-1-xpath-functions-defined-in-other-w3c-recommendations	  D.1.3 Function Defined in XQuery Update 1.0                   
+d-2-functions-defined-by-community-groups	d-other-functions-non-normative	  D.2 Functions Defined by Community Groups                
+d-3-the-functx-library	d-other-functions-non-normative	  D.3 The FunctX Library                
+d-4-illustrative-user-written-functions	d-other-functions-non-normative	  D.4 Illustrative user-written functions                
+d-4-1-eg-if-empty	d-4-illustrative-user-written-functions	  D.4.1 eg:if-empty                   
+d-4-1-1-eg-if-empty	d-4-1-eg-if-empty	  D.4.1.1 eg:if-empty                      
+d-4-1-2-eg-if-absent	d-4-1-eg-if-empty	  D.4.1.2 eg:if-absent                      
+d-4-2-union-intersection-and-difference-on-sequences-of-values	d-4-illustrative-user-written-functions	  D.4.2 Union, intersection and difference on sequences of values                   
+d-4-2-1-eg-value-union	d-4-2-union-intersection-and-difference-on-sequences-of-values	  D.4.2.1 eg:value-union                      
+d-4-2-2-eg-value-intersect	d-4-2-union-intersection-and-difference-on-sequences-of-values	  D.4.2.2 eg:value-intersect                      
+d-4-2-3-eg-value-except	d-4-2-union-intersection-and-difference-on-sequences-of-values	  D.4.2.3 eg:value-except                      
+d-4-3-eg-index-of-node	d-4-illustrative-user-written-functions	  D.4.3 eg:index-of-node                   
+d-4-4-eg-string-pad	d-4-illustrative-user-written-functions	  D.4.4 eg:string-pad                   
+d-4-5-eg-distinct-nodes-stable	d-4-illustrative-user-written-functions	  D.4.5 eg:distinct-nodes-stable                   
+d-4-6-finding-minima-and-maxima	d-4-illustrative-user-written-functions	  D.4.6 Finding minima and maxima                   
+d-4-6-1-eg-highest	d-4-6-finding-minima-and-maxima	  D.4.6.1 eg:highest                      
+d-4-6-2-eg-lowest	d-4-6-finding-minima-and-maxima	  D.4.6.2 eg:lowest                      
+e-checklist-of-implementation-defined-features-non-normative	xpath-and-xquery-functions-and-operators-3-1	  E Checklist of implementation-defined features (Non-Normative)             
+f-changes-since-version-3-0-non-normative	xpath-and-xquery-functions-and-operators-3-1	  F Changes since version 3.0 (Non-Normative)             
+f-1-substantive-changes	f-changes-since-version-3-0-non-normative	  F.1 Substantive changes                
+f-2-editorial-and-procedural-changes	f-changes-since-version-3-0-non-normative	  F.2 Editorial and procedural changes                
+f-3-changes-since-the-candidate-recommendation-of-18-december-2014	f-changes-since-version-3-0-non-normative	  F.3 Changes since the Candidate Recommendation of 18 December 2014                
+f-4-changes-since-the-candidate-recommendation-of-13-december-2016	f-changes-since-version-3-0-non-normative	  F.4 Changes since the Candidate Recommendation of 13 December 2016                
+f-5-changes-since-the-proposed-recommendation-of-17-january-2017	f-changes-since-version-3-0-non-normative	  F.5 Changes since the Proposed Recommendation of 17 January 2017                
+g-compatibility-with-previous-versions-non-normative	xpath-and-xquery-functions-and-operators-3-1	  G Compatibility with Previous Versions (Non-Normative)             
+PRODUCTIONS
+10	Char	5-6-1-1-matching-the-start-and-end-of-the-string
+10	Char	5-6-1-1-matching-the-start-and-end-of-the-string
+11	charClass	5-6-1-1-matching-the-start-and-end-of-the-string
+11	charClass	5-6-1-1-matching-the-start-and-end-of-the-string
+74	charClass	5-6-1-1-matching-the-start-and-end-of-the-string
+74	charClass	5-6-1-1-matching-the-start-and-end-of-the-string
+24	SingleCharEsc	5-6-1-1-matching-the-start-and-end-of-the-string
+24	SingleCharEsc	5-6-1-1-matching-the-start-and-end-of-the-string
+4	quantifier	5-6-1-2-reluctant-quantifiers
+4	quantifier	5-6-1-2-reluctant-quantifiers
+9	atom	dt-capturing-subexpression
+9	atom	dt-capturing-subexpression
+9a	backReference	dt-capturing-subexpression
+72	atom	dt-capturing-subexpression
+72	atom	dt-capturing-subexpression
+72a	backReference	dt-capturing-subexpression
+PROVISIONS
