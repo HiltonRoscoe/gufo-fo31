@@ -1,0 +1,165 @@
+@prefix fo31: <https://hiltonroscoe.com/ns/gufo/xpath-functions#> .
+@prefix xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#> .
+@prefix xdm: <https://hiltonroscoe.com/ns/gufo/xdm#> .
+@prefix xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+
+<https://hiltonroscoe.com/ns/gufo/xpath-functions#library-abox> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <https://hiltonroscoe.com/ns/gufo/xpath31#> ,
+                <https://hiltonroscoe.com/ns/gufo/xdm#> ;
+    dc:title "gUFO Functions and Operators 3.1 examples"@en ;
+    rdfs:comment "Examples of the library, one call, one application, and one failure. No result is computed."@en .
+
+
+fo31:prefix a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "prefix"@en ;
+    skos:definition "Relates a namespace binding to the conventional prefix written in this recommendation."@en ;
+    cov:clauseNumber "1.2" .
+
+fo31:namespaceUri a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "namespace URI"@en ;
+    skos:definition "Relates a namespace binding to the namespace URI assigned to that prefix, when one is assigned."@en ;
+    cov:clauseNumber "1.2" .
+
+fo31:usesPrefix a owl:ObjectProperty ;
+    rdfs:label "uses prefix"@en ;
+    skos:definition "Relates a signature to the conventional prefix of its name."@en ;
+    cov:clauseNumber "1.2" .
+
+fo31:lexicalName a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "lexical name"@en ;
+    skos:definition "Relates a signature to the prefixed name written in the recommendation."@en ;
+    cov:clauseNumber "1.4" .
+
+fo31:definesSignature a owl:ObjectProperty ;
+    rdfs:label "defines signature"@en ;
+    skos:definition "Relates the library to a signature it catalogues."@en ;
+    cov:clauseNumber "1.1" .
+
+fo31:usedByHost a owl:ObjectProperty ;
+    rdfs:label "used by host"@en ;
+    skos:definition "Relates the library to a host language that makes the signatures available."@en ;
+    cov:clauseNumber "1.1" .
+
+fo31:applies a owl:ObjectProperty ;
+    rdfs:label "applies"@en ;
+    skos:definition "Relates an application event to the signature it calls. The event does not compute the result."@en ;
+    cov:clauseNumber "1.7.4" .
+
+fo31:hasArgument a owl:ObjectProperty ;
+    rdfs:label "has argument"@en ;
+    skos:definition "Relates an application event to one argument sequence."@en ;
+    cov:clauseNumber "1.4" .
+
+fo31:hasValue a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "has value"@en ;
+    skos:definition "Relates an application event to its result sequence. The sequence is not calculated by this property."@en ;
+    cov:clauseNumber "1.4" .
+
+fo31:appliedBy a owl:ObjectProperty ;
+    rdfs:label "applied by"@en ;
+    skos:definition "Relates an application event to the processor that performs it."@en ;
+    cov:clauseNumber "1.7.4" .
+
+fo31:usesDynamicContext a owl:ObjectProperty ;
+    rdfs:label "uses dynamic context"@en ;
+    skos:definition "Relates an application event to the dynamic context supplied for that call."@en ;
+    cov:clauseNumber "1.7.4" .
+
+fo31:usesCollation a owl:ObjectProperty ;
+    rdfs:label "uses collation"@en ;
+    skos:definition "Relates an application event to a collation used for that call, when the signature compares strings."@en ;
+    cov:clauseNumber "5.3.1" .
+
+fo31:collationUri a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "collation URI"@en ;
+    skos:definition "Relates a named collation to the URI that identifies it."@en ;
+    cov:clauseNumber "5.3.1" .
+
+fo31:castSource a owl:ObjectProperty ;
+    rdfs:label "cast source"@en ;
+    skos:definition "Relates a cast to the sequence it converts."@en ;
+    cov:clauseNumber "19" .
+
+fo31:castResult a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "cast result"@en ;
+    skos:definition "Relates a cast to the sequence it produces. The conversion table does not compute that sequence."@en ;
+    cov:clauseNumber "19" .
+
+fo31:recommendation a fo31:FunctionsAndOperatorsRecommendation ;
+    rdfs:label "Functions and Operators 3.1 recommendation"@en ;
+    rdfs:comment "The recommendation of 21 March 2017. It states the library and it is not a signature."@en ;
+    markup:defines fo31:functionLibrary .
+
+fo31:functionLibrary a fo31:FunctionAndOperatorLibrary ;
+    rdfs:label "function and operator library"@en ;
+    rdfs:comment "The library stated by the recommendation of 21 March 2017."@en ;
+    fo31:usedByHost fo31:sampleHost .
+
+fo31:sampleHost a xpath31:HostLanguage ;
+    rdfs:label "sample host language"@en ;
+    rdfs:comment "A host that embeds the library. It is not a signature."@en .
+
+fo31:fnAbs a fo31:DeterministicFunction , fo31:ContextIndependentFunction .
+
+fo31:fnPosition a fo31:FocusDependentFunction .
+
+fo31:fnLast a fo31:FocusDependentFunction .
+
+fo31:fnRandomNumberGenerator a fo31:NondeterministicFunction .
+
+fo31:sampleCall a xpath31:FunctionCall ;
+    rdfs:label "sample call of fn:abs"@en ;
+    rdfs:comment "A call. The call is not the function item."@en ;
+    xpath31:hasFunction fo31:fnAbs .
+
+fo31:sampleProcessor a xpath31:XPathProcessor ;
+    rdfs:label "sample processor"@en ;
+    rdfs:comment "A processor that applies a signature. The processor is not the signature."@en .
+
+fo31:sampleContext a xpath31:DynamicContext ;
+    rdfs:label "sample dynamic context"@en ;
+    rdfs:comment "A dynamic context supplied to a call. Its components stay in XPath 3.1."@en .
+
+fo31:sampleArgument a xdm:Sequence ;
+    rdfs:label "sample argument sequence"@en ;
+    rdfs:comment "An argument sequence. Its items are not fixed by this example."@en .
+
+fo31:sampleResult a xdm:Sequence ;
+    rdfs:label "sample result sequence"@en ;
+    rdfs:comment "A result sequence. This example does not assert a numeric value of fn:abs."@en .
+
+fo31:sampleApplication a fo31:FunctionApplication ;
+    rdfs:label "sample application of fn:abs"@en ;
+    rdfs:comment "An event in which the sample processor applies fn:abs. The numeric table is not an axiom."@en ;
+    fo31:applies fo31:fnAbs ;
+    fo31:hasArgument fo31:sampleArgument ;
+    fo31:hasValue fo31:sampleResult ;
+    fo31:appliedBy fo31:sampleProcessor ;
+    fo31:usesDynamicContext fo31:sampleContext .
+
+fo31:sampleContract a fo31:FunctionContract ;
+    rdfs:label "sample contract"@en ;
+    rdfs:comment "A rule about a signature. Applying the rule is a situation, not this rule."@en .
+
+fo31:sampleFailure a fo31:FunctionFailure ;
+    rdfs:label "sample function failure"@en ;
+    rdfs:comment "A situation in which a call fails. Error codes are a registry, not this individual."@en ;
+    markup:violates fo31:sampleContract .
+
+fo31:sampleCast a fo31:Cast ;
+    rdfs:label "sample cast"@en ;
+    rdfs:comment "An event in which a processor converts a sequence. The allowed pairs are not axioms."@en ;
+    fo31:castSource fo31:sampleArgument ;
+    fo31:castResult fo31:sampleResult .

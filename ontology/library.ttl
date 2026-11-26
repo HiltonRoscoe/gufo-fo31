@@ -1,0 +1,579 @@
+@prefix fo31: <https://hiltonroscoe.com/ns/gufo/xpath-functions#> .
+@prefix xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#> .
+@prefix xdm: <https://hiltonroscoe.com/ns/gufo/xdm#> .
+@prefix xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+
+<https://hiltonroscoe.com/ns/gufo/xpath-functions#library> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <https://hiltonroscoe.com/ns/gufo/xpath31#> ,
+                <https://hiltonroscoe.com/ns/gufo/xdm#> ;
+    dc:title "gUFO Functions and Operators 3.1 library"@en ;
+    rdfs:comment "Signatures of the function and operator library. A user-callable signature is an XDM function item. An operator signature is not, because the op prefix has no namespace. Bodies, operator tables, and IEEE 754 edge cases are not axioms."@en .
+
+# False owner axioms, stated before the class axioms.
+# A function item is xdm:FunctionItem. This module does not redeclare it.
+# A sequence is xdm:Sequence. A node is xdm:Node.
+# A map is xdm:MapItem. An array is xdm:ArrayItem.
+# Atomic values and datatypes stay in the values module.
+# This module does not import that module and does not redeclare a value class.
+# The static context, the dynamic context, the focus, a function call, and a
+# dynamic error stay in XPath 3.1.
+# XPath 1.0 is not imported. A function there yields a node-set, a boolean,
+# a number, or a string. A signature here yields an XDM sequence.
+# XML 1.0 and XML 1.1 are both cited and neither is imported.
+# This module declares no element.
+# Namespaces in XML is not imported. An expanded name stays xdm:ExpandedQName.
+# Serialization parameters stay with serialization.
+# The output namespace declares no function here.
+# Function bodies, operator tables, casting tables, regular expressions,
+# picture strings, the Unicode collation algorithm, and IEEE 754 edge cases
+# are not axioms. fn:deep-equal is an individual. Its pairwise comparison
+# is not an OWL axiom.
+# This module does not import the spine IRI.
+
+fo31:FunctionsAndOperatorsRecommendation a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf markup:Recommendation , gufo:Object ;
+    rdfs:label "functions and operators recommendation"@en ;
+    skos:definition "The W3C Recommendation that states the function and operator library, dated 21 March 2017."@en ;
+    cov:clauseNumber "1.1" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. The recommendation is a publication. It is not a signature and it is not an evaluation."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath-functions#library> .
+
+fo31:FunctionAndOperatorLibrary a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage , gufo:AbstractIndividual ;
+    rdfs:label "function and operator library"@en ;
+    skos:definition "The formal language of signatures catalogued for XPath 3.1, XQuery 3.1, and host languages that reference them."@en ;
+    cov:clauseNumber "1.1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. A different edition is a different library. This class is not the 1999 function library."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath-functions#library> .
+
+fo31:Signature a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "signature"@en ;
+    skos:definition "A name and a type pattern for a function or an operator in this library. The body that computes a result is not part of the signature."@en ;
+    cov:clauseNumber "1.4" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The signature is not the call and not the result sequence."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath-functions#library> .
+
+fo31:FunctionSignature a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf fo31:Signature , xdm:FunctionItem , gufo:AbstractIndividual ;
+    rdfs:label "function signature"@en ;
+    skos:definition "A signature that implementations make available as a function item. The result is an XDM sequence. The body is not an axiom."@en ;
+    cov:clauseNumber "1.3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The same name and arity are one signature. A second type pattern at that name and arity is not a second class."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath-functions#library> .
+
+fo31:OperatorSignature a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf fo31:Signature , gufo:AbstractIndividual ;
+    rdfs:label "operator signature"@en ;
+    skos:definition "A signature that states the meaning of an operator. The op prefix has no namespace, and an implementation is not required to expose the signature as a function item."@en ;
+    cov:clauseNumber "1.3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The operator symbol is not a second class. The result table is not an axiom."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath-functions#library> .
+
+fo31:NamespaceBinding a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "namespace binding"@en ;
+    skos:definition "A conventional prefix used by this recommendation, together with the namespace URI when one is assigned."@en ;
+    cov:clauseNumber "1.2" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The op prefix has no namespace URI. The err and output namespaces declare no function in this library."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath-functions#library> .
+
+fo31:FunctionOption a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "function option"@en ;
+    skos:definition "A named option a host may supply to a signature. The set of host options is not a closed list."@en ;
+    cov:clauseNumber "1.5" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. An option is not a second signature."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath-functions#library> .
+
+fo31:ExecutionScope a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "execution scope"@en ;
+    skos:definition "A stretch of calls, defined by the host, during which some context values stay fixed."@en ;
+    cov:clauseNumber "1.7.4" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Which values stay fixed is not an axiom of this class."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath-functions#library> .
+
+fo31:ContextDependentFunction a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf fo31:FunctionSignature , gufo:AbstractIndividual ;
+    rdfs:label "context-dependent function"@en ;
+    skos:definition "A function signature whose result depends on the static context or the dynamic context as well as on its arguments."@en ;
+    cov:clauseNumber "1.7.4" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The context components stay in XPath 3.1. This class does not restate them."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath-functions#library> .
+
+fo31:ContextIndependentFunction a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf fo31:FunctionSignature , gufo:AbstractIndividual ;
+    rdfs:label "context-independent function"@en ;
+    skos:definition "A function signature whose result depends only on its arguments."@en ;
+    cov:clauseNumber "1.7.4" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The result table is still not an axiom of this class."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath-functions#library> .
+
+fo31:FocusDependentFunction a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf fo31:ContextDependentFunction , gufo:AbstractIndividual ;
+    rdfs:label "focus-dependent function"@en ;
+    skos:definition "A context-dependent function signature whose result depends on the focus."@en ;
+    cov:clauseNumber "1.7.4" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The focus stays in XPath 3.1. A zero-argument form of another signature is not this class."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath-functions#library> .
+
+fo31:DeterministicFunction a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf fo31:FunctionSignature , gufo:AbstractIndividual ;
+    rdfs:label "deterministic function"@en ;
+    skos:definition "A function signature that returns the same result for the same arguments in the same execution scope."@en ;
+    cov:clauseNumber "1.7.4" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Sameness of results is not an identity axiom between items."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath-functions#library> .
+
+fo31:NondeterministicFunction a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf fo31:FunctionSignature , gufo:AbstractIndividual ;
+    rdfs:label "nondeterministic function"@en ;
+    skos:definition "A function signature that may return a different result for the same arguments in the same execution scope."@en ;
+    cov:clauseNumber "1.7.4" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The variation is not an axiom of a particular result."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath-functions#library> .
+
+fo31:Collation a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "collation"@en ;
+    skos:definition "A named rule for comparing strings. The comparison algorithm is not an axiom."@en ;
+    cov:clauseNumber "5.3.1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The codepoint collation and the HTML ASCII case-insensitive collation are individuals of this class."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath-functions#library> .
+
+fo31:UnicodeCollation a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf fo31:Collation , gufo:AbstractIndividual ;
+    rdfs:label "Unicode collation"@en ;
+    skos:definition "A collation that follows the Unicode Collation Algorithm. The collation element table and the version are not axioms."@en ;
+    cov:clauseNumber "5.3.3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The algorithm stays recorded. This class is not one collation element per character."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath-functions#library> .
+
+fo31:DecimalFormat a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "decimal format"@en ;
+    skos:definition "A set of characters and separators used to format a number. The picture-string grammar is not an axiom."@en ;
+    cov:clauseNumber "4.7.1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. A format is not a numeric value."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath-functions#library> .
+
+fo31:RegularExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "regular expression"@en ;
+    skos:definition "A pattern this library matches against a string. The match is not an axiom."@en ;
+    cov:clauseNumber "5.6.1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The pattern language is not a production of this ontology."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath-functions#library> .
+
+fo31:FunctionContract a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint , gufo:AbstractIndividual ;
+    rdfs:label "function contract"@en ;
+    skos:definition "A rule a signature states for its arguments and its result. Applying the rule is a situation, not this rule."@en ;
+    cov:clauseNumber "1.4" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The rule is not the failure and not the call."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath-functions#library> .
+
+fo31:FunctionFailure a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf xpath31:DynamicError , gufo:Situation ;
+    rdfs:label "function failure"@en ;
+    skos:definition "A situation in which a call of a signature fails during evaluation."@en ;
+    cov:clauseNumber "3.1" ;
+    rdfs:comment "Particular: situation. Stereotype: gufo:SituationType. Error codes are a registry, not one class per code. The failure is not the signature."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath-functions#library> .
+
+fo31:FunctionApplication a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "function application"@en ;
+    skos:definition "An event in which a processor calls one signature with argument sequences and obtains one result sequence."@en ;
+    cov:clauseNumber "1.7.4" ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType. The result is not computed by this class. The event is not the signature and not the call expression."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath-functions#library> .
+
+fo31:Cast a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "cast"@en ;
+    skos:definition "An event in which a processor converts a sequence toward a datatype."@en ;
+    cov:clauseNumber "19" ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType. The table of allowed pairs is not an axiom of this class. A cast is not a function signature."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath-functions#library> .
+
+fo31:Accessor a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf fo31:FunctionSignature , gufo:AbstractIndividual ;
+    rdfs:label "accessor"@en ;
+    skos:definition "A function signature that reads a property of a node. The node stays in the data model, and the accessor body is not an axiom."@en ;
+    cov:clauseNumber "2" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The body of a member is not an axiom of this class."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath-functions#library> .
+
+fo31:ArrayFunction a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf fo31:FunctionSignature , gufo:AbstractIndividual ;
+    rdfs:label "array function"@en ;
+    skos:definition "A function signature that reads or builds an array. The array is a function item in the data model. The function body is not an axiom."@en ;
+    cov:clauseNumber "17.3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The body of a member is not an axiom of this class."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath-functions#library> .
+
+fo31:BinaryOperator a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf fo31:OperatorSignature , gufo:AbstractIndividual ;
+    rdfs:label "binary operator"@en ;
+    skos:definition "An operator signature on binary data. The bit table is not an axiom of this class."@en ;
+    cov:clauseNumber "11" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The body of a member is not an axiom of this class."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath-functions#library> .
+
+fo31:BooleanFunction a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf fo31:FunctionSignature , gufo:AbstractIndividual ;
+    rdfs:label "boolean function"@en ;
+    skos:definition "A function signature on booleans. The truth table is not an axiom of this class."@en ;
+    cov:clauseNumber "7" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The body of a member is not an axiom of this class."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath-functions#library> .
+
+fo31:BooleanOperator a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf fo31:OperatorSignature , gufo:AbstractIndividual ;
+    rdfs:label "boolean operator"@en ;
+    skos:definition "An operator signature on booleans. The truth table is not an axiom of this class."@en ;
+    cov:clauseNumber "7" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The body of a member is not an axiom of this class."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath-functions#library> .
+
+fo31:ConstructorFunction a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf fo31:FunctionSignature , gufo:AbstractIndividual ;
+    rdfs:label "constructor function"@en ;
+    skos:definition "A function signature in the schema namespace, named for a datatype, with one argument. The conversion rules are the casting table and are not axioms of this class."@en ;
+    cov:clauseNumber "18" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The body of a member is not an axiom of this class."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath-functions#library> .
+
+fo31:ContextFunction a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf fo31:ContextDependentFunction , gufo:AbstractIndividual ;
+    rdfs:label "context function"@en ;
+    skos:definition "A function signature that reads the dynamic context. The value it reads is not an axiom of this class."@en ;
+    cov:clauseNumber "15" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The body of a member is not an axiom of this class."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath-functions#library> .
+
+fo31:DateTimeFunction a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf fo31:FunctionSignature , gufo:AbstractIndividual ;
+    rdfs:label "date time function"@en ;
+    skos:definition "A function signature on dates, times, and time zones. Calendar arithmetic and picture strings are not axioms of this class."@en ;
+    cov:clauseNumber "9" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The body of a member is not an axiom of this class."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath-functions#library> .
+
+fo31:DateTimeOperator a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf fo31:OperatorSignature , gufo:AbstractIndividual ;
+    rdfs:label "date time operator"@en ;
+    skos:definition "An operator signature on dates and times. Calendar arithmetic is not an axiom of this class."@en ;
+    cov:clauseNumber "9" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The body of a member is not an axiom of this class."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath-functions#library> .
+
+fo31:DurationFunction a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf fo31:FunctionSignature , gufo:AbstractIndividual ;
+    rdfs:label "duration function"@en ;
+    skos:definition "A function signature on durations. The two duration types stay in the data model, and the arithmetic is not an axiom."@en ;
+    cov:clauseNumber "8" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The body of a member is not an axiom of this class."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath-functions#library> .
+
+fo31:DurationOperator a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf fo31:OperatorSignature , gufo:AbstractIndividual ;
+    rdfs:label "duration operator"@en ;
+    skos:definition "An operator signature on durations. The arithmetic is not an axiom of this class."@en ;
+    cov:clauseNumber "8" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The body of a member is not an axiom of this class."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath-functions#library> .
+
+fo31:HigherOrderFunction a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf fo31:FunctionSignature , gufo:AbstractIndividual ;
+    rdfs:label "higher order function"@en ;
+    skos:definition "A function signature that takes a function item or returns one. The iteration is not an axiom."@en ;
+    cov:clauseNumber "16" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The body of a member is not an axiom of this class."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath-functions#library> .
+
+fo31:JsonFunction a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf fo31:FunctionSignature , gufo:AbstractIndividual ;
+    rdfs:label "json function"@en ;
+    skos:definition "A function signature that reads or writes JSON. The conversion rules are not axioms of this class."@en ;
+    cov:clauseNumber "17" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The body of a member is not an axiom of this class."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath-functions#library> .
+
+fo31:MapFunction a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf fo31:FunctionSignature , gufo:AbstractIndividual ;
+    rdfs:label "map function"@en ;
+    skos:definition "A function signature that reads or builds a map. The map is a function item in the data model. The function body is not an axiom."@en ;
+    cov:clauseNumber "17.1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The body of a member is not an axiom of this class."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath-functions#library> .
+
+fo31:MathFunction a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf fo31:NumericFunction , gufo:AbstractIndividual ;
+    rdfs:label "math function"@en ;
+    skos:definition "A numeric function signature in the math namespace. Trigonometric and exponential results, including IEEE 754 special values, are not axioms."@en ;
+    cov:clauseNumber "4.8" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The body of a member is not an axiom of this class."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath-functions#library> .
+
+fo31:NodeFunction a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf fo31:FunctionSignature , gufo:AbstractIndividual ;
+    rdfs:label "node function"@en ;
+    skos:definition "A function signature that reads a node. Node identity is not an identity axiom between individuals, and the function body is not an axiom."@en ;
+    cov:clauseNumber "13" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The body of a member is not an axiom of this class."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath-functions#library> .
+
+fo31:NotationOperator a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf fo31:OperatorSignature , gufo:AbstractIndividual ;
+    rdfs:label "notation operator"@en ;
+    skos:definition "An operator signature on notation. The comparison is not an axiom of this class."@en ;
+    cov:clauseNumber "12" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The body of a member is not an axiom of this class."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath-functions#library> .
+
+fo31:NumericFunction a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf fo31:FunctionSignature , gufo:AbstractIndividual ;
+    rdfs:label "numeric function"@en ;
+    skos:definition "A function signature on numbers. IEEE 754 edge cases and the result table are not axioms of this class."@en ;
+    cov:clauseNumber "4" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The body of a member is not an axiom of this class."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath-functions#library> .
+
+fo31:NumericOperator a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf fo31:OperatorSignature , gufo:AbstractIndividual ;
+    rdfs:label "numeric operator"@en ;
+    skos:definition "An operator signature on numbers. The op prefix has no namespace. IEEE 754 edge cases and the result table are not axioms."@en ;
+    cov:clauseNumber "4" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The body of a member is not an axiom of this class."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath-functions#library> .
+
+fo31:QNameFunction a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf fo31:FunctionSignature , gufo:AbstractIndividual ;
+    rdfs:label "q name function"@en ;
+    skos:definition "A function signature on expanded names. An expanded name stays in the data model, and the function body is not an axiom."@en ;
+    cov:clauseNumber "10" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The body of a member is not an axiom of this class."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath-functions#library> .
+
+fo31:QNameOperator a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf fo31:OperatorSignature , gufo:AbstractIndividual ;
+    rdfs:label "q name operator"@en ;
+    skos:definition "An operator signature on expanded names. The comparison is not an axiom of this class."@en ;
+    cov:clauseNumber "10" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The body of a member is not an axiom of this class."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath-functions#library> .
+
+fo31:SequenceFunction a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf fo31:FunctionSignature , gufo:AbstractIndividual ;
+    rdfs:label "sequence function"@en ;
+    skos:definition "A function signature that operates on sequences. Pairwise comparison of items is not an axiom of this class."@en ;
+    cov:clauseNumber "14" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The body of a member is not an axiom of this class."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath-functions#library> .
+
+fo31:StringFunction a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf fo31:FunctionSignature , gufo:AbstractIndividual ;
+    rdfs:label "string function"@en ;
+    skos:definition "A function signature on strings. Collation comparison and regular-expression matching are not axioms of this class."@en ;
+    cov:clauseNumber "5" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The body of a member is not an axiom of this class."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath-functions#library> .
+
+fo31:UriFunction a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf fo31:FunctionSignature , gufo:AbstractIndividual ;
+    rdfs:label "uri function"@en ;
+    skos:definition "A function signature on URIs and IRIs. Resolution and escaping are not axioms of this class."@en ;
+    cov:clauseNumber "6" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The body of a member is not an axiom of this class."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath-functions#library> .
+
+fo31:FunctionSignature owl:disjointWith fo31:OperatorSignature , xdm:Node ,
+    fo31:FunctionApplication , fo31:FunctionFailure , fo31:Cast .
+fo31:FunctionApplication owl:disjointWith fo31:Cast .
+fo31:ContextDependentFunction owl:disjointWith fo31:ContextIndependentFunction .
+fo31:DeterministicFunction owl:disjointWith fo31:NondeterministicFunction .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( fo31:Accessor fo31:NumericFunction fo31:StringFunction fo31:UriFunction fo31:BooleanFunction fo31:DurationFunction fo31:DateTimeFunction fo31:QNameFunction fo31:NodeFunction fo31:SequenceFunction fo31:ContextFunction fo31:HigherOrderFunction fo31:JsonFunction fo31:ConstructorFunction fo31:MapFunction fo31:ArrayFunction ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( fo31:NumericOperator fo31:BooleanOperator fo31:DurationOperator fo31:DateTimeOperator fo31:QNameOperator fo31:BinaryOperator fo31:NotationOperator ) .
+
+
+fo31:prefix a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain fo31:NamespaceBinding ;
+    rdfs:range xsd:string ;
+    rdfs:label "prefix"@en ;
+    skos:definition "Relates a namespace binding to the conventional prefix written in this recommendation."@en ;
+    cov:clauseNumber "1.2" .
+
+fo31:namespaceUri a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain fo31:NamespaceBinding ;
+    rdfs:range xsd:anyURI ;
+    rdfs:label "namespace URI"@en ;
+    skos:definition "Relates a namespace binding to the namespace URI assigned to that prefix, when one is assigned."@en ;
+    cov:clauseNumber "1.2" .
+
+fo31:usesPrefix a owl:ObjectProperty ;
+    rdfs:domain fo31:Signature ;
+    rdfs:range fo31:NamespaceBinding ;
+    rdfs:label "uses prefix"@en ;
+    skos:definition "Relates a signature to the conventional prefix of its name."@en ;
+    cov:clauseNumber "1.2" .
+
+fo31:lexicalName a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain fo31:Signature ;
+    rdfs:range xsd:string ;
+    rdfs:label "lexical name"@en ;
+    skos:definition "Relates a signature to the prefixed name written in the recommendation."@en ;
+    cov:clauseNumber "1.4" .
+
+fo31:definesSignature a owl:ObjectProperty ;
+    rdfs:domain fo31:FunctionAndOperatorLibrary ;
+    rdfs:range fo31:Signature ;
+    rdfs:label "defines signature"@en ;
+    skos:definition "Relates the library to a signature it catalogues."@en ;
+    cov:clauseNumber "1.1" .
+
+fo31:usedByHost a owl:ObjectProperty ;
+    rdfs:domain fo31:FunctionAndOperatorLibrary ;
+    rdfs:range xpath31:HostLanguage ;
+    rdfs:label "used by host"@en ;
+    skos:definition "Relates the library to a host language that makes the signatures available."@en ;
+    cov:clauseNumber "1.1" .
+
+fo31:applies a owl:ObjectProperty ;
+    rdfs:domain fo31:FunctionApplication ;
+    rdfs:range fo31:Signature ;
+    rdfs:label "applies"@en ;
+    skos:definition "Relates an application event to the signature it calls. The event does not compute the result."@en ;
+    cov:clauseNumber "1.7.4" .
+
+fo31:hasArgument a owl:ObjectProperty ;
+    rdfs:domain fo31:FunctionApplication ;
+    rdfs:range xdm:Sequence ;
+    rdfs:label "has argument"@en ;
+    skos:definition "Relates an application event to one argument sequence."@en ;
+    cov:clauseNumber "1.4" .
+
+fo31:hasValue a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain fo31:FunctionApplication ;
+    rdfs:range xdm:Sequence ;
+    rdfs:label "has value"@en ;
+    skos:definition "Relates an application event to its result sequence. The sequence is not calculated by this property."@en ;
+    cov:clauseNumber "1.4" .
+
+fo31:appliedBy a owl:ObjectProperty ;
+    rdfs:domain fo31:FunctionApplication ;
+    rdfs:range xpath31:XPathProcessor ;
+    rdfs:label "applied by"@en ;
+    skos:definition "Relates an application event to the processor that performs it."@en ;
+    cov:clauseNumber "1.7.4" .
+
+fo31:usesDynamicContext a owl:ObjectProperty ;
+    rdfs:domain fo31:FunctionApplication ;
+    rdfs:range xpath31:DynamicContext ;
+    rdfs:label "uses dynamic context"@en ;
+    skos:definition "Relates an application event to the dynamic context supplied for that call."@en ;
+    cov:clauseNumber "1.7.4" .
+
+fo31:usesCollation a owl:ObjectProperty ;
+    rdfs:domain fo31:FunctionApplication ;
+    rdfs:range fo31:Collation ;
+    rdfs:label "uses collation"@en ;
+    skos:definition "Relates an application event to a collation used for that call, when the signature compares strings."@en ;
+    cov:clauseNumber "5.3.1" .
+
+fo31:collationUri a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain fo31:Collation ;
+    rdfs:range xsd:anyURI ;
+    rdfs:label "collation URI"@en ;
+    skos:definition "Relates a named collation to the URI that identifies it."@en ;
+    cov:clauseNumber "5.3.1" .
+
+fo31:castSource a owl:ObjectProperty ;
+    rdfs:domain fo31:Cast ;
+    rdfs:range xdm:Sequence ;
+    rdfs:label "cast source"@en ;
+    skos:definition "Relates a cast to the sequence it converts."@en ;
+    cov:clauseNumber "19" .
+
+fo31:castResult a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain fo31:Cast ;
+    rdfs:range xdm:Sequence ;
+    rdfs:label "cast result"@en ;
+    skos:definition "Relates a cast to the sequence it produces. The conversion table does not compute that sequence."@en ;
+    cov:clauseNumber "19" .
+fo31:fnNamespace a fo31:NamespaceBinding ;
+    fo31:prefix "fn" ;
+    fo31:namespaceUri "http://www.w3.org/2005/xpath-functions"^^xsd:anyURI ;
+    rdfs:label "fn"@en ;
+    rdfs:comment "The prefix for user-callable functions other than the math, map, and array namespaces."@en .
+
+fo31:mathNamespace a fo31:NamespaceBinding ;
+    fo31:prefix "math" ;
+    fo31:namespaceUri "http://www.w3.org/2005/xpath-functions/math"^^xsd:anyURI ;
+    rdfs:label "math"@en ;
+    rdfs:comment "The prefix for numeric functions whose results include trigonometric and exponential values."@en .
+
+fo31:mapNamespace a fo31:NamespaceBinding ;
+    fo31:prefix "map" ;
+    fo31:namespaceUri "http://www.w3.org/2005/xpath-functions/map"^^xsd:anyURI ;
+    rdfs:label "map"@en ;
+    rdfs:comment "The prefix for functions that read or build a map. The map itself stays in the data model."@en .
+
+fo31:arrayNamespace a fo31:NamespaceBinding ;
+    fo31:prefix "array" ;
+    fo31:namespaceUri "http://www.w3.org/2005/xpath-functions/array"^^xsd:anyURI ;
+    rdfs:label "array"@en ;
+    rdfs:comment "The prefix for functions that read or build an array. The array itself stays in the data model."@en .
+
+fo31:errNamespace a fo31:NamespaceBinding ;
+    fo31:prefix "err" ;
+    fo31:namespaceUri "http://www.w3.org/2005/xqt-errors"^^xsd:anyURI ;
+    rdfs:label "err"@en ;
+    rdfs:comment "The prefix for error codes. This namespace declares no function in this library."@en .
+
+fo31:outputNamespace a fo31:NamespaceBinding ;
+    fo31:prefix "output" ;
+    fo31:namespaceUri "http://www.w3.org/2010/xslt-xquery-serialization"^^xsd:anyURI ;
+    rdfs:label "output"@en ;
+    rdfs:comment "The prefix for serialization parameters. This namespace declares no function in this library. The parameters stay with serialization."@en .
+
+fo31:xsNamespace a fo31:NamespaceBinding ;
+    fo31:prefix "xs" ;
+    fo31:namespaceUri "http://www.w3.org/2001/XMLSchema"^^xsd:anyURI ;
+    rdfs:label "xs"@en ;
+    rdfs:comment "The prefix for constructor functions, whose names are datatype names. The datatypes stay in the values module."@en .
+
+fo31:opPrefix a fo31:NamespaceBinding ;
+    fo31:prefix "op" ;
+    rdfs:label "op"@en ;
+    rdfs:comment "The conventional prefix for operator signatures. No namespace URI is assigned, and an implementation need not expose these signatures as function items."@en .
+
+fo31:codepointCollation a fo31:Collation ;
+    fo31:collationUri "http://www.w3.org/2005/xpath-functions/collation/codepoint"^^xsd:anyURI ;
+    rdfs:label "codepoint collation"@en ;
+    rdfs:comment "The collation identified by the codepoint URI. Codepoint order is not an axiom of this individual."@en ;
+    cov:clauseNumber "5.3.2" .
+
+fo31:htmlAsciiCaseInsensitiveCollation a fo31:Collation ;
+    fo31:collationUri "http://www.w3.org/2005/xpath-functions/collation/html-ascii-case-insensitive"^^xsd:anyURI ;
+    rdfs:label "HTML ASCII case-insensitive collation"@en ;
+    rdfs:comment "The collation identified by the HTML ASCII case-insensitive URI. The case folding is not an axiom of this individual."@en ;
+    cov:clauseNumber "5.3.4" .

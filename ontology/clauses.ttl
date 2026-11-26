@@ -1,9 +1,3954 @@
 @prefix fo31: <https://hiltonroscoe.com/ns/gufo/xpath-functions#> .
+@prefix xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#> .
+@prefix xdm: <https://hiltonroscoe.com/ns/gufo/xdm#> .
+@prefix xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
 @prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
+
 
 <https://hiltonroscoe.com/ns/gufo/xpath-functions#clauses> a owl:Ontology ;
     dc:title "gUFO Functions and Operators 3.1 clause manifest"@en ;
-    rdfs:comment "Scaffold. No leaf yet. Numbers and headings are added with the domain modules."@en .
+    rdfs:comment "Leaf-clause enumeration for the recommendation of 21 March 2017. Numbers and headings only. Not part of the reasoned ontology."@en .
+
+fo31:Clause-1 a cov:Clause ;
+    cov:clauseNumber "1" ;
+    cov:clauseTitle "Introduction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "1 Introduction"@en .
+
+fo31:Clause-1_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-1 ;
+    cov:clauseNumber "1.1" ;
+    cov:clauseTitle "Conformance"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "1.1 Conformance"@en .
+
+fo31:Clause-1_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-1 ;
+    cov:clauseNumber "1.2" ;
+    cov:clauseTitle "Namespaces and prefixes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "1.2 Namespaces and prefixes"@en .
+
+fo31:Clause-1_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-1 ;
+    cov:clauseNumber "1.3" ;
+    cov:clauseTitle "Function overloading"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "1.3 Function overloading"@en .
+
+fo31:Clause-1_4 a cov:Clause ;
+    cov:parentClause fo31:Clause-1 ;
+    cov:clauseNumber "1.4" ;
+    cov:clauseTitle "Function signatures and descriptions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "1.4 Function signatures and descriptions"@en .
+
+fo31:Clause-1_5 a cov:Clause ;
+    cov:parentClause fo31:Clause-1 ;
+    cov:clauseNumber "1.5" ;
+    cov:clauseTitle "Options"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "1.5 Options"@en .
+
+fo31:Clause-1_6 a cov:Clause ;
+    cov:parentClause fo31:Clause-1 ;
+    cov:clauseNumber "1.6" ;
+    cov:clauseTitle "Type System"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "1.6 Type System"@en .
+
+fo31:Clause-1_6_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-1_6 ;
+    cov:clauseNumber "1.6.1" ;
+    cov:clauseTitle "Item Types"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "1.6.1 Item Types"@en .
+
+fo31:Clause-1_6_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-1_6 ;
+    cov:clauseNumber "1.6.2" ;
+    cov:clauseTitle "Schema Type Hierarchy"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "1.6.2 Schema Type Hierarchy"@en .
+
+fo31:Clause-1_6_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-1_6 ;
+    cov:clauseNumber "1.6.3" ;
+    cov:clauseTitle "Atomic Type Hierarchy"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "1.6.3 Atomic Type Hierarchy"@en .
+
+fo31:Clause-1_7 a cov:Clause ;
+    cov:parentClause fo31:Clause-1 ;
+    cov:clauseNumber "1.7" ;
+    cov:clauseTitle "Terminology"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "1.7 Terminology"@en .
+
+fo31:Clause-1_7_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-1_7 ;
+    cov:clauseNumber "1.7.1" ;
+    cov:clauseTitle "Strings, characters, and codepoints"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "1.7.1 Strings, characters, and codepoints"@en .
+
+fo31:Clause-1_7_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-1_7 ;
+    cov:clauseNumber "1.7.2" ;
+    cov:clauseTitle "Namespaces and URIs"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "1.7.2 Namespaces and URIs"@en .
+
+fo31:Clause-1_7_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-1_7 ;
+    cov:clauseNumber "1.7.3" ;
+    cov:clauseTitle "Conformance terminology"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "1.7.3 Conformance terminology"@en .
+
+fo31:Clause-1_7_4 a cov:Clause ;
+    cov:parentClause fo31:Clause-1_7 ;
+    cov:clauseNumber "1.7.4" ;
+    cov:clauseTitle "Properties of functions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "1.7.4 Properties of functions"@en .
+
+fo31:Clause-2 a cov:Clause ;
+    cov:clauseNumber "2" ;
+    cov:clauseTitle "Accessors"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "2 Accessors"@en .
+
+fo31:Clause-2_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-2 ;
+    cov:clauseNumber "2.1" ;
+    cov:clauseTitle "fn:node-name"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.1 fn:node-name"@en .
+
+fo31:Clause-2_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-2 ;
+    cov:clauseNumber "2.2" ;
+    cov:clauseTitle "fn:nilled"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.2 fn:nilled"@en .
+
+fo31:Clause-2_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-2 ;
+    cov:clauseNumber "2.3" ;
+    cov:clauseTitle "fn:string"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.3 fn:string"@en .
+
+fo31:Clause-2_4 a cov:Clause ;
+    cov:parentClause fo31:Clause-2 ;
+    cov:clauseNumber "2.4" ;
+    cov:clauseTitle "fn:data"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.4 fn:data"@en .
+
+fo31:Clause-2_5 a cov:Clause ;
+    cov:parentClause fo31:Clause-2 ;
+    cov:clauseNumber "2.5" ;
+    cov:clauseTitle "fn:base-uri"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.5 fn:base-uri"@en .
+
+fo31:Clause-2_6 a cov:Clause ;
+    cov:parentClause fo31:Clause-2 ;
+    cov:clauseNumber "2.6" ;
+    cov:clauseTitle "fn:document-uri"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.6 fn:document-uri"@en .
+
+fo31:Clause-3 a cov:Clause ;
+    cov:clauseNumber "3" ;
+    cov:clauseTitle "Errors and diagnostics"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "3 Errors and diagnostics"@en .
+
+fo31:Clause-3_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-3 ;
+    cov:clauseNumber "3.1" ;
+    cov:clauseTitle "Raising errors"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "3.1 Raising errors"@en .
+
+fo31:Clause-3_1_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-3_1 ;
+    cov:clauseNumber "3.1.1" ;
+    cov:clauseTitle "fn:error"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.1.1 fn:error"@en .
+
+fo31:Clause-3_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-3 ;
+    cov:clauseNumber "3.2" ;
+    cov:clauseTitle "Diagnostic tracing"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "3.2 Diagnostic tracing"@en .
+
+fo31:Clause-3_2_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-3_2 ;
+    cov:clauseNumber "3.2.1" ;
+    cov:clauseTitle "fn:trace"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2.1 fn:trace"@en .
+
+fo31:Clause-4 a cov:Clause ;
+    cov:clauseNumber "4" ;
+    cov:clauseTitle "Functions and operators on numerics"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "4 Functions and operators on numerics"@en .
+
+fo31:Clause-4_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-4 ;
+    cov:clauseNumber "4.1" ;
+    cov:clauseTitle "Numeric types"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.1 Numeric types"@en .
+
+fo31:Clause-4_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-4 ;
+    cov:clauseNumber "4.2" ;
+    cov:clauseTitle "Arithmetic operators on numeric values"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "4.2 Arithmetic operators on numeric values"@en .
+
+fo31:Clause-4_2_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-4_2 ;
+    cov:clauseNumber "4.2.1" ;
+    cov:clauseTitle "op:numeric-add"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2.1 op:numeric-add"@en .
+
+fo31:Clause-4_2_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-4_2 ;
+    cov:clauseNumber "4.2.2" ;
+    cov:clauseTitle "op:numeric-subtract"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2.2 op:numeric-subtract"@en .
+
+fo31:Clause-4_2_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-4_2 ;
+    cov:clauseNumber "4.2.3" ;
+    cov:clauseTitle "op:numeric-multiply"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2.3 op:numeric-multiply"@en .
+
+fo31:Clause-4_2_4 a cov:Clause ;
+    cov:parentClause fo31:Clause-4_2 ;
+    cov:clauseNumber "4.2.4" ;
+    cov:clauseTitle "op:numeric-divide"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2.4 op:numeric-divide"@en .
+
+fo31:Clause-4_2_5 a cov:Clause ;
+    cov:parentClause fo31:Clause-4_2 ;
+    cov:clauseNumber "4.2.5" ;
+    cov:clauseTitle "op:numeric-integer-divide"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2.5 op:numeric-integer-divide"@en .
+
+fo31:Clause-4_2_6 a cov:Clause ;
+    cov:parentClause fo31:Clause-4_2 ;
+    cov:clauseNumber "4.2.6" ;
+    cov:clauseTitle "op:numeric-mod"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2.6 op:numeric-mod"@en .
+
+fo31:Clause-4_2_7 a cov:Clause ;
+    cov:parentClause fo31:Clause-4_2 ;
+    cov:clauseNumber "4.2.7" ;
+    cov:clauseTitle "op:numeric-unary-plus"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2.7 op:numeric-unary-plus"@en .
+
+fo31:Clause-4_2_8 a cov:Clause ;
+    cov:parentClause fo31:Clause-4_2 ;
+    cov:clauseNumber "4.2.8" ;
+    cov:clauseTitle "op:numeric-unary-minus"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2.8 op:numeric-unary-minus"@en .
+
+fo31:Clause-4_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-4 ;
+    cov:clauseNumber "4.3" ;
+    cov:clauseTitle "Comparison operators on numeric values"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "4.3 Comparison operators on numeric values"@en .
+
+fo31:Clause-4_3_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-4_3 ;
+    cov:clauseNumber "4.3.1" ;
+    cov:clauseTitle "op:numeric-equal"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.3.1 op:numeric-equal"@en .
+
+fo31:Clause-4_3_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-4_3 ;
+    cov:clauseNumber "4.3.2" ;
+    cov:clauseTitle "op:numeric-less-than"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.3.2 op:numeric-less-than"@en .
+
+fo31:Clause-4_3_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-4_3 ;
+    cov:clauseNumber "4.3.3" ;
+    cov:clauseTitle "op:numeric-greater-than"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.3.3 op:numeric-greater-than"@en .
+
+fo31:Clause-4_4 a cov:Clause ;
+    cov:parentClause fo31:Clause-4 ;
+    cov:clauseNumber "4.4" ;
+    cov:clauseTitle "Functions on numeric values"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "4.4 Functions on numeric values"@en .
+
+fo31:Clause-4_4_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-4_4 ;
+    cov:clauseNumber "4.4.1" ;
+    cov:clauseTitle "fn:abs"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.4.1 fn:abs"@en .
+
+fo31:Clause-4_4_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-4_4 ;
+    cov:clauseNumber "4.4.2" ;
+    cov:clauseTitle "fn:ceiling"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.4.2 fn:ceiling"@en .
+
+fo31:Clause-4_4_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-4_4 ;
+    cov:clauseNumber "4.4.3" ;
+    cov:clauseTitle "fn:floor"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.4.3 fn:floor"@en .
+
+fo31:Clause-4_4_4 a cov:Clause ;
+    cov:parentClause fo31:Clause-4_4 ;
+    cov:clauseNumber "4.4.4" ;
+    cov:clauseTitle "fn:round"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.4.4 fn:round"@en .
+
+fo31:Clause-4_4_5 a cov:Clause ;
+    cov:parentClause fo31:Clause-4_4 ;
+    cov:clauseNumber "4.4.5" ;
+    cov:clauseTitle "fn:round-half-to-even"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.4.5 fn:round-half-to-even"@en .
+
+fo31:Clause-4_5 a cov:Clause ;
+    cov:parentClause fo31:Clause-4 ;
+    cov:clauseNumber "4.5" ;
+    cov:clauseTitle "Parsing numbers"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "4.5 Parsing numbers"@en .
+
+fo31:Clause-4_5_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-4_5 ;
+    cov:clauseNumber "4.5.1" ;
+    cov:clauseTitle "fn:number"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.5.1 fn:number"@en .
+
+fo31:Clause-4_6 a cov:Clause ;
+    cov:parentClause fo31:Clause-4 ;
+    cov:clauseNumber "4.6" ;
+    cov:clauseTitle "Formatting integers"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "4.6 Formatting integers"@en .
+
+fo31:Clause-4_6_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-4_6 ;
+    cov:clauseNumber "4.6.1" ;
+    cov:clauseTitle "fn:format-integer"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.6.1 fn:format-integer"@en .
+
+fo31:Clause-4_7 a cov:Clause ;
+    cov:parentClause fo31:Clause-4 ;
+    cov:clauseNumber "4.7" ;
+    cov:clauseTitle "Formatting numbers"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "4.7 Formatting numbers"@en .
+
+fo31:Clause-4_7_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-4_7 ;
+    cov:clauseNumber "4.7.1" ;
+    cov:clauseTitle "Defining a decimal format"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.7.1 Defining a decimal format"@en .
+
+fo31:Clause-4_7_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-4_7 ;
+    cov:clauseNumber "4.7.2" ;
+    cov:clauseTitle "fn:format-number"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.7.2 fn:format-number"@en .
+
+fo31:Clause-4_7_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-4_7 ;
+    cov:clauseNumber "4.7.3" ;
+    cov:clauseTitle "Syntax of the picture string"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.7.3 Syntax of the picture string"@en .
+
+fo31:Clause-4_7_4 a cov:Clause ;
+    cov:parentClause fo31:Clause-4_7 ;
+    cov:clauseNumber "4.7.4" ;
+    cov:clauseTitle "Analyzing the picture string"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.7.4 Analyzing the picture string"@en .
+
+fo31:Clause-4_7_5 a cov:Clause ;
+    cov:parentClause fo31:Clause-4_7 ;
+    cov:clauseNumber "4.7.5" ;
+    cov:clauseTitle "Formatting the number"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.7.5 Formatting the number"@en .
+
+fo31:Clause-4_8 a cov:Clause ;
+    cov:parentClause fo31:Clause-4 ;
+    cov:clauseNumber "4.8" ;
+    cov:clauseTitle "Trigonometric and exponential functions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "4.8 Trigonometric and exponential functions"@en .
+
+fo31:Clause-4_8_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-4_8 ;
+    cov:clauseNumber "4.8.1" ;
+    cov:clauseTitle "math:pi"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.8.1 math:pi"@en .
+
+fo31:Clause-4_8_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-4_8 ;
+    cov:clauseNumber "4.8.2" ;
+    cov:clauseTitle "math:exp"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.8.2 math:exp"@en .
+
+fo31:Clause-4_8_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-4_8 ;
+    cov:clauseNumber "4.8.3" ;
+    cov:clauseTitle "math:exp10"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.8.3 math:exp10"@en .
+
+fo31:Clause-4_8_4 a cov:Clause ;
+    cov:parentClause fo31:Clause-4_8 ;
+    cov:clauseNumber "4.8.4" ;
+    cov:clauseTitle "math:log"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.8.4 math:log"@en .
+
+fo31:Clause-4_8_5 a cov:Clause ;
+    cov:parentClause fo31:Clause-4_8 ;
+    cov:clauseNumber "4.8.5" ;
+    cov:clauseTitle "math:log10"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.8.5 math:log10"@en .
+
+fo31:Clause-4_8_6 a cov:Clause ;
+    cov:parentClause fo31:Clause-4_8 ;
+    cov:clauseNumber "4.8.6" ;
+    cov:clauseTitle "math:pow"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.8.6 math:pow"@en .
+
+fo31:Clause-4_8_7 a cov:Clause ;
+    cov:parentClause fo31:Clause-4_8 ;
+    cov:clauseNumber "4.8.7" ;
+    cov:clauseTitle "math:sqrt"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.8.7 math:sqrt"@en .
+
+fo31:Clause-4_8_8 a cov:Clause ;
+    cov:parentClause fo31:Clause-4_8 ;
+    cov:clauseNumber "4.8.8" ;
+    cov:clauseTitle "math:sin"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.8.8 math:sin"@en .
+
+fo31:Clause-4_8_9 a cov:Clause ;
+    cov:parentClause fo31:Clause-4_8 ;
+    cov:clauseNumber "4.8.9" ;
+    cov:clauseTitle "math:cos"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.8.9 math:cos"@en .
+
+fo31:Clause-4_8_10 a cov:Clause ;
+    cov:parentClause fo31:Clause-4_8 ;
+    cov:clauseNumber "4.8.10" ;
+    cov:clauseTitle "math:tan"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.8.10 math:tan"@en .
+
+fo31:Clause-4_8_11 a cov:Clause ;
+    cov:parentClause fo31:Clause-4_8 ;
+    cov:clauseNumber "4.8.11" ;
+    cov:clauseTitle "math:asin"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.8.11 math:asin"@en .
+
+fo31:Clause-4_8_12 a cov:Clause ;
+    cov:parentClause fo31:Clause-4_8 ;
+    cov:clauseNumber "4.8.12" ;
+    cov:clauseTitle "math:acos"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.8.12 math:acos"@en .
+
+fo31:Clause-4_8_13 a cov:Clause ;
+    cov:parentClause fo31:Clause-4_8 ;
+    cov:clauseNumber "4.8.13" ;
+    cov:clauseTitle "math:atan"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.8.13 math:atan"@en .
+
+fo31:Clause-4_8_14 a cov:Clause ;
+    cov:parentClause fo31:Clause-4_8 ;
+    cov:clauseNumber "4.8.14" ;
+    cov:clauseTitle "math:atan2"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.8.14 math:atan2"@en .
+
+fo31:Clause-4_9 a cov:Clause ;
+    cov:parentClause fo31:Clause-4 ;
+    cov:clauseNumber "4.9" ;
+    cov:clauseTitle "Random Numbers"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "4.9 Random Numbers"@en .
+
+fo31:Clause-4_9_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-4_9 ;
+    cov:clauseNumber "4.9.1" ;
+    cov:clauseTitle "fn:random-number-generator"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.9.1 fn:random-number-generator"@en .
+
+fo31:Clause-5 a cov:Clause ;
+    cov:clauseNumber "5" ;
+    cov:clauseTitle "Functions on strings"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "5 Functions on strings"@en .
+
+fo31:Clause-5_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-5 ;
+    cov:clauseNumber "5.1" ;
+    cov:clauseTitle "String types"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.1 String types"@en .
+
+fo31:Clause-5_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-5 ;
+    cov:clauseNumber "5.2" ;
+    cov:clauseTitle "Functions to assemble and disassemble strings"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "5.2 Functions to assemble and disassemble strings"@en .
+
+fo31:Clause-5_2_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-5_2 ;
+    cov:clauseNumber "5.2.1" ;
+    cov:clauseTitle "fn:codepoints-to-string"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.2.1 fn:codepoints-to-string"@en .
+
+fo31:Clause-5_2_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-5_2 ;
+    cov:clauseNumber "5.2.2" ;
+    cov:clauseTitle "fn:string-to-codepoints"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.2.2 fn:string-to-codepoints"@en .
+
+fo31:Clause-5_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-5 ;
+    cov:clauseNumber "5.3" ;
+    cov:clauseTitle "Comparison of strings"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "5.3 Comparison of strings"@en .
+
+fo31:Clause-5_3_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-5_3 ;
+    cov:clauseNumber "5.3.1" ;
+    cov:clauseTitle "Collations"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.3.1 Collations"@en .
+
+fo31:Clause-5_3_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-5_3 ;
+    cov:clauseNumber "5.3.2" ;
+    cov:clauseTitle "The Unicode Codepoint Collation"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.3.2 The Unicode Codepoint Collation"@en .
+
+fo31:Clause-5_3_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-5_3 ;
+    cov:clauseNumber "5.3.3" ;
+    cov:clauseTitle "The Unicode Collation Algorithm"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.3.3 The Unicode Collation Algorithm"@en .
+
+fo31:Clause-5_3_4 a cov:Clause ;
+    cov:parentClause fo31:Clause-5_3 ;
+    cov:clauseNumber "5.3.4" ;
+    cov:clauseTitle "The HTML ASCII Case-Insensitive Collation"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.3.4 The HTML ASCII Case-Insensitive Collation"@en .
+
+fo31:Clause-5_3_5 a cov:Clause ;
+    cov:parentClause fo31:Clause-5_3 ;
+    cov:clauseNumber "5.3.5" ;
+    cov:clauseTitle "Choosing a collation"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.3.5 Choosing a collation"@en .
+
+fo31:Clause-5_3_6 a cov:Clause ;
+    cov:parentClause fo31:Clause-5_3 ;
+    cov:clauseNumber "5.3.6" ;
+    cov:clauseTitle "fn:compare"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.3.6 fn:compare"@en .
+
+fo31:Clause-5_3_7 a cov:Clause ;
+    cov:parentClause fo31:Clause-5_3 ;
+    cov:clauseNumber "5.3.7" ;
+    cov:clauseTitle "fn:codepoint-equal"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.3.7 fn:codepoint-equal"@en .
+
+fo31:Clause-5_3_8 a cov:Clause ;
+    cov:parentClause fo31:Clause-5_3 ;
+    cov:clauseNumber "5.3.8" ;
+    cov:clauseTitle "fn:collation-key"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.3.8 fn:collation-key"@en .
+
+fo31:Clause-5_3_9 a cov:Clause ;
+    cov:parentClause fo31:Clause-5_3 ;
+    cov:clauseNumber "5.3.9" ;
+    cov:clauseTitle "fn:contains-token"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.3.9 fn:contains-token"@en .
+
+fo31:Clause-5_4 a cov:Clause ;
+    cov:parentClause fo31:Clause-5 ;
+    cov:clauseNumber "5.4" ;
+    cov:clauseTitle "Functions on string values"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "5.4 Functions on string values"@en .
+
+fo31:Clause-5_4_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-5_4 ;
+    cov:clauseNumber "5.4.1" ;
+    cov:clauseTitle "fn:concat"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.4.1 fn:concat"@en .
+
+fo31:Clause-5_4_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-5_4 ;
+    cov:clauseNumber "5.4.2" ;
+    cov:clauseTitle "fn:string-join"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.4.2 fn:string-join"@en .
+
+fo31:Clause-5_4_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-5_4 ;
+    cov:clauseNumber "5.4.3" ;
+    cov:clauseTitle "fn:substring"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.4.3 fn:substring"@en .
+
+fo31:Clause-5_4_4 a cov:Clause ;
+    cov:parentClause fo31:Clause-5_4 ;
+    cov:clauseNumber "5.4.4" ;
+    cov:clauseTitle "fn:string-length"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.4.4 fn:string-length"@en .
+
+fo31:Clause-5_4_5 a cov:Clause ;
+    cov:parentClause fo31:Clause-5_4 ;
+    cov:clauseNumber "5.4.5" ;
+    cov:clauseTitle "fn:normalize-space"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.4.5 fn:normalize-space"@en .
+
+fo31:Clause-5_4_6 a cov:Clause ;
+    cov:parentClause fo31:Clause-5_4 ;
+    cov:clauseNumber "5.4.6" ;
+    cov:clauseTitle "fn:normalize-unicode"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.4.6 fn:normalize-unicode"@en .
+
+fo31:Clause-5_4_7 a cov:Clause ;
+    cov:parentClause fo31:Clause-5_4 ;
+    cov:clauseNumber "5.4.7" ;
+    cov:clauseTitle "fn:upper-case"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.4.7 fn:upper-case"@en .
+
+fo31:Clause-5_4_8 a cov:Clause ;
+    cov:parentClause fo31:Clause-5_4 ;
+    cov:clauseNumber "5.4.8" ;
+    cov:clauseTitle "fn:lower-case"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.4.8 fn:lower-case"@en .
+
+fo31:Clause-5_4_9 a cov:Clause ;
+    cov:parentClause fo31:Clause-5_4 ;
+    cov:clauseNumber "5.4.9" ;
+    cov:clauseTitle "fn:translate"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.4.9 fn:translate"@en .
+
+fo31:Clause-5_5 a cov:Clause ;
+    cov:parentClause fo31:Clause-5 ;
+    cov:clauseNumber "5.5" ;
+    cov:clauseTitle "Functions based on substring matching"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "5.5 Functions based on substring matching"@en .
+
+fo31:Clause-5_5_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-5_5 ;
+    cov:clauseNumber "5.5.1" ;
+    cov:clauseTitle "fn:contains"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.5.1 fn:contains"@en .
+
+fo31:Clause-5_5_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-5_5 ;
+    cov:clauseNumber "5.5.2" ;
+    cov:clauseTitle "fn:starts-with"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.5.2 fn:starts-with"@en .
+
+fo31:Clause-5_5_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-5_5 ;
+    cov:clauseNumber "5.5.3" ;
+    cov:clauseTitle "fn:ends-with"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.5.3 fn:ends-with"@en .
+
+fo31:Clause-5_5_4 a cov:Clause ;
+    cov:parentClause fo31:Clause-5_5 ;
+    cov:clauseNumber "5.5.4" ;
+    cov:clauseTitle "fn:substring-before"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.5.4 fn:substring-before"@en .
+
+fo31:Clause-5_5_5 a cov:Clause ;
+    cov:parentClause fo31:Clause-5_5 ;
+    cov:clauseNumber "5.5.5" ;
+    cov:clauseTitle "fn:substring-after"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.5.5 fn:substring-after"@en .
+
+fo31:Clause-5_6 a cov:Clause ;
+    cov:parentClause fo31:Clause-5 ;
+    cov:clauseNumber "5.6" ;
+    cov:clauseTitle "String functions that use regular expressions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "5.6 String functions that use regular expressions"@en .
+
+fo31:Clause-5_6_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-5_6 ;
+    cov:clauseNumber "5.6.1" ;
+    cov:clauseTitle "Regular expression syntax"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "5.6.1 Regular expression syntax"@en .
+
+fo31:Clause-5_6_1_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-5_6_1 ;
+    cov:clauseNumber "5.6.1.1" ;
+    cov:clauseTitle "Matching the Start and End of the String"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.6.1.1 Matching the Start and End of the String"@en .
+
+fo31:Clause-5_6_1_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-5_6_1 ;
+    cov:clauseNumber "5.6.1.2" ;
+    cov:clauseTitle "Reluctant Quantifiers"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.6.1.2 Reluctant Quantifiers"@en .
+
+fo31:Clause-5_6_1_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-5_6_1 ;
+    cov:clauseNumber "5.6.1.3" ;
+    cov:clauseTitle "Captured Sub-Expressions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.6.1.3 Captured Sub-Expressions"@en .
+
+fo31:Clause-5_6_1_4 a cov:Clause ;
+    cov:parentClause fo31:Clause-5_6_1 ;
+    cov:clauseNumber "5.6.1.4" ;
+    cov:clauseTitle "Back-References"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.6.1.4 Back-References"@en .
+
+fo31:Clause-5_6_1_5 a cov:Clause ;
+    cov:parentClause fo31:Clause-5_6_1 ;
+    cov:clauseNumber "5.6.1.5" ;
+    cov:clauseTitle "Unicode Block Names"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.6.1.5 Unicode Block Names"@en .
+
+fo31:Clause-5_6_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-5_6 ;
+    cov:clauseNumber "5.6.2" ;
+    cov:clauseTitle "Flags"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.6.2 Flags"@en .
+
+fo31:Clause-5_6_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-5_6 ;
+    cov:clauseNumber "5.6.3" ;
+    cov:clauseTitle "fn:matches"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.6.3 fn:matches"@en .
+
+fo31:Clause-5_6_4 a cov:Clause ;
+    cov:parentClause fo31:Clause-5_6 ;
+    cov:clauseNumber "5.6.4" ;
+    cov:clauseTitle "fn:replace"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.6.4 fn:replace"@en .
+
+fo31:Clause-5_6_5 a cov:Clause ;
+    cov:parentClause fo31:Clause-5_6 ;
+    cov:clauseNumber "5.6.5" ;
+    cov:clauseTitle "fn:tokenize"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.6.5 fn:tokenize"@en .
+
+fo31:Clause-5_6_6 a cov:Clause ;
+    cov:parentClause fo31:Clause-5_6 ;
+    cov:clauseNumber "5.6.6" ;
+    cov:clauseTitle "fn:analyze-string"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.6.6 fn:analyze-string"@en .
+
+fo31:Clause-6 a cov:Clause ;
+    cov:clauseNumber "6" ;
+    cov:clauseTitle "Functions that manipulate URIs"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "6 Functions that manipulate URIs"@en .
+
+fo31:Clause-6_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-6 ;
+    cov:clauseNumber "6.1" ;
+    cov:clauseTitle "fn:resolve-uri"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "6.1 fn:resolve-uri"@en .
+
+fo31:Clause-6_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-6 ;
+    cov:clauseNumber "6.2" ;
+    cov:clauseTitle "fn:encode-for-uri"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "6.2 fn:encode-for-uri"@en .
+
+fo31:Clause-6_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-6 ;
+    cov:clauseNumber "6.3" ;
+    cov:clauseTitle "fn:iri-to-uri"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "6.3 fn:iri-to-uri"@en .
+
+fo31:Clause-6_4 a cov:Clause ;
+    cov:parentClause fo31:Clause-6 ;
+    cov:clauseNumber "6.4" ;
+    cov:clauseTitle "fn:escape-html-uri"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "6.4 fn:escape-html-uri"@en .
+
+fo31:Clause-7 a cov:Clause ;
+    cov:clauseNumber "7" ;
+    cov:clauseTitle "Functions and operators on Boolean values"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "7 Functions and operators on Boolean values"@en .
+
+fo31:Clause-7_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-7 ;
+    cov:clauseNumber "7.1" ;
+    cov:clauseTitle "Boolean constant functions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "7.1 Boolean constant functions"@en .
+
+fo31:Clause-7_1_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-7_1 ;
+    cov:clauseNumber "7.1.1" ;
+    cov:clauseTitle "fn:true"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "7.1.1 fn:true"@en .
+
+fo31:Clause-7_1_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-7_1 ;
+    cov:clauseNumber "7.1.2" ;
+    cov:clauseTitle "fn:false"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "7.1.2 fn:false"@en .
+
+fo31:Clause-7_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-7 ;
+    cov:clauseNumber "7.2" ;
+    cov:clauseTitle "Operators on Boolean values"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "7.2 Operators on Boolean values"@en .
+
+fo31:Clause-7_2_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-7_2 ;
+    cov:clauseNumber "7.2.1" ;
+    cov:clauseTitle "op:boolean-equal"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "7.2.1 op:boolean-equal"@en .
+
+fo31:Clause-7_2_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-7_2 ;
+    cov:clauseNumber "7.2.2" ;
+    cov:clauseTitle "op:boolean-less-than"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "7.2.2 op:boolean-less-than"@en .
+
+fo31:Clause-7_2_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-7_2 ;
+    cov:clauseNumber "7.2.3" ;
+    cov:clauseTitle "op:boolean-greater-than"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "7.2.3 op:boolean-greater-than"@en .
+
+fo31:Clause-7_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-7 ;
+    cov:clauseNumber "7.3" ;
+    cov:clauseTitle "Functions on Boolean values"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "7.3 Functions on Boolean values"@en .
+
+fo31:Clause-7_3_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-7_3 ;
+    cov:clauseNumber "7.3.1" ;
+    cov:clauseTitle "fn:boolean"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "7.3.1 fn:boolean"@en .
+
+fo31:Clause-7_3_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-7_3 ;
+    cov:clauseNumber "7.3.2" ;
+    cov:clauseTitle "fn:not"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "7.3.2 fn:not"@en .
+
+fo31:Clause-8 a cov:Clause ;
+    cov:clauseNumber "8" ;
+    cov:clauseTitle "Functions and operators on durations"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "8 Functions and operators on durations"@en .
+
+fo31:Clause-8_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-8 ;
+    cov:clauseNumber "8.1" ;
+    cov:clauseTitle "Two totally ordered subtypes of duration"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.1 Two totally ordered subtypes of duration"@en .
+
+fo31:Clause-8_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-8 ;
+    cov:clauseNumber "8.2" ;
+    cov:clauseTitle "Comparison operators on durations"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "8.2 Comparison operators on durations"@en .
+
+fo31:Clause-8_2_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-8_2 ;
+    cov:clauseNumber "8.2.1" ;
+    cov:clauseTitle "op:yearMonthDuration-less-than"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.2.1 op:yearMonthDuration-less-than"@en .
+
+fo31:Clause-8_2_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-8_2 ;
+    cov:clauseNumber "8.2.2" ;
+    cov:clauseTitle "op:yearMonthDuration-greater-than"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.2.2 op:yearMonthDuration-greater-than"@en .
+
+fo31:Clause-8_2_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-8_2 ;
+    cov:clauseNumber "8.2.3" ;
+    cov:clauseTitle "op:dayTimeDuration-less-than"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.2.3 op:dayTimeDuration-less-than"@en .
+
+fo31:Clause-8_2_4 a cov:Clause ;
+    cov:parentClause fo31:Clause-8_2 ;
+    cov:clauseNumber "8.2.4" ;
+    cov:clauseTitle "op:dayTimeDuration-greater-than"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.2.4 op:dayTimeDuration-greater-than"@en .
+
+fo31:Clause-8_2_5 a cov:Clause ;
+    cov:parentClause fo31:Clause-8_2 ;
+    cov:clauseNumber "8.2.5" ;
+    cov:clauseTitle "op:duration-equal"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.2.5 op:duration-equal"@en .
+
+fo31:Clause-8_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-8 ;
+    cov:clauseNumber "8.3" ;
+    cov:clauseTitle "Component extraction functions on durations"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "8.3 Component extraction functions on durations"@en .
+
+fo31:Clause-8_3_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-8_3 ;
+    cov:clauseNumber "8.3.1" ;
+    cov:clauseTitle "fn:years-from-duration"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.3.1 fn:years-from-duration"@en .
+
+fo31:Clause-8_3_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-8_3 ;
+    cov:clauseNumber "8.3.2" ;
+    cov:clauseTitle "fn:months-from-duration"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.3.2 fn:months-from-duration"@en .
+
+fo31:Clause-8_3_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-8_3 ;
+    cov:clauseNumber "8.3.3" ;
+    cov:clauseTitle "fn:days-from-duration"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.3.3 fn:days-from-duration"@en .
+
+fo31:Clause-8_3_4 a cov:Clause ;
+    cov:parentClause fo31:Clause-8_3 ;
+    cov:clauseNumber "8.3.4" ;
+    cov:clauseTitle "fn:hours-from-duration"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.3.4 fn:hours-from-duration"@en .
+
+fo31:Clause-8_3_5 a cov:Clause ;
+    cov:parentClause fo31:Clause-8_3 ;
+    cov:clauseNumber "8.3.5" ;
+    cov:clauseTitle "fn:minutes-from-duration"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.3.5 fn:minutes-from-duration"@en .
+
+fo31:Clause-8_3_6 a cov:Clause ;
+    cov:parentClause fo31:Clause-8_3 ;
+    cov:clauseNumber "8.3.6" ;
+    cov:clauseTitle "fn:seconds-from-duration"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.3.6 fn:seconds-from-duration"@en .
+
+fo31:Clause-8_4 a cov:Clause ;
+    cov:parentClause fo31:Clause-8 ;
+    cov:clauseNumber "8.4" ;
+    cov:clauseTitle "Arithmetic operators on durations"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "8.4 Arithmetic operators on durations"@en .
+
+fo31:Clause-8_4_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-8_4 ;
+    cov:clauseNumber "8.4.1" ;
+    cov:clauseTitle "op:add-yearMonthDurations"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.4.1 op:add-yearMonthDurations"@en .
+
+fo31:Clause-8_4_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-8_4 ;
+    cov:clauseNumber "8.4.2" ;
+    cov:clauseTitle "op:subtract-yearMonthDurations"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.4.2 op:subtract-yearMonthDurations"@en .
+
+fo31:Clause-8_4_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-8_4 ;
+    cov:clauseNumber "8.4.3" ;
+    cov:clauseTitle "op:multiply-yearMonthDuration"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.4.3 op:multiply-yearMonthDuration"@en .
+
+fo31:Clause-8_4_4 a cov:Clause ;
+    cov:parentClause fo31:Clause-8_4 ;
+    cov:clauseNumber "8.4.4" ;
+    cov:clauseTitle "op:divide-yearMonthDuration"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.4.4 op:divide-yearMonthDuration"@en .
+
+fo31:Clause-8_4_5 a cov:Clause ;
+    cov:parentClause fo31:Clause-8_4 ;
+    cov:clauseNumber "8.4.5" ;
+    cov:clauseTitle "op:divide-yearMonthDuration-by-yearMonthDuration"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.4.5 op:divide-yearMonthDuration-by-yearMonthDuration"@en .
+
+fo31:Clause-8_4_6 a cov:Clause ;
+    cov:parentClause fo31:Clause-8_4 ;
+    cov:clauseNumber "8.4.6" ;
+    cov:clauseTitle "op:add-dayTimeDurations"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.4.6 op:add-dayTimeDurations"@en .
+
+fo31:Clause-8_4_7 a cov:Clause ;
+    cov:parentClause fo31:Clause-8_4 ;
+    cov:clauseNumber "8.4.7" ;
+    cov:clauseTitle "op:subtract-dayTimeDurations"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.4.7 op:subtract-dayTimeDurations"@en .
+
+fo31:Clause-8_4_8 a cov:Clause ;
+    cov:parentClause fo31:Clause-8_4 ;
+    cov:clauseNumber "8.4.8" ;
+    cov:clauseTitle "op:multiply-dayTimeDuration"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.4.8 op:multiply-dayTimeDuration"@en .
+
+fo31:Clause-8_4_9 a cov:Clause ;
+    cov:parentClause fo31:Clause-8_4 ;
+    cov:clauseNumber "8.4.9" ;
+    cov:clauseTitle "op:divide-dayTimeDuration"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.4.9 op:divide-dayTimeDuration"@en .
+
+fo31:Clause-8_4_10 a cov:Clause ;
+    cov:parentClause fo31:Clause-8_4 ;
+    cov:clauseNumber "8.4.10" ;
+    cov:clauseTitle "op:divide-dayTimeDuration-by-dayTimeDuration"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.4.10 op:divide-dayTimeDuration-by-dayTimeDuration"@en .
+
+fo31:Clause-9 a cov:Clause ;
+    cov:clauseNumber "9" ;
+    cov:clauseTitle "Functions and operators on dates and times"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "9 Functions and operators on dates and times"@en .
+
+fo31:Clause-9_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-9 ;
+    cov:clauseNumber "9.1" ;
+    cov:clauseTitle "Date and time types"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "9.1 Date and time types"@en .
+
+fo31:Clause-9_1_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_1 ;
+    cov:clauseNumber "9.1.1" ;
+    cov:clauseTitle "Limits and precision"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:numericLimit true ;
+    cov:isLeaf true ;
+    rdfs:label "9.1.1 Limits and precision"@en .
+
+fo31:Clause-9_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-9 ;
+    cov:clauseNumber "9.2" ;
+    cov:clauseTitle "Date/time datatype values"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "9.2 Date/time datatype values"@en .
+
+fo31:Clause-9_2_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_2 ;
+    cov:clauseNumber "9.2.1" ;
+    cov:clauseTitle "Examples"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.2.1 Examples"@en .
+
+fo31:Clause-9_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-9 ;
+    cov:clauseNumber "9.3" ;
+    cov:clauseTitle "Constructing a dateTime"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "9.3 Constructing a dateTime"@en .
+
+fo31:Clause-9_3_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_3 ;
+    cov:clauseNumber "9.3.1" ;
+    cov:clauseTitle "fn:dateTime"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.3.1 fn:dateTime"@en .
+
+fo31:Clause-9_4 a cov:Clause ;
+    cov:parentClause fo31:Clause-9 ;
+    cov:clauseNumber "9.4" ;
+    cov:clauseTitle "Comparison operators on duration, date and time values"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "9.4 Comparison operators on duration, date and time values"@en .
+
+fo31:Clause-9_4_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_4 ;
+    cov:clauseNumber "9.4.1" ;
+    cov:clauseTitle "op:dateTime-equal"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.4.1 op:dateTime-equal"@en .
+
+fo31:Clause-9_4_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_4 ;
+    cov:clauseNumber "9.4.2" ;
+    cov:clauseTitle "op:dateTime-less-than"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.4.2 op:dateTime-less-than"@en .
+
+fo31:Clause-9_4_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_4 ;
+    cov:clauseNumber "9.4.3" ;
+    cov:clauseTitle "op:dateTime-greater-than"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.4.3 op:dateTime-greater-than"@en .
+
+fo31:Clause-9_4_4 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_4 ;
+    cov:clauseNumber "9.4.4" ;
+    cov:clauseTitle "op:date-equal"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.4.4 op:date-equal"@en .
+
+fo31:Clause-9_4_5 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_4 ;
+    cov:clauseNumber "9.4.5" ;
+    cov:clauseTitle "op:date-less-than"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.4.5 op:date-less-than"@en .
+
+fo31:Clause-9_4_6 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_4 ;
+    cov:clauseNumber "9.4.6" ;
+    cov:clauseTitle "op:date-greater-than"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.4.6 op:date-greater-than"@en .
+
+fo31:Clause-9_4_7 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_4 ;
+    cov:clauseNumber "9.4.7" ;
+    cov:clauseTitle "op:time-equal"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.4.7 op:time-equal"@en .
+
+fo31:Clause-9_4_8 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_4 ;
+    cov:clauseNumber "9.4.8" ;
+    cov:clauseTitle "op:time-less-than"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.4.8 op:time-less-than"@en .
+
+fo31:Clause-9_4_9 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_4 ;
+    cov:clauseNumber "9.4.9" ;
+    cov:clauseTitle "op:time-greater-than"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.4.9 op:time-greater-than"@en .
+
+fo31:Clause-9_4_10 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_4 ;
+    cov:clauseNumber "9.4.10" ;
+    cov:clauseTitle "op:gYearMonth-equal"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.4.10 op:gYearMonth-equal"@en .
+
+fo31:Clause-9_4_11 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_4 ;
+    cov:clauseNumber "9.4.11" ;
+    cov:clauseTitle "op:gYear-equal"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.4.11 op:gYear-equal"@en .
+
+fo31:Clause-9_4_12 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_4 ;
+    cov:clauseNumber "9.4.12" ;
+    cov:clauseTitle "op:gMonthDay-equal"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.4.12 op:gMonthDay-equal"@en .
+
+fo31:Clause-9_4_13 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_4 ;
+    cov:clauseNumber "9.4.13" ;
+    cov:clauseTitle "op:gMonth-equal"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.4.13 op:gMonth-equal"@en .
+
+fo31:Clause-9_4_14 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_4 ;
+    cov:clauseNumber "9.4.14" ;
+    cov:clauseTitle "op:gDay-equal"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.4.14 op:gDay-equal"@en .
+
+fo31:Clause-9_5 a cov:Clause ;
+    cov:parentClause fo31:Clause-9 ;
+    cov:clauseNumber "9.5" ;
+    cov:clauseTitle "Component extraction functions on dates and times"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "9.5 Component extraction functions on dates and times"@en .
+
+fo31:Clause-9_5_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_5 ;
+    cov:clauseNumber "9.5.1" ;
+    cov:clauseTitle "fn:year-from-dateTime"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.5.1 fn:year-from-dateTime"@en .
+
+fo31:Clause-9_5_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_5 ;
+    cov:clauseNumber "9.5.2" ;
+    cov:clauseTitle "fn:month-from-dateTime"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.5.2 fn:month-from-dateTime"@en .
+
+fo31:Clause-9_5_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_5 ;
+    cov:clauseNumber "9.5.3" ;
+    cov:clauseTitle "fn:day-from-dateTime"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.5.3 fn:day-from-dateTime"@en .
+
+fo31:Clause-9_5_4 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_5 ;
+    cov:clauseNumber "9.5.4" ;
+    cov:clauseTitle "fn:hours-from-dateTime"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.5.4 fn:hours-from-dateTime"@en .
+
+fo31:Clause-9_5_5 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_5 ;
+    cov:clauseNumber "9.5.5" ;
+    cov:clauseTitle "fn:minutes-from-dateTime"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.5.5 fn:minutes-from-dateTime"@en .
+
+fo31:Clause-9_5_6 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_5 ;
+    cov:clauseNumber "9.5.6" ;
+    cov:clauseTitle "fn:seconds-from-dateTime"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.5.6 fn:seconds-from-dateTime"@en .
+
+fo31:Clause-9_5_7 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_5 ;
+    cov:clauseNumber "9.5.7" ;
+    cov:clauseTitle "fn:timezone-from-dateTime"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.5.7 fn:timezone-from-dateTime"@en .
+
+fo31:Clause-9_5_8 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_5 ;
+    cov:clauseNumber "9.5.8" ;
+    cov:clauseTitle "fn:year-from-date"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.5.8 fn:year-from-date"@en .
+
+fo31:Clause-9_5_9 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_5 ;
+    cov:clauseNumber "9.5.9" ;
+    cov:clauseTitle "fn:month-from-date"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.5.9 fn:month-from-date"@en .
+
+fo31:Clause-9_5_10 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_5 ;
+    cov:clauseNumber "9.5.10" ;
+    cov:clauseTitle "fn:day-from-date"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.5.10 fn:day-from-date"@en .
+
+fo31:Clause-9_5_11 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_5 ;
+    cov:clauseNumber "9.5.11" ;
+    cov:clauseTitle "fn:timezone-from-date"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.5.11 fn:timezone-from-date"@en .
+
+fo31:Clause-9_5_12 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_5 ;
+    cov:clauseNumber "9.5.12" ;
+    cov:clauseTitle "fn:hours-from-time"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.5.12 fn:hours-from-time"@en .
+
+fo31:Clause-9_5_13 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_5 ;
+    cov:clauseNumber "9.5.13" ;
+    cov:clauseTitle "fn:minutes-from-time"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.5.13 fn:minutes-from-time"@en .
+
+fo31:Clause-9_5_14 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_5 ;
+    cov:clauseNumber "9.5.14" ;
+    cov:clauseTitle "fn:seconds-from-time"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.5.14 fn:seconds-from-time"@en .
+
+fo31:Clause-9_5_15 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_5 ;
+    cov:clauseNumber "9.5.15" ;
+    cov:clauseTitle "fn:timezone-from-time"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.5.15 fn:timezone-from-time"@en .
+
+fo31:Clause-9_6 a cov:Clause ;
+    cov:parentClause fo31:Clause-9 ;
+    cov:clauseNumber "9.6" ;
+    cov:clauseTitle "Timezone adjustment functions on dates and time values"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "9.6 Timezone adjustment functions on dates and time values"@en .
+
+fo31:Clause-9_6_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_6 ;
+    cov:clauseNumber "9.6.1" ;
+    cov:clauseTitle "fn:adjust-dateTime-to-timezone"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.6.1 fn:adjust-dateTime-to-timezone"@en .
+
+fo31:Clause-9_6_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_6 ;
+    cov:clauseNumber "9.6.2" ;
+    cov:clauseTitle "fn:adjust-date-to-timezone"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.6.2 fn:adjust-date-to-timezone"@en .
+
+fo31:Clause-9_6_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_6 ;
+    cov:clauseNumber "9.6.3" ;
+    cov:clauseTitle "fn:adjust-time-to-timezone"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.6.3 fn:adjust-time-to-timezone"@en .
+
+fo31:Clause-9_7 a cov:Clause ;
+    cov:parentClause fo31:Clause-9 ;
+    cov:clauseNumber "9.7" ;
+    cov:clauseTitle "Arithmetic operators on durations, dates and times"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "9.7 Arithmetic operators on durations, dates and times"@en .
+
+fo31:Clause-9_7_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_7 ;
+    cov:clauseNumber "9.7.1" ;
+    cov:clauseTitle "Limits and precision"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:numericLimit true ;
+    cov:isLeaf true ;
+    rdfs:label "9.7.1 Limits and precision"@en .
+
+fo31:Clause-9_7_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_7 ;
+    cov:clauseNumber "9.7.2" ;
+    cov:clauseTitle "op:subtract-dateTimes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.7.2 op:subtract-dateTimes"@en .
+
+fo31:Clause-9_7_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_7 ;
+    cov:clauseNumber "9.7.3" ;
+    cov:clauseTitle "op:subtract-dates"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.7.3 op:subtract-dates"@en .
+
+fo31:Clause-9_7_4 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_7 ;
+    cov:clauseNumber "9.7.4" ;
+    cov:clauseTitle "op:subtract-times"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.7.4 op:subtract-times"@en .
+
+fo31:Clause-9_7_5 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_7 ;
+    cov:clauseNumber "9.7.5" ;
+    cov:clauseTitle "op:add-yearMonthDuration-to-dateTime"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.7.5 op:add-yearMonthDuration-to-dateTime"@en .
+
+fo31:Clause-9_7_6 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_7 ;
+    cov:clauseNumber "9.7.6" ;
+    cov:clauseTitle "op:add-dayTimeDuration-to-dateTime"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.7.6 op:add-dayTimeDuration-to-dateTime"@en .
+
+fo31:Clause-9_7_7 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_7 ;
+    cov:clauseNumber "9.7.7" ;
+    cov:clauseTitle "op:subtract-yearMonthDuration-from-dateTime"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.7.7 op:subtract-yearMonthDuration-from-dateTime"@en .
+
+fo31:Clause-9_7_8 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_7 ;
+    cov:clauseNumber "9.7.8" ;
+    cov:clauseTitle "op:subtract-dayTimeDuration-from-dateTime"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.7.8 op:subtract-dayTimeDuration-from-dateTime"@en .
+
+fo31:Clause-9_7_9 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_7 ;
+    cov:clauseNumber "9.7.9" ;
+    cov:clauseTitle "op:add-yearMonthDuration-to-date"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.7.9 op:add-yearMonthDuration-to-date"@en .
+
+fo31:Clause-9_7_10 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_7 ;
+    cov:clauseNumber "9.7.10" ;
+    cov:clauseTitle "op:add-dayTimeDuration-to-date"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.7.10 op:add-dayTimeDuration-to-date"@en .
+
+fo31:Clause-9_7_11 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_7 ;
+    cov:clauseNumber "9.7.11" ;
+    cov:clauseTitle "op:subtract-yearMonthDuration-from-date"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.7.11 op:subtract-yearMonthDuration-from-date"@en .
+
+fo31:Clause-9_7_12 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_7 ;
+    cov:clauseNumber "9.7.12" ;
+    cov:clauseTitle "op:subtract-dayTimeDuration-from-date"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.7.12 op:subtract-dayTimeDuration-from-date"@en .
+
+fo31:Clause-9_7_13 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_7 ;
+    cov:clauseNumber "9.7.13" ;
+    cov:clauseTitle "op:add-dayTimeDuration-to-time"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.7.13 op:add-dayTimeDuration-to-time"@en .
+
+fo31:Clause-9_7_14 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_7 ;
+    cov:clauseNumber "9.7.14" ;
+    cov:clauseTitle "op:subtract-dayTimeDuration-from-time"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.7.14 op:subtract-dayTimeDuration-from-time"@en .
+
+fo31:Clause-9_8 a cov:Clause ;
+    cov:parentClause fo31:Clause-9 ;
+    cov:clauseNumber "9.8" ;
+    cov:clauseTitle "Formatting dates and times"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "9.8 Formatting dates and times"@en .
+
+fo31:Clause-9_8_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_8 ;
+    cov:clauseNumber "9.8.1" ;
+    cov:clauseTitle "fn:format-dateTime"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.8.1 fn:format-dateTime"@en .
+
+fo31:Clause-9_8_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_8 ;
+    cov:clauseNumber "9.8.2" ;
+    cov:clauseTitle "fn:format-date"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.8.2 fn:format-date"@en .
+
+fo31:Clause-9_8_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_8 ;
+    cov:clauseNumber "9.8.3" ;
+    cov:clauseTitle "fn:format-time"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.8.3 fn:format-time"@en .
+
+fo31:Clause-9_8_4 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_8 ;
+    cov:clauseNumber "9.8.4" ;
+    cov:clauseTitle "The date/time formatting functions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "9.8.4 The date/time formatting functions"@en .
+
+fo31:Clause-9_8_4_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_8_4 ;
+    cov:clauseNumber "9.8.4.1" ;
+    cov:clauseTitle "The picture string"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.8.4.1 The picture string"@en .
+
+fo31:Clause-9_8_4_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_8_4 ;
+    cov:clauseNumber "9.8.4.2" ;
+    cov:clauseTitle "The Width Modifier"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.8.4.2 The Width Modifier"@en .
+
+fo31:Clause-9_8_4_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_8_4 ;
+    cov:clauseNumber "9.8.4.3" ;
+    cov:clauseTitle "Formatting Integer-Valued Date/Time Components"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.8.4.3 Formatting Integer-Valued Date/Time Components"@en .
+
+fo31:Clause-9_8_4_4 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_8_4 ;
+    cov:clauseNumber "9.8.4.4" ;
+    cov:clauseTitle "Formatting the Year Component"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.8.4.4 Formatting the Year Component"@en .
+
+fo31:Clause-9_8_4_5 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_8_4 ;
+    cov:clauseNumber "9.8.4.5" ;
+    cov:clauseTitle "Formatting Fractional Seconds"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.8.4.5 Formatting Fractional Seconds"@en .
+
+fo31:Clause-9_8_4_6 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_8_4 ;
+    cov:clauseNumber "9.8.4.6" ;
+    cov:clauseTitle "Formatting timezones"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.8.4.6 Formatting timezones"@en .
+
+fo31:Clause-9_8_4_7 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_8_4 ;
+    cov:clauseNumber "9.8.4.7" ;
+    cov:clauseTitle "Formatting Other Components"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.8.4.7 Formatting Other Components"@en .
+
+fo31:Clause-9_8_4_8 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_8_4 ;
+    cov:clauseNumber "9.8.4.8" ;
+    cov:clauseTitle "The language, calendar, and place arguments"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.8.4.8 The language, calendar, and place arguments"@en .
+
+fo31:Clause-9_8_5 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_8 ;
+    cov:clauseNumber "9.8.5" ;
+    cov:clauseTitle "Examples of date and time formatting"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.8.5 Examples of date and time formatting"@en .
+
+fo31:Clause-9_9 a cov:Clause ;
+    cov:parentClause fo31:Clause-9 ;
+    cov:clauseNumber "9.9" ;
+    cov:clauseTitle "Parsing dates and times"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "9.9 Parsing dates and times"@en .
+
+fo31:Clause-9_9_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-9_9 ;
+    cov:clauseNumber "9.9.1" ;
+    cov:clauseTitle "fn:parse-ietf-date"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.9.1 fn:parse-ietf-date"@en .
+
+fo31:Clause-10 a cov:Clause ;
+    cov:clauseNumber "10" ;
+    cov:clauseTitle "Functions related to QNames"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "10 Functions related to QNames"@en .
+
+fo31:Clause-10_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-10 ;
+    cov:clauseNumber "10.1" ;
+    cov:clauseTitle "Functions to create a QName"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "10.1 Functions to create a QName"@en .
+
+fo31:Clause-10_1_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-10_1 ;
+    cov:clauseNumber "10.1.1" ;
+    cov:clauseTitle "fn:resolve-QName"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "10.1.1 fn:resolve-QName"@en .
+
+fo31:Clause-10_1_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-10_1 ;
+    cov:clauseNumber "10.1.2" ;
+    cov:clauseTitle "fn:QName"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "10.1.2 fn:QName"@en .
+
+fo31:Clause-10_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-10 ;
+    cov:clauseNumber "10.2" ;
+    cov:clauseTitle "Functions and operators related to QNames"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "10.2 Functions and operators related to QNames"@en .
+
+fo31:Clause-10_2_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-10_2 ;
+    cov:clauseNumber "10.2.1" ;
+    cov:clauseTitle "op:QName-equal"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "10.2.1 op:QName-equal"@en .
+
+fo31:Clause-10_2_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-10_2 ;
+    cov:clauseNumber "10.2.2" ;
+    cov:clauseTitle "fn:prefix-from-QName"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "10.2.2 fn:prefix-from-QName"@en .
+
+fo31:Clause-10_2_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-10_2 ;
+    cov:clauseNumber "10.2.3" ;
+    cov:clauseTitle "fn:local-name-from-QName"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "10.2.3 fn:local-name-from-QName"@en .
+
+fo31:Clause-10_2_4 a cov:Clause ;
+    cov:parentClause fo31:Clause-10_2 ;
+    cov:clauseNumber "10.2.4" ;
+    cov:clauseTitle "fn:namespace-uri-from-QName"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "10.2.4 fn:namespace-uri-from-QName"@en .
+
+fo31:Clause-10_2_5 a cov:Clause ;
+    cov:parentClause fo31:Clause-10_2 ;
+    cov:clauseNumber "10.2.5" ;
+    cov:clauseTitle "fn:namespace-uri-for-prefix"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "10.2.5 fn:namespace-uri-for-prefix"@en .
+
+fo31:Clause-10_2_6 a cov:Clause ;
+    cov:parentClause fo31:Clause-10_2 ;
+    cov:clauseNumber "10.2.6" ;
+    cov:clauseTitle "fn:in-scope-prefixes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "10.2.6 fn:in-scope-prefixes"@en .
+
+fo31:Clause-11 a cov:Clause ;
+    cov:clauseNumber "11" ;
+    cov:clauseTitle "Operators on base64Binary and hexBinary"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "11 Operators on base64Binary and hexBinary"@en .
+
+fo31:Clause-11_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-11 ;
+    cov:clauseNumber "11.1" ;
+    cov:clauseTitle "Comparisons of base64Binary and hexBinary values"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "11.1 Comparisons of base64Binary and hexBinary values"@en .
+
+fo31:Clause-11_1_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-11_1 ;
+    cov:clauseNumber "11.1.1" ;
+    cov:clauseTitle "op:hexBinary-equal"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "11.1.1 op:hexBinary-equal"@en .
+
+fo31:Clause-11_1_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-11_1 ;
+    cov:clauseNumber "11.1.2" ;
+    cov:clauseTitle "op:hexBinary-less-than"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "11.1.2 op:hexBinary-less-than"@en .
+
+fo31:Clause-11_1_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-11_1 ;
+    cov:clauseNumber "11.1.3" ;
+    cov:clauseTitle "op:hexBinary-greater-than"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "11.1.3 op:hexBinary-greater-than"@en .
+
+fo31:Clause-11_1_4 a cov:Clause ;
+    cov:parentClause fo31:Clause-11_1 ;
+    cov:clauseNumber "11.1.4" ;
+    cov:clauseTitle "op:base64Binary-equal"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "11.1.4 op:base64Binary-equal"@en .
+
+fo31:Clause-11_1_5 a cov:Clause ;
+    cov:parentClause fo31:Clause-11_1 ;
+    cov:clauseNumber "11.1.5" ;
+    cov:clauseTitle "op:base64Binary-less-than"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "11.1.5 op:base64Binary-less-than"@en .
+
+fo31:Clause-11_1_6 a cov:Clause ;
+    cov:parentClause fo31:Clause-11_1 ;
+    cov:clauseNumber "11.1.6" ;
+    cov:clauseTitle "op:base64Binary-greater-than"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "11.1.6 op:base64Binary-greater-than"@en .
+
+fo31:Clause-12 a cov:Clause ;
+    cov:clauseNumber "12" ;
+    cov:clauseTitle "Operators on NOTATION"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "12 Operators on NOTATION"@en .
+
+fo31:Clause-12_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-12 ;
+    cov:clauseNumber "12.1" ;
+    cov:clauseTitle "op:NOTATION-equal"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "12.1 op:NOTATION-equal"@en .
+
+fo31:Clause-13 a cov:Clause ;
+    cov:clauseNumber "13" ;
+    cov:clauseTitle "Functions and operators on nodes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "13 Functions and operators on nodes"@en .
+
+fo31:Clause-13_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-13 ;
+    cov:clauseNumber "13.1" ;
+    cov:clauseTitle "fn:name"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "13.1 fn:name"@en .
+
+fo31:Clause-13_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-13 ;
+    cov:clauseNumber "13.2" ;
+    cov:clauseTitle "fn:local-name"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "13.2 fn:local-name"@en .
+
+fo31:Clause-13_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-13 ;
+    cov:clauseNumber "13.3" ;
+    cov:clauseTitle "fn:namespace-uri"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "13.3 fn:namespace-uri"@en .
+
+fo31:Clause-13_4 a cov:Clause ;
+    cov:parentClause fo31:Clause-13 ;
+    cov:clauseNumber "13.4" ;
+    cov:clauseTitle "fn:lang"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "13.4 fn:lang"@en .
+
+fo31:Clause-13_5 a cov:Clause ;
+    cov:parentClause fo31:Clause-13 ;
+    cov:clauseNumber "13.5" ;
+    cov:clauseTitle "fn:root"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "13.5 fn:root"@en .
+
+fo31:Clause-13_6 a cov:Clause ;
+    cov:parentClause fo31:Clause-13 ;
+    cov:clauseNumber "13.6" ;
+    cov:clauseTitle "fn:path"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "13.6 fn:path"@en .
+
+fo31:Clause-13_7 a cov:Clause ;
+    cov:parentClause fo31:Clause-13 ;
+    cov:clauseNumber "13.7" ;
+    cov:clauseTitle "fn:has-children"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "13.7 fn:has-children"@en .
+
+fo31:Clause-13_8 a cov:Clause ;
+    cov:parentClause fo31:Clause-13 ;
+    cov:clauseNumber "13.8" ;
+    cov:clauseTitle "fn:innermost"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "13.8 fn:innermost"@en .
+
+fo31:Clause-13_9 a cov:Clause ;
+    cov:parentClause fo31:Clause-13 ;
+    cov:clauseNumber "13.9" ;
+    cov:clauseTitle "fn:outermost"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "13.9 fn:outermost"@en .
+
+fo31:Clause-14 a cov:Clause ;
+    cov:clauseNumber "14" ;
+    cov:clauseTitle "Functions and operators on sequences"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "14 Functions and operators on sequences"@en .
+
+fo31:Clause-14_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-14 ;
+    cov:clauseNumber "14.1" ;
+    cov:clauseTitle "General functions and operators on sequences"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "14.1 General functions and operators on sequences"@en .
+
+fo31:Clause-14_1_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-14_1 ;
+    cov:clauseNumber "14.1.1" ;
+    cov:clauseTitle "fn:empty"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "14.1.1 fn:empty"@en .
+
+fo31:Clause-14_1_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-14_1 ;
+    cov:clauseNumber "14.1.2" ;
+    cov:clauseTitle "fn:exists"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "14.1.2 fn:exists"@en .
+
+fo31:Clause-14_1_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-14_1 ;
+    cov:clauseNumber "14.1.3" ;
+    cov:clauseTitle "fn:head"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "14.1.3 fn:head"@en .
+
+fo31:Clause-14_1_4 a cov:Clause ;
+    cov:parentClause fo31:Clause-14_1 ;
+    cov:clauseNumber "14.1.4" ;
+    cov:clauseTitle "fn:tail"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "14.1.4 fn:tail"@en .
+
+fo31:Clause-14_1_5 a cov:Clause ;
+    cov:parentClause fo31:Clause-14_1 ;
+    cov:clauseNumber "14.1.5" ;
+    cov:clauseTitle "fn:insert-before"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "14.1.5 fn:insert-before"@en .
+
+fo31:Clause-14_1_6 a cov:Clause ;
+    cov:parentClause fo31:Clause-14_1 ;
+    cov:clauseNumber "14.1.6" ;
+    cov:clauseTitle "fn:remove"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "14.1.6 fn:remove"@en .
+
+fo31:Clause-14_1_7 a cov:Clause ;
+    cov:parentClause fo31:Clause-14_1 ;
+    cov:clauseNumber "14.1.7" ;
+    cov:clauseTitle "fn:reverse"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "14.1.7 fn:reverse"@en .
+
+fo31:Clause-14_1_8 a cov:Clause ;
+    cov:parentClause fo31:Clause-14_1 ;
+    cov:clauseNumber "14.1.8" ;
+    cov:clauseTitle "fn:subsequence"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "14.1.8 fn:subsequence"@en .
+
+fo31:Clause-14_1_9 a cov:Clause ;
+    cov:parentClause fo31:Clause-14_1 ;
+    cov:clauseNumber "14.1.9" ;
+    cov:clauseTitle "fn:unordered"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "14.1.9 fn:unordered"@en .
+
+fo31:Clause-14_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-14 ;
+    cov:clauseNumber "14.2" ;
+    cov:clauseTitle "Functions that compare values in sequences"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "14.2 Functions that compare values in sequences"@en .
+
+fo31:Clause-14_2_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-14_2 ;
+    cov:clauseNumber "14.2.1" ;
+    cov:clauseTitle "fn:distinct-values"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "14.2.1 fn:distinct-values"@en .
+
+fo31:Clause-14_2_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-14_2 ;
+    cov:clauseNumber "14.2.2" ;
+    cov:clauseTitle "fn:index-of"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "14.2.2 fn:index-of"@en .
+
+fo31:Clause-14_2_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-14_2 ;
+    cov:clauseNumber "14.2.3" ;
+    cov:clauseTitle "fn:deep-equal"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "14.2.3 fn:deep-equal"@en .
+
+fo31:Clause-14_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-14 ;
+    cov:clauseNumber "14.3" ;
+    cov:clauseTitle "Functions that test the cardinality of sequences"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "14.3 Functions that test the cardinality of sequences"@en .
+
+fo31:Clause-14_3_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-14_3 ;
+    cov:clauseNumber "14.3.1" ;
+    cov:clauseTitle "fn:zero-or-one"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "14.3.1 fn:zero-or-one"@en .
+
+fo31:Clause-14_3_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-14_3 ;
+    cov:clauseNumber "14.3.2" ;
+    cov:clauseTitle "fn:one-or-more"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "14.3.2 fn:one-or-more"@en .
+
+fo31:Clause-14_3_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-14_3 ;
+    cov:clauseNumber "14.3.3" ;
+    cov:clauseTitle "fn:exactly-one"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "14.3.3 fn:exactly-one"@en .
+
+fo31:Clause-14_4 a cov:Clause ;
+    cov:parentClause fo31:Clause-14 ;
+    cov:clauseNumber "14.4" ;
+    cov:clauseTitle "Aggregate functions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "14.4 Aggregate functions"@en .
+
+fo31:Clause-14_4_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-14_4 ;
+    cov:clauseNumber "14.4.1" ;
+    cov:clauseTitle "fn:count"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "14.4.1 fn:count"@en .
+
+fo31:Clause-14_4_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-14_4 ;
+    cov:clauseNumber "14.4.2" ;
+    cov:clauseTitle "fn:avg"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "14.4.2 fn:avg"@en .
+
+fo31:Clause-14_4_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-14_4 ;
+    cov:clauseNumber "14.4.3" ;
+    cov:clauseTitle "fn:max"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "14.4.3 fn:max"@en .
+
+fo31:Clause-14_4_4 a cov:Clause ;
+    cov:parentClause fo31:Clause-14_4 ;
+    cov:clauseNumber "14.4.4" ;
+    cov:clauseTitle "fn:min"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "14.4.4 fn:min"@en .
+
+fo31:Clause-14_4_5 a cov:Clause ;
+    cov:parentClause fo31:Clause-14_4 ;
+    cov:clauseNumber "14.4.5" ;
+    cov:clauseTitle "fn:sum"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "14.4.5 fn:sum"@en .
+
+fo31:Clause-14_5 a cov:Clause ;
+    cov:parentClause fo31:Clause-14 ;
+    cov:clauseNumber "14.5" ;
+    cov:clauseTitle "Functions on node identifiers"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "14.5 Functions on node identifiers"@en .
+
+fo31:Clause-14_5_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-14_5 ;
+    cov:clauseNumber "14.5.1" ;
+    cov:clauseTitle "fn:id"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "14.5.1 fn:id"@en .
+
+fo31:Clause-14_5_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-14_5 ;
+    cov:clauseNumber "14.5.2" ;
+    cov:clauseTitle "fn:element-with-id"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "14.5.2 fn:element-with-id"@en .
+
+fo31:Clause-14_5_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-14_5 ;
+    cov:clauseNumber "14.5.3" ;
+    cov:clauseTitle "fn:idref"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "14.5.3 fn:idref"@en .
+
+fo31:Clause-14_5_4 a cov:Clause ;
+    cov:parentClause fo31:Clause-14_5 ;
+    cov:clauseNumber "14.5.4" ;
+    cov:clauseTitle "fn:generate-id"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "14.5.4 fn:generate-id"@en .
+
+fo31:Clause-14_6 a cov:Clause ;
+    cov:parentClause fo31:Clause-14 ;
+    cov:clauseNumber "14.6" ;
+    cov:clauseTitle "Functions giving access to external information"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "14.6 Functions giving access to external information"@en .
+
+fo31:Clause-14_6_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-14_6 ;
+    cov:clauseNumber "14.6.1" ;
+    cov:clauseTitle "fn:doc"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "14.6.1 fn:doc"@en .
+
+fo31:Clause-14_6_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-14_6 ;
+    cov:clauseNumber "14.6.2" ;
+    cov:clauseTitle "fn:doc-available"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "14.6.2 fn:doc-available"@en .
+
+fo31:Clause-14_6_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-14_6 ;
+    cov:clauseNumber "14.6.3" ;
+    cov:clauseTitle "fn:collection"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "14.6.3 fn:collection"@en .
+
+fo31:Clause-14_6_4 a cov:Clause ;
+    cov:parentClause fo31:Clause-14_6 ;
+    cov:clauseNumber "14.6.4" ;
+    cov:clauseTitle "fn:uri-collection"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "14.6.4 fn:uri-collection"@en .
+
+fo31:Clause-14_6_5 a cov:Clause ;
+    cov:parentClause fo31:Clause-14_6 ;
+    cov:clauseNumber "14.6.5" ;
+    cov:clauseTitle "fn:unparsed-text"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "14.6.5 fn:unparsed-text"@en .
+
+fo31:Clause-14_6_6 a cov:Clause ;
+    cov:parentClause fo31:Clause-14_6 ;
+    cov:clauseNumber "14.6.6" ;
+    cov:clauseTitle "fn:unparsed-text-lines"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "14.6.6 fn:unparsed-text-lines"@en .
+
+fo31:Clause-14_6_7 a cov:Clause ;
+    cov:parentClause fo31:Clause-14_6 ;
+    cov:clauseNumber "14.6.7" ;
+    cov:clauseTitle "fn:unparsed-text-available"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "14.6.7 fn:unparsed-text-available"@en .
+
+fo31:Clause-14_6_8 a cov:Clause ;
+    cov:parentClause fo31:Clause-14_6 ;
+    cov:clauseNumber "14.6.8" ;
+    cov:clauseTitle "fn:environment-variable"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "14.6.8 fn:environment-variable"@en .
+
+fo31:Clause-14_6_9 a cov:Clause ;
+    cov:parentClause fo31:Clause-14_6 ;
+    cov:clauseNumber "14.6.9" ;
+    cov:clauseTitle "fn:available-environment-variables"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "14.6.9 fn:available-environment-variables"@en .
+
+fo31:Clause-14_7 a cov:Clause ;
+    cov:parentClause fo31:Clause-14 ;
+    cov:clauseNumber "14.7" ;
+    cov:clauseTitle "Parsing and serializing"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "14.7 Parsing and serializing"@en .
+
+fo31:Clause-14_7_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-14_7 ;
+    cov:clauseNumber "14.7.1" ;
+    cov:clauseTitle "fn:parse-xml"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "14.7.1 fn:parse-xml"@en .
+
+fo31:Clause-14_7_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-14_7 ;
+    cov:clauseNumber "14.7.2" ;
+    cov:clauseTitle "fn:parse-xml-fragment"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "14.7.2 fn:parse-xml-fragment"@en .
+
+fo31:Clause-14_7_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-14_7 ;
+    cov:clauseNumber "14.7.3" ;
+    cov:clauseTitle "fn:serialize"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "14.7.3 fn:serialize"@en .
+
+fo31:Clause-15 a cov:Clause ;
+    cov:clauseNumber "15" ;
+    cov:clauseTitle "Context functions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "15 Context functions"@en .
+
+fo31:Clause-15_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-15 ;
+    cov:clauseNumber "15.1" ;
+    cov:clauseTitle "fn:position"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "15.1 fn:position"@en .
+
+fo31:Clause-15_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-15 ;
+    cov:clauseNumber "15.2" ;
+    cov:clauseTitle "fn:last"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "15.2 fn:last"@en .
+
+fo31:Clause-15_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-15 ;
+    cov:clauseNumber "15.3" ;
+    cov:clauseTitle "fn:current-dateTime"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "15.3 fn:current-dateTime"@en .
+
+fo31:Clause-15_4 a cov:Clause ;
+    cov:parentClause fo31:Clause-15 ;
+    cov:clauseNumber "15.4" ;
+    cov:clauseTitle "fn:current-date"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "15.4 fn:current-date"@en .
+
+fo31:Clause-15_5 a cov:Clause ;
+    cov:parentClause fo31:Clause-15 ;
+    cov:clauseNumber "15.5" ;
+    cov:clauseTitle "fn:current-time"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "15.5 fn:current-time"@en .
+
+fo31:Clause-15_6 a cov:Clause ;
+    cov:parentClause fo31:Clause-15 ;
+    cov:clauseNumber "15.6" ;
+    cov:clauseTitle "fn:implicit-timezone"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "15.6 fn:implicit-timezone"@en .
+
+fo31:Clause-15_7 a cov:Clause ;
+    cov:parentClause fo31:Clause-15 ;
+    cov:clauseNumber "15.7" ;
+    cov:clauseTitle "fn:default-collation"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "15.7 fn:default-collation"@en .
+
+fo31:Clause-15_8 a cov:Clause ;
+    cov:parentClause fo31:Clause-15 ;
+    cov:clauseNumber "15.8" ;
+    cov:clauseTitle "fn:default-language"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "15.8 fn:default-language"@en .
+
+fo31:Clause-15_9 a cov:Clause ;
+    cov:parentClause fo31:Clause-15 ;
+    cov:clauseNumber "15.9" ;
+    cov:clauseTitle "fn:static-base-uri"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "15.9 fn:static-base-uri"@en .
+
+fo31:Clause-16 a cov:Clause ;
+    cov:clauseNumber "16" ;
+    cov:clauseTitle "Higher-order functions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "16 Higher-order functions"@en .
+
+fo31:Clause-16_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-16 ;
+    cov:clauseNumber "16.1" ;
+    cov:clauseTitle "Functions on functions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "16.1 Functions on functions"@en .
+
+fo31:Clause-16_1_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-16_1 ;
+    cov:clauseNumber "16.1.1" ;
+    cov:clauseTitle "fn:function-lookup"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "16.1.1 fn:function-lookup"@en .
+
+fo31:Clause-16_1_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-16_1 ;
+    cov:clauseNumber "16.1.2" ;
+    cov:clauseTitle "fn:function-name"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "16.1.2 fn:function-name"@en .
+
+fo31:Clause-16_1_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-16_1 ;
+    cov:clauseNumber "16.1.3" ;
+    cov:clauseTitle "fn:function-arity"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "16.1.3 fn:function-arity"@en .
+
+fo31:Clause-16_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-16 ;
+    cov:clauseNumber "16.2" ;
+    cov:clauseTitle "Basic higher-order functions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "16.2 Basic higher-order functions"@en .
+
+fo31:Clause-16_2_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-16_2 ;
+    cov:clauseNumber "16.2.1" ;
+    cov:clauseTitle "fn:for-each"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "16.2.1 fn:for-each"@en .
+
+fo31:Clause-16_2_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-16_2 ;
+    cov:clauseNumber "16.2.2" ;
+    cov:clauseTitle "fn:filter"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "16.2.2 fn:filter"@en .
+
+fo31:Clause-16_2_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-16_2 ;
+    cov:clauseNumber "16.2.3" ;
+    cov:clauseTitle "fn:fold-left"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "16.2.3 fn:fold-left"@en .
+
+fo31:Clause-16_2_4 a cov:Clause ;
+    cov:parentClause fo31:Clause-16_2 ;
+    cov:clauseNumber "16.2.4" ;
+    cov:clauseTitle "fn:fold-right"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "16.2.4 fn:fold-right"@en .
+
+fo31:Clause-16_2_5 a cov:Clause ;
+    cov:parentClause fo31:Clause-16_2 ;
+    cov:clauseNumber "16.2.5" ;
+    cov:clauseTitle "fn:for-each-pair"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "16.2.5 fn:for-each-pair"@en .
+
+fo31:Clause-16_2_6 a cov:Clause ;
+    cov:parentClause fo31:Clause-16_2 ;
+    cov:clauseNumber "16.2.6" ;
+    cov:clauseTitle "fn:sort"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "16.2.6 fn:sort"@en .
+
+fo31:Clause-16_2_7 a cov:Clause ;
+    cov:parentClause fo31:Clause-16_2 ;
+    cov:clauseNumber "16.2.7" ;
+    cov:clauseTitle "fn:apply"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "16.2.7 fn:apply"@en .
+
+fo31:Clause-16_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-16 ;
+    cov:clauseNumber "16.3" ;
+    cov:clauseTitle "Dynamic Loading"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "16.3 Dynamic Loading"@en .
+
+fo31:Clause-16_3_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-16_3 ;
+    cov:clauseNumber "16.3.1" ;
+    cov:clauseTitle "fn:load-xquery-module"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "16.3.1 fn:load-xquery-module"@en .
+
+fo31:Clause-16_3_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-16_3 ;
+    cov:clauseNumber "16.3.2" ;
+    cov:clauseTitle "fn:transform"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "16.3.2 fn:transform"@en .
+
+fo31:Clause-17 a cov:Clause ;
+    cov:clauseNumber "17" ;
+    cov:clauseTitle "Maps and Arrays"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "17 Maps and Arrays"@en .
+
+fo31:Clause-17_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-17 ;
+    cov:clauseNumber "17.1" ;
+    cov:clauseTitle "Functions that Operate on Maps"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "17.1 Functions that Operate on Maps"@en .
+
+fo31:Clause-17_1_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-17_1 ;
+    cov:clauseNumber "17.1.1" ;
+    cov:clauseTitle "op:same-key"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "17.1.1 op:same-key"@en .
+
+fo31:Clause-17_1_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-17_1 ;
+    cov:clauseNumber "17.1.2" ;
+    cov:clauseTitle "map:merge"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "17.1.2 map:merge"@en .
+
+fo31:Clause-17_1_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-17_1 ;
+    cov:clauseNumber "17.1.3" ;
+    cov:clauseTitle "map:size"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "17.1.3 map:size"@en .
+
+fo31:Clause-17_1_4 a cov:Clause ;
+    cov:parentClause fo31:Clause-17_1 ;
+    cov:clauseNumber "17.1.4" ;
+    cov:clauseTitle "map:keys"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "17.1.4 map:keys"@en .
+
+fo31:Clause-17_1_5 a cov:Clause ;
+    cov:parentClause fo31:Clause-17_1 ;
+    cov:clauseNumber "17.1.5" ;
+    cov:clauseTitle "map:contains"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "17.1.5 map:contains"@en .
+
+fo31:Clause-17_1_6 a cov:Clause ;
+    cov:parentClause fo31:Clause-17_1 ;
+    cov:clauseNumber "17.1.6" ;
+    cov:clauseTitle "map:get"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "17.1.6 map:get"@en .
+
+fo31:Clause-17_1_7 a cov:Clause ;
+    cov:parentClause fo31:Clause-17_1 ;
+    cov:clauseNumber "17.1.7" ;
+    cov:clauseTitle "map:find"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "17.1.7 map:find"@en .
+
+fo31:Clause-17_1_8 a cov:Clause ;
+    cov:parentClause fo31:Clause-17_1 ;
+    cov:clauseNumber "17.1.8" ;
+    cov:clauseTitle "map:put"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "17.1.8 map:put"@en .
+
+fo31:Clause-17_1_9 a cov:Clause ;
+    cov:parentClause fo31:Clause-17_1 ;
+    cov:clauseNumber "17.1.9" ;
+    cov:clauseTitle "map:entry"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "17.1.9 map:entry"@en .
+
+fo31:Clause-17_1_10 a cov:Clause ;
+    cov:parentClause fo31:Clause-17_1 ;
+    cov:clauseNumber "17.1.10" ;
+    cov:clauseTitle "map:remove"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "17.1.10 map:remove"@en .
+
+fo31:Clause-17_1_11 a cov:Clause ;
+    cov:parentClause fo31:Clause-17_1 ;
+    cov:clauseNumber "17.1.11" ;
+    cov:clauseTitle "map:for-each"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "17.1.11 map:for-each"@en .
+
+fo31:Clause-17_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-17 ;
+    cov:clauseNumber "17.2" ;
+    cov:clauseTitle "Other Operations on Maps"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "17.2 Other Operations on Maps"@en .
+
+fo31:Clause-17_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-17 ;
+    cov:clauseNumber "17.3" ;
+    cov:clauseTitle "Functions that Operate on Arrays"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "17.3 Functions that Operate on Arrays"@en .
+
+fo31:Clause-17_3_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-17_3 ;
+    cov:clauseNumber "17.3.1" ;
+    cov:clauseTitle "array:size"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "17.3.1 array:size"@en .
+
+fo31:Clause-17_3_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-17_3 ;
+    cov:clauseNumber "17.3.2" ;
+    cov:clauseTitle "array:get"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "17.3.2 array:get"@en .
+
+fo31:Clause-17_3_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-17_3 ;
+    cov:clauseNumber "17.3.3" ;
+    cov:clauseTitle "array:put"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "17.3.3 array:put"@en .
+
+fo31:Clause-17_3_4 a cov:Clause ;
+    cov:parentClause fo31:Clause-17_3 ;
+    cov:clauseNumber "17.3.4" ;
+    cov:clauseTitle "array:append"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "17.3.4 array:append"@en .
+
+fo31:Clause-17_3_5 a cov:Clause ;
+    cov:parentClause fo31:Clause-17_3 ;
+    cov:clauseNumber "17.3.5" ;
+    cov:clauseTitle "array:subarray"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "17.3.5 array:subarray"@en .
+
+fo31:Clause-17_3_6 a cov:Clause ;
+    cov:parentClause fo31:Clause-17_3 ;
+    cov:clauseNumber "17.3.6" ;
+    cov:clauseTitle "array:remove"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "17.3.6 array:remove"@en .
+
+fo31:Clause-17_3_7 a cov:Clause ;
+    cov:parentClause fo31:Clause-17_3 ;
+    cov:clauseNumber "17.3.7" ;
+    cov:clauseTitle "array:insert-before"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "17.3.7 array:insert-before"@en .
+
+fo31:Clause-17_3_8 a cov:Clause ;
+    cov:parentClause fo31:Clause-17_3 ;
+    cov:clauseNumber "17.3.8" ;
+    cov:clauseTitle "array:head"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "17.3.8 array:head"@en .
+
+fo31:Clause-17_3_9 a cov:Clause ;
+    cov:parentClause fo31:Clause-17_3 ;
+    cov:clauseNumber "17.3.9" ;
+    cov:clauseTitle "array:tail"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "17.3.9 array:tail"@en .
+
+fo31:Clause-17_3_10 a cov:Clause ;
+    cov:parentClause fo31:Clause-17_3 ;
+    cov:clauseNumber "17.3.10" ;
+    cov:clauseTitle "array:reverse"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "17.3.10 array:reverse"@en .
+
+fo31:Clause-17_3_11 a cov:Clause ;
+    cov:parentClause fo31:Clause-17_3 ;
+    cov:clauseNumber "17.3.11" ;
+    cov:clauseTitle "array:join"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "17.3.11 array:join"@en .
+
+fo31:Clause-17_3_12 a cov:Clause ;
+    cov:parentClause fo31:Clause-17_3 ;
+    cov:clauseNumber "17.3.12" ;
+    cov:clauseTitle "array:for-each"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "17.3.12 array:for-each"@en .
+
+fo31:Clause-17_3_13 a cov:Clause ;
+    cov:parentClause fo31:Clause-17_3 ;
+    cov:clauseNumber "17.3.13" ;
+    cov:clauseTitle "array:filter"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "17.3.13 array:filter"@en .
+
+fo31:Clause-17_3_14 a cov:Clause ;
+    cov:parentClause fo31:Clause-17_3 ;
+    cov:clauseNumber "17.3.14" ;
+    cov:clauseTitle "array:fold-left"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "17.3.14 array:fold-left"@en .
+
+fo31:Clause-17_3_15 a cov:Clause ;
+    cov:parentClause fo31:Clause-17_3 ;
+    cov:clauseNumber "17.3.15" ;
+    cov:clauseTitle "array:fold-right"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "17.3.15 array:fold-right"@en .
+
+fo31:Clause-17_3_16 a cov:Clause ;
+    cov:parentClause fo31:Clause-17_3 ;
+    cov:clauseNumber "17.3.16" ;
+    cov:clauseTitle "array:for-each-pair"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "17.3.16 array:for-each-pair"@en .
+
+fo31:Clause-17_3_17 a cov:Clause ;
+    cov:parentClause fo31:Clause-17_3 ;
+    cov:clauseNumber "17.3.17" ;
+    cov:clauseTitle "array:sort"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "17.3.17 array:sort"@en .
+
+fo31:Clause-17_3_18 a cov:Clause ;
+    cov:parentClause fo31:Clause-17_3 ;
+    cov:clauseNumber "17.3.18" ;
+    cov:clauseTitle "array:flatten"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "17.3.18 array:flatten"@en .
+
+fo31:Clause-17_4 a cov:Clause ;
+    cov:parentClause fo31:Clause-17 ;
+    cov:clauseNumber "17.4" ;
+    cov:clauseTitle "Conversion to and from JSON"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "17.4 Conversion to and from JSON"@en .
+
+fo31:Clause-17_4_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-17_4 ;
+    cov:clauseNumber "17.4.1" ;
+    cov:clauseTitle "Representing JSON using maps and arrays"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "17.4.1 Representing JSON using maps and arrays"@en .
+
+fo31:Clause-17_4_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-17_4 ;
+    cov:clauseNumber "17.4.2" ;
+    cov:clauseTitle "XML Representation of JSON"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "17.4.2 XML Representation of JSON"@en .
+
+fo31:Clause-17_5 a cov:Clause ;
+    cov:parentClause fo31:Clause-17 ;
+    cov:clauseNumber "17.5" ;
+    cov:clauseTitle "Functions on JSON Data"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "17.5 Functions on JSON Data"@en .
+
+fo31:Clause-17_5_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-17_5 ;
+    cov:clauseNumber "17.5.1" ;
+    cov:clauseTitle "fn:parse-json"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "17.5.1 fn:parse-json"@en .
+
+fo31:Clause-17_5_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-17_5 ;
+    cov:clauseNumber "17.5.2" ;
+    cov:clauseTitle "fn:json-doc"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "17.5.2 fn:json-doc"@en .
+
+fo31:Clause-17_5_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-17_5 ;
+    cov:clauseNumber "17.5.3" ;
+    cov:clauseTitle "fn:json-to-xml"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "17.5.3 fn:json-to-xml"@en .
+
+fo31:Clause-17_5_4 a cov:Clause ;
+    cov:parentClause fo31:Clause-17_5 ;
+    cov:clauseNumber "17.5.4" ;
+    cov:clauseTitle "fn:xml-to-json"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "17.5.4 fn:xml-to-json"@en .
+
+fo31:Clause-18 a cov:Clause ;
+    cov:clauseNumber "18" ;
+    cov:clauseTitle "Constructor functions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "18 Constructor functions"@en .
+
+fo31:Clause-18_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-18 ;
+    cov:clauseNumber "18.1" ;
+    cov:clauseTitle "Constructor functions for XML Schema built-in atomic types"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "18.1 Constructor functions for XML Schema built-in atomic types"@en .
+
+fo31:Clause-18_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-18 ;
+    cov:clauseNumber "18.2" ;
+    cov:clauseTitle "Constructor functions for xs:QName and xs:NOTATION"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "18.2 Constructor functions for xs:QName and xs:NOTATION"@en .
+
+fo31:Clause-18_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-18 ;
+    cov:clauseNumber "18.3" ;
+    cov:clauseTitle "Constructor functions for XML Schema built-in list types"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "18.3 Constructor functions for XML Schema built-in list types"@en .
+
+fo31:Clause-18_4 a cov:Clause ;
+    cov:parentClause fo31:Clause-18 ;
+    cov:clauseNumber "18.4" ;
+    cov:clauseTitle "Constructor functions for XML Schema built-in union types"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "18.4 Constructor functions for XML Schema built-in union types"@en .
+
+fo31:Clause-18_5 a cov:Clause ;
+    cov:parentClause fo31:Clause-18 ;
+    cov:clauseNumber "18.5" ;
+    cov:clauseTitle "Constructor functions for user-defined types"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "18.5 Constructor functions for user-defined types"@en .
+
+fo31:Clause-19 a cov:Clause ;
+    cov:clauseNumber "19" ;
+    cov:clauseTitle "Casting"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "19 Casting"@en .
+
+fo31:Clause-19_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-19 ;
+    cov:clauseNumber "19.1" ;
+    cov:clauseTitle "Casting from primitive types to primitive types"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "19.1 Casting from primitive types to primitive types"@en .
+
+fo31:Clause-19_1_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-19_1 ;
+    cov:clauseNumber "19.1.1" ;
+    cov:clauseTitle "Casting to xs:string and xs:untypedAtomic"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "19.1.1 Casting to xs:string and xs:untypedAtomic"@en .
+
+fo31:Clause-19_1_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-19_1 ;
+    cov:clauseNumber "19.1.2" ;
+    cov:clauseTitle "Casting to numeric types"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "19.1.2 Casting to numeric types"@en .
+
+fo31:Clause-19_1_2_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-19_1_2 ;
+    cov:clauseNumber "19.1.2.1" ;
+    cov:clauseTitle "Casting to xs:float"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "19.1.2.1 Casting to xs:float"@en .
+
+fo31:Clause-19_1_2_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-19_1_2 ;
+    cov:clauseNumber "19.1.2.2" ;
+    cov:clauseTitle "Casting to xs:double"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "19.1.2.2 Casting to xs:double"@en .
+
+fo31:Clause-19_1_2_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-19_1_2 ;
+    cov:clauseNumber "19.1.2.3" ;
+    cov:clauseTitle "Casting to xs:decimal"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "19.1.2.3 Casting to xs:decimal"@en .
+
+fo31:Clause-19_1_2_4 a cov:Clause ;
+    cov:parentClause fo31:Clause-19_1_2 ;
+    cov:clauseNumber "19.1.2.4" ;
+    cov:clauseTitle "Casting to xs:integer"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "19.1.2.4 Casting to xs:integer"@en .
+
+fo31:Clause-19_1_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-19_1 ;
+    cov:clauseNumber "19.1.3" ;
+    cov:clauseTitle "Casting to duration types"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "19.1.3 Casting to duration types"@en .
+
+fo31:Clause-19_1_4 a cov:Clause ;
+    cov:parentClause fo31:Clause-19_1 ;
+    cov:clauseNumber "19.1.4" ;
+    cov:clauseTitle "Casting to date and time types"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "19.1.4 Casting to date and time types"@en .
+
+fo31:Clause-19_1_5 a cov:Clause ;
+    cov:parentClause fo31:Clause-19_1 ;
+    cov:clauseNumber "19.1.5" ;
+    cov:clauseTitle "Casting to xs:boolean"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "19.1.5 Casting to xs:boolean"@en .
+
+fo31:Clause-19_1_6 a cov:Clause ;
+    cov:parentClause fo31:Clause-19_1 ;
+    cov:clauseNumber "19.1.6" ;
+    cov:clauseTitle "Casting to xs:base64Binary and xs:hexBinary"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "19.1.6 Casting to xs:base64Binary and xs:hexBinary"@en .
+
+fo31:Clause-19_1_7 a cov:Clause ;
+    cov:parentClause fo31:Clause-19_1 ;
+    cov:clauseNumber "19.1.7" ;
+    cov:clauseTitle "Casting to xs:anyURI"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "19.1.7 Casting to xs:anyURI"@en .
+
+fo31:Clause-19_1_8 a cov:Clause ;
+    cov:parentClause fo31:Clause-19_1 ;
+    cov:clauseNumber "19.1.8" ;
+    cov:clauseTitle "Casting to xs:QName and xs:NOTATION"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "19.1.8 Casting to xs:QName and xs:NOTATION"@en .
+
+fo31:Clause-19_1_9 a cov:Clause ;
+    cov:parentClause fo31:Clause-19_1 ;
+    cov:clauseNumber "19.1.9" ;
+    cov:clauseTitle "Casting to xs:ENTITY"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "19.1.9 Casting to xs:ENTITY"@en .
+
+fo31:Clause-19_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-19 ;
+    cov:clauseNumber "19.2" ;
+    cov:clauseTitle "Casting from xs:string and xs:untypedAtomic"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "19.2 Casting from xs:string and xs:untypedAtomic"@en .
+
+fo31:Clause-19_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-19 ;
+    cov:clauseNumber "19.3" ;
+    cov:clauseTitle "Casting involving non-primitive types"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "19.3 Casting involving non-primitive types"@en .
+
+fo31:Clause-19_3_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-19_3 ;
+    cov:clauseNumber "19.3.1" ;
+    cov:clauseTitle "Casting to derived types"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "19.3.1 Casting to derived types"@en .
+
+fo31:Clause-19_3_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-19_3 ;
+    cov:clauseNumber "19.3.2" ;
+    cov:clauseTitle "Casting from derived types to parent types"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "19.3.2 Casting from derived types to parent types"@en .
+
+fo31:Clause-19_3_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-19_3 ;
+    cov:clauseNumber "19.3.3" ;
+    cov:clauseTitle "Casting within a branch of the type hierarchy"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "19.3.3 Casting within a branch of the type hierarchy"@en .
+
+fo31:Clause-19_3_4 a cov:Clause ;
+    cov:parentClause fo31:Clause-19_3 ;
+    cov:clauseNumber "19.3.4" ;
+    cov:clauseTitle "Casting across the type hierarchy"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "19.3.4 Casting across the type hierarchy"@en .
+
+fo31:Clause-19_3_5 a cov:Clause ;
+    cov:parentClause fo31:Clause-19_3 ;
+    cov:clauseNumber "19.3.5" ;
+    cov:clauseTitle "Casting to union types"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "19.3.5 Casting to union types"@en .
+
+fo31:Clause-19_3_6 a cov:Clause ;
+    cov:parentClause fo31:Clause-19_3 ;
+    cov:clauseNumber "19.3.6" ;
+    cov:clauseTitle "Casting to list types"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "19.3.6 Casting to list types"@en .
+
+fo31:Clause-A a cov:Clause ;
+    cov:clauseNumber "A" ;
+    cov:clauseTitle "References"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "A References"@en .
+
+fo31:Clause-A_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-A ;
+    cov:clauseNumber "A.1" ;
+    cov:clauseTitle "Normative references"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "A.1 Normative references"@en .
+
+fo31:Clause-A_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-A ;
+    cov:clauseNumber "A.2" ;
+    cov:clauseTitle "Non-normative references"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "A.2 Non-normative references"@en .
+
+fo31:Clause-B a cov:Clause ;
+    cov:clauseNumber "B" ;
+    cov:clauseTitle "Error summary"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "B Error summary"@en .
+
+fo31:Clause-C a cov:Clause ;
+    cov:clauseNumber "C" ;
+    cov:clauseTitle "Schemas"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "C Schemas"@en .
+
+fo31:Clause-C_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-C ;
+    cov:clauseNumber "C.1" ;
+    cov:clauseTitle "Schema for the result of fn:analyze-string"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "C.1 Schema for the result of fn:analyze-string"@en .
+
+fo31:Clause-C_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-C ;
+    cov:clauseNumber "C.2" ;
+    cov:clauseTitle "Schema for the result of fn:json-to-xml"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "C.2 Schema for the result of fn:json-to-xml"@en .
+
+fo31:Clause-D a cov:Clause ;
+    cov:clauseNumber "D" ;
+    cov:clauseTitle "Other Functions (Non-Normative)"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "D Other Functions (Non-Normative)"@en .
+
+fo31:Clause-D_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-D ;
+    cov:clauseNumber "D.1" ;
+    cov:clauseTitle "XPath Functions Defined in Other W3C Recommendations"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "D.1 XPath Functions Defined in Other W3C Recommendations"@en .
+
+fo31:Clause-D_1_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-D_1 ;
+    cov:clauseNumber "D.1.1" ;
+    cov:clauseTitle "Functions Defined in XSLT"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.1.1 Functions Defined in XSLT"@en .
+
+fo31:Clause-D_1_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-D_1 ;
+    cov:clauseNumber "D.1.2" ;
+    cov:clauseTitle "Functions Defined in XForms"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.1.2 Functions Defined in XForms"@en .
+
+fo31:Clause-D_1_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-D_1 ;
+    cov:clauseNumber "D.1.3" ;
+    cov:clauseTitle "Function Defined in XQuery Update 1.0"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.1.3 Function Defined in XQuery Update 1.0"@en .
+
+fo31:Clause-D_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-D ;
+    cov:clauseNumber "D.2" ;
+    cov:clauseTitle "Functions Defined by Community Groups"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.2 Functions Defined by Community Groups"@en .
+
+fo31:Clause-D_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-D ;
+    cov:clauseNumber "D.3" ;
+    cov:clauseTitle "The FunctX Library"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.3 The FunctX Library"@en .
+
+fo31:Clause-D_4 a cov:Clause ;
+    cov:parentClause fo31:Clause-D ;
+    cov:clauseNumber "D.4" ;
+    cov:clauseTitle "Illustrative user-written functions"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "D.4 Illustrative user-written functions"@en .
+
+fo31:Clause-D_4_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-D_4 ;
+    cov:clauseNumber "D.4.1" ;
+    cov:clauseTitle "eg:if-empty"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "D.4.1 eg:if-empty"@en .
+
+fo31:Clause-D_4_1_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-D_4_1 ;
+    cov:clauseNumber "D.4.1.1" ;
+    cov:clauseTitle "eg:if-empty"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.4.1.1 eg:if-empty"@en .
+
+fo31:Clause-D_4_1_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-D_4_1 ;
+    cov:clauseNumber "D.4.1.2" ;
+    cov:clauseTitle "eg:if-absent"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.4.1.2 eg:if-absent"@en .
+
+fo31:Clause-D_4_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-D_4 ;
+    cov:clauseNumber "D.4.2" ;
+    cov:clauseTitle "Union, intersection and difference on sequences of values"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "D.4.2 Union, intersection and difference on sequences of values"@en .
+
+fo31:Clause-D_4_2_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-D_4_2 ;
+    cov:clauseNumber "D.4.2.1" ;
+    cov:clauseTitle "eg:value-union"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.4.2.1 eg:value-union"@en .
+
+fo31:Clause-D_4_2_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-D_4_2 ;
+    cov:clauseNumber "D.4.2.2" ;
+    cov:clauseTitle "eg:value-intersect"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.4.2.2 eg:value-intersect"@en .
+
+fo31:Clause-D_4_2_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-D_4_2 ;
+    cov:clauseNumber "D.4.2.3" ;
+    cov:clauseTitle "eg:value-except"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.4.2.3 eg:value-except"@en .
+
+fo31:Clause-D_4_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-D_4 ;
+    cov:clauseNumber "D.4.3" ;
+    cov:clauseTitle "eg:index-of-node"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.4.3 eg:index-of-node"@en .
+
+fo31:Clause-D_4_4 a cov:Clause ;
+    cov:parentClause fo31:Clause-D_4 ;
+    cov:clauseNumber "D.4.4" ;
+    cov:clauseTitle "eg:string-pad"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.4.4 eg:string-pad"@en .
+
+fo31:Clause-D_4_5 a cov:Clause ;
+    cov:parentClause fo31:Clause-D_4 ;
+    cov:clauseNumber "D.4.5" ;
+    cov:clauseTitle "eg:distinct-nodes-stable"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.4.5 eg:distinct-nodes-stable"@en .
+
+fo31:Clause-D_4_6 a cov:Clause ;
+    cov:parentClause fo31:Clause-D_4 ;
+    cov:clauseNumber "D.4.6" ;
+    cov:clauseTitle "Finding minima and maxima"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "D.4.6 Finding minima and maxima"@en .
+
+fo31:Clause-D_4_6_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-D_4_6 ;
+    cov:clauseNumber "D.4.6.1" ;
+    cov:clauseTitle "eg:highest"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.4.6.1 eg:highest"@en .
+
+fo31:Clause-D_4_6_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-D_4_6 ;
+    cov:clauseNumber "D.4.6.2" ;
+    cov:clauseTitle "eg:lowest"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.4.6.2 eg:lowest"@en .
+
+fo31:Clause-E a cov:Clause ;
+    cov:clauseNumber "E" ;
+    cov:clauseTitle "Checklist of implementation-defined features (Non-Normative)"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "E Checklist of implementation-defined features (Non-Normative)"@en .
+
+fo31:Clause-F a cov:Clause ;
+    cov:clauseNumber "F" ;
+    cov:clauseTitle "Changes since version 3.0 (Non-Normative)"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "F Changes since version 3.0 (Non-Normative)"@en .
+
+fo31:Clause-F_1 a cov:Clause ;
+    cov:parentClause fo31:Clause-F ;
+    cov:clauseNumber "F.1" ;
+    cov:clauseTitle "Substantive changes"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "F.1 Substantive changes"@en .
+
+fo31:Clause-F_2 a cov:Clause ;
+    cov:parentClause fo31:Clause-F ;
+    cov:clauseNumber "F.2" ;
+    cov:clauseTitle "Editorial and procedural changes"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "F.2 Editorial and procedural changes"@en .
+
+fo31:Clause-F_3 a cov:Clause ;
+    cov:parentClause fo31:Clause-F ;
+    cov:clauseNumber "F.3" ;
+    cov:clauseTitle "Changes since the Candidate Recommendation of 18 December 2014"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "F.3 Changes since the Candidate Recommendation of 18 December 2014"@en .
+
+fo31:Clause-F_4 a cov:Clause ;
+    cov:parentClause fo31:Clause-F ;
+    cov:clauseNumber "F.4" ;
+    cov:clauseTitle "Changes since the Candidate Recommendation of 13 December 2016"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "F.4 Changes since the Candidate Recommendation of 13 December 2016"@en .
+
+fo31:Clause-F_5 a cov:Clause ;
+    cov:parentClause fo31:Clause-F ;
+    cov:clauseNumber "F.5" ;
+    cov:clauseTitle "Changes since the Proposed Recommendation of 17 January 2017"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "F.5 Changes since the Proposed Recommendation of 17 January 2017"@en .
+
+fo31:Clause-G a cov:Clause ;
+    cov:clauseNumber "G" ;
+    cov:clauseTitle "Compatibility with Previous Versions (Non-Normative)"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "G Compatibility with Previous Versions (Non-Normative)"@en .

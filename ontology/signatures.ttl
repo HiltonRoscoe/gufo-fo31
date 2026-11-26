@@ -1,0 +1,2196 @@
+@prefix fo31: <https://hiltonroscoe.com/ns/gufo/xpath-functions#> .
+@prefix xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#> .
+@prefix xdm: <https://hiltonroscoe.com/ns/gufo/xdm#> .
+@prefix xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+
+<https://hiltonroscoe.com/ns/gufo/xpath-functions#signatures> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <https://hiltonroscoe.com/ns/gufo/xpath31#> ,
+                <https://hiltonroscoe.com/ns/gufo/xdm#> ;
+    dc:title "gUFO Functions and Operators 3.1 signatures"@en ;
+    rdfs:comment "One individual per named signature. A user-callable individual is a function signature. An operator individual is an operator signature and is not a function item. The body is not an axiom. Properties are declared in this file so each triple is a property assertion."@en .
+
+
+fo31:prefix a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "prefix"@en ;
+    skos:definition "Relates a namespace binding to the conventional prefix written in this recommendation."@en ;
+    cov:clauseNumber "1.2" .
+
+fo31:namespaceUri a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "namespace URI"@en ;
+    skos:definition "Relates a namespace binding to the namespace URI assigned to that prefix, when one is assigned."@en ;
+    cov:clauseNumber "1.2" .
+
+fo31:usesPrefix a owl:ObjectProperty ;
+    rdfs:label "uses prefix"@en ;
+    skos:definition "Relates a signature to the conventional prefix of its name."@en ;
+    cov:clauseNumber "1.2" .
+
+fo31:lexicalName a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "lexical name"@en ;
+    skos:definition "Relates a signature to the prefixed name written in the recommendation."@en ;
+    cov:clauseNumber "1.4" .
+
+fo31:definesSignature a owl:ObjectProperty ;
+    rdfs:label "defines signature"@en ;
+    skos:definition "Relates the library to a signature it catalogues."@en ;
+    cov:clauseNumber "1.1" .
+
+fo31:usedByHost a owl:ObjectProperty ;
+    rdfs:label "used by host"@en ;
+    skos:definition "Relates the library to a host language that makes the signatures available."@en ;
+    cov:clauseNumber "1.1" .
+
+fo31:applies a owl:ObjectProperty ;
+    rdfs:label "applies"@en ;
+    skos:definition "Relates an application event to the signature it calls. The event does not compute the result."@en ;
+    cov:clauseNumber "1.7.4" .
+
+fo31:hasArgument a owl:ObjectProperty ;
+    rdfs:label "has argument"@en ;
+    skos:definition "Relates an application event to one argument sequence."@en ;
+    cov:clauseNumber "1.4" .
+
+fo31:hasValue a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "has value"@en ;
+    skos:definition "Relates an application event to its result sequence. The sequence is not calculated by this property."@en ;
+    cov:clauseNumber "1.4" .
+
+fo31:appliedBy a owl:ObjectProperty ;
+    rdfs:label "applied by"@en ;
+    skos:definition "Relates an application event to the processor that performs it."@en ;
+    cov:clauseNumber "1.7.4" .
+
+fo31:usesDynamicContext a owl:ObjectProperty ;
+    rdfs:label "uses dynamic context"@en ;
+    skos:definition "Relates an application event to the dynamic context supplied for that call."@en ;
+    cov:clauseNumber "1.7.4" .
+
+fo31:usesCollation a owl:ObjectProperty ;
+    rdfs:label "uses collation"@en ;
+    skos:definition "Relates an application event to a collation used for that call, when the signature compares strings."@en ;
+    cov:clauseNumber "5.3.1" .
+
+fo31:collationUri a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "collation URI"@en ;
+    skos:definition "Relates a named collation to the URI that identifies it."@en ;
+    cov:clauseNumber "5.3.1" .
+
+fo31:castSource a owl:ObjectProperty ;
+    rdfs:label "cast source"@en ;
+    skos:definition "Relates a cast to the sequence it converts."@en ;
+    cov:clauseNumber "19" .
+
+fo31:castResult a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "cast result"@en ;
+    skos:definition "Relates a cast to the sequence it produces. The conversion table does not compute that sequence."@en ;
+    cov:clauseNumber "19" .
+fo31:fnNodeName a fo31:Accessor , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:node-name" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:node-name"@en ;
+    rdfs:comment "Signature fn:node-name in section 2.1. The body and the result table are not axioms of this individual. A zero-argument form may read the focus. That form is not a second signature and is not a separate class."@en ;
+    cov:clauseNumber "2.1" .
+
+fo31:fnNilled a fo31:Accessor , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:nilled" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:nilled"@en ;
+    rdfs:comment "Signature fn:nilled in section 2.2. The body and the result table are not axioms of this individual. A zero-argument form may read the focus. That form is not a second signature and is not a separate class."@en ;
+    cov:clauseNumber "2.2" .
+
+fo31:fnString a fo31:Accessor , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:string" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:string"@en ;
+    rdfs:comment "Signature fn:string in section 2.3. The body and the result table are not axioms of this individual. A zero-argument form may read the focus. That form is not a second signature and is not a separate class."@en ;
+    cov:clauseNumber "2.3" .
+
+fo31:fnData a fo31:Accessor , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:data" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:data"@en ;
+    rdfs:comment "Signature fn:data in section 2.4. The body and the result table are not axioms of this individual. A zero-argument form may read the focus. That form is not a second signature and is not a separate class."@en ;
+    cov:clauseNumber "2.4" .
+
+fo31:fnBaseUri a fo31:Accessor , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:base-uri" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:base-uri"@en ;
+    rdfs:comment "Signature fn:base-uri in section 2.5. The body and the result table are not axioms of this individual. A zero-argument form may read the focus. That form is not a second signature and is not a separate class."@en ;
+    cov:clauseNumber "2.5" .
+
+fo31:fnDocumentUri a fo31:Accessor , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:document-uri" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:document-uri"@en ;
+    rdfs:comment "Signature fn:document-uri in section 2.6. The body and the result table are not axioms of this individual. A zero-argument form may read the focus. That form is not a second signature and is not a separate class."@en ;
+    cov:clauseNumber "2.6" .
+
+fo31:fnError a fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:error" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:error"@en ;
+    rdfs:comment "Signature fn:error in section 3.1.1. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "3.1.1" .
+
+fo31:fnTrace a fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:trace" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:trace"@en ;
+    rdfs:comment "Signature fn:trace in section 3.2.1. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "3.2.1" .
+
+fo31:opNumericAdd a fo31:NumericOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:numeric-add" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:numeric-add"@en ;
+    rdfs:comment "Signature op:numeric-add in section 4.2.1. The body and the result table are not axioms of this individual. IEEE 754 edge cases stay recorded and are not axioms of this individual."@en ;
+    cov:clauseNumber "4.2.1" .
+
+fo31:opNumericSubtract a fo31:NumericOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:numeric-subtract" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:numeric-subtract"@en ;
+    rdfs:comment "Signature op:numeric-subtract in section 4.2.2. The body and the result table are not axioms of this individual. IEEE 754 edge cases stay recorded and are not axioms of this individual."@en ;
+    cov:clauseNumber "4.2.2" .
+
+fo31:opNumericMultiply a fo31:NumericOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:numeric-multiply" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:numeric-multiply"@en ;
+    rdfs:comment "Signature op:numeric-multiply in section 4.2.3. The body and the result table are not axioms of this individual. IEEE 754 edge cases stay recorded and are not axioms of this individual."@en ;
+    cov:clauseNumber "4.2.3" .
+
+fo31:opNumericDivide a fo31:NumericOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:numeric-divide" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:numeric-divide"@en ;
+    rdfs:comment "Signature op:numeric-divide in section 4.2.4. The body and the result table are not axioms of this individual. IEEE 754 edge cases stay recorded and are not axioms of this individual."@en ;
+    cov:clauseNumber "4.2.4" .
+
+fo31:opNumericIntegerDivide a fo31:NumericOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:numeric-integer-divide" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:numeric-integer-divide"@en ;
+    rdfs:comment "Signature op:numeric-integer-divide in section 4.2.5. The body and the result table are not axioms of this individual. IEEE 754 edge cases stay recorded and are not axioms of this individual."@en ;
+    cov:clauseNumber "4.2.5" .
+
+fo31:opNumericMod a fo31:NumericOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:numeric-mod" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:numeric-mod"@en ;
+    rdfs:comment "Signature op:numeric-mod in section 4.2.6. The body and the result table are not axioms of this individual. IEEE 754 edge cases stay recorded and are not axioms of this individual."@en ;
+    cov:clauseNumber "4.2.6" .
+
+fo31:opNumericUnaryPlus a fo31:NumericOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:numeric-unary-plus" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:numeric-unary-plus"@en ;
+    rdfs:comment "Signature op:numeric-unary-plus in section 4.2.7. The body and the result table are not axioms of this individual. IEEE 754 edge cases stay recorded and are not axioms of this individual."@en ;
+    cov:clauseNumber "4.2.7" .
+
+fo31:opNumericUnaryMinus a fo31:NumericOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:numeric-unary-minus" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:numeric-unary-minus"@en ;
+    rdfs:comment "Signature op:numeric-unary-minus in section 4.2.8. The body and the result table are not axioms of this individual. IEEE 754 edge cases stay recorded and are not axioms of this individual."@en ;
+    cov:clauseNumber "4.2.8" .
+
+fo31:opNumericEqual a fo31:NumericOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:numeric-equal" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:numeric-equal"@en ;
+    rdfs:comment "Signature op:numeric-equal in section 4.3.1. The body and the result table are not axioms of this individual. IEEE 754 edge cases stay recorded and are not axioms of this individual."@en ;
+    cov:clauseNumber "4.3.1" .
+
+fo31:opNumericLessThan a fo31:NumericOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:numeric-less-than" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:numeric-less-than"@en ;
+    rdfs:comment "Signature op:numeric-less-than in section 4.3.2. The body and the result table are not axioms of this individual. IEEE 754 edge cases stay recorded and are not axioms of this individual."@en ;
+    cov:clauseNumber "4.3.2" .
+
+fo31:opNumericGreaterThan a fo31:NumericOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:numeric-greater-than" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:numeric-greater-than"@en ;
+    rdfs:comment "Signature op:numeric-greater-than in section 4.3.3. The body and the result table are not axioms of this individual. IEEE 754 edge cases stay recorded and are not axioms of this individual."@en ;
+    cov:clauseNumber "4.3.3" .
+
+fo31:fnAbs a fo31:NumericFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:abs" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:abs"@en ;
+    rdfs:comment "Signature fn:abs in section 4.4.1. The body and the result table are not axioms of this individual. IEEE 754 edge cases stay recorded and are not axioms of this individual."@en ;
+    cov:clauseNumber "4.4.1" .
+
+fo31:fnCeiling a fo31:NumericFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:ceiling" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:ceiling"@en ;
+    rdfs:comment "Signature fn:ceiling in section 4.4.2. The body and the result table are not axioms of this individual. IEEE 754 edge cases stay recorded and are not axioms of this individual."@en ;
+    cov:clauseNumber "4.4.2" .
+
+fo31:fnFloor a fo31:NumericFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:floor" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:floor"@en ;
+    rdfs:comment "Signature fn:floor in section 4.4.3. The body and the result table are not axioms of this individual. IEEE 754 edge cases stay recorded and are not axioms of this individual."@en ;
+    cov:clauseNumber "4.4.3" .
+
+fo31:fnRound a fo31:NumericFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:round" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:round"@en ;
+    rdfs:comment "Signature fn:round in section 4.4.4. The body and the result table are not axioms of this individual. IEEE 754 edge cases stay recorded and are not axioms of this individual."@en ;
+    cov:clauseNumber "4.4.4" .
+
+fo31:fnRoundHalfToEven a fo31:NumericFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:round-half-to-even" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:round-half-to-even"@en ;
+    rdfs:comment "Signature fn:round-half-to-even in section 4.4.5. The body and the result table are not axioms of this individual. IEEE 754 edge cases stay recorded and are not axioms of this individual."@en ;
+    cov:clauseNumber "4.4.5" .
+
+fo31:fnNumber a fo31:NumericFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:number" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:number"@en ;
+    rdfs:comment "Signature fn:number in section 4.5.1. The body and the result table are not axioms of this individual. A zero-argument form may read the focus. That form is not a second signature and is not a separate class."@en ;
+    cov:clauseNumber "4.5.1" .
+
+fo31:fnFormatInteger a fo31:NumericFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:format-integer" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:format-integer"@en ;
+    rdfs:comment "Signature fn:format-integer in section 4.6.1. The body and the result table are not axioms of this individual. IEEE 754 edge cases stay recorded and are not axioms of this individual."@en ;
+    cov:clauseNumber "4.6.1" .
+
+fo31:fnFormatNumber a fo31:NumericFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:format-number" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:format-number"@en ;
+    rdfs:comment "Signature fn:format-number in section 4.7.2. The body and the result table are not axioms of this individual. IEEE 754 edge cases stay recorded and are not axioms of this individual."@en ;
+    cov:clauseNumber "4.7.2" .
+
+fo31:mathPi a fo31:MathFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "math:pi" ;
+    fo31:usesPrefix fo31:mathNamespace ;
+    rdfs:label "math:pi"@en ;
+    rdfs:comment "Signature math:pi in section 4.8.1. The body and the result table are not axioms of this individual. IEEE 754 edge cases stay recorded and are not axioms of this individual."@en ;
+    cov:clauseNumber "4.8.1" .
+
+fo31:mathExp a fo31:MathFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "math:exp" ;
+    fo31:usesPrefix fo31:mathNamespace ;
+    rdfs:label "math:exp"@en ;
+    rdfs:comment "Signature math:exp in section 4.8.2. The body and the result table are not axioms of this individual. IEEE 754 edge cases stay recorded and are not axioms of this individual."@en ;
+    cov:clauseNumber "4.8.2" .
+
+fo31:mathExp10 a fo31:MathFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "math:exp10" ;
+    fo31:usesPrefix fo31:mathNamespace ;
+    rdfs:label "math:exp10"@en ;
+    rdfs:comment "Signature math:exp10 in section 4.8.3. The body and the result table are not axioms of this individual. IEEE 754 edge cases stay recorded and are not axioms of this individual."@en ;
+    cov:clauseNumber "4.8.3" .
+
+fo31:mathLog a fo31:MathFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "math:log" ;
+    fo31:usesPrefix fo31:mathNamespace ;
+    rdfs:label "math:log"@en ;
+    rdfs:comment "Signature math:log in section 4.8.4. The body and the result table are not axioms of this individual. IEEE 754 edge cases stay recorded and are not axioms of this individual."@en ;
+    cov:clauseNumber "4.8.4" .
+
+fo31:mathLog10 a fo31:MathFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "math:log10" ;
+    fo31:usesPrefix fo31:mathNamespace ;
+    rdfs:label "math:log10"@en ;
+    rdfs:comment "Signature math:log10 in section 4.8.5. The body and the result table are not axioms of this individual. IEEE 754 edge cases stay recorded and are not axioms of this individual."@en ;
+    cov:clauseNumber "4.8.5" .
+
+fo31:mathPow a fo31:MathFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "math:pow" ;
+    fo31:usesPrefix fo31:mathNamespace ;
+    rdfs:label "math:pow"@en ;
+    rdfs:comment "Signature math:pow in section 4.8.6. The body and the result table are not axioms of this individual. IEEE 754 edge cases stay recorded and are not axioms of this individual."@en ;
+    cov:clauseNumber "4.8.6" .
+
+fo31:mathSqrt a fo31:MathFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "math:sqrt" ;
+    fo31:usesPrefix fo31:mathNamespace ;
+    rdfs:label "math:sqrt"@en ;
+    rdfs:comment "Signature math:sqrt in section 4.8.7. The body and the result table are not axioms of this individual. IEEE 754 edge cases stay recorded and are not axioms of this individual."@en ;
+    cov:clauseNumber "4.8.7" .
+
+fo31:mathSin a fo31:MathFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "math:sin" ;
+    fo31:usesPrefix fo31:mathNamespace ;
+    rdfs:label "math:sin"@en ;
+    rdfs:comment "Signature math:sin in section 4.8.8. The body and the result table are not axioms of this individual. IEEE 754 edge cases stay recorded and are not axioms of this individual."@en ;
+    cov:clauseNumber "4.8.8" .
+
+fo31:mathCos a fo31:MathFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "math:cos" ;
+    fo31:usesPrefix fo31:mathNamespace ;
+    rdfs:label "math:cos"@en ;
+    rdfs:comment "Signature math:cos in section 4.8.9. The body and the result table are not axioms of this individual. IEEE 754 edge cases stay recorded and are not axioms of this individual."@en ;
+    cov:clauseNumber "4.8.9" .
+
+fo31:mathTan a fo31:MathFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "math:tan" ;
+    fo31:usesPrefix fo31:mathNamespace ;
+    rdfs:label "math:tan"@en ;
+    rdfs:comment "Signature math:tan in section 4.8.10. The body and the result table are not axioms of this individual. IEEE 754 edge cases stay recorded and are not axioms of this individual."@en ;
+    cov:clauseNumber "4.8.10" .
+
+fo31:mathAsin a fo31:MathFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "math:asin" ;
+    fo31:usesPrefix fo31:mathNamespace ;
+    rdfs:label "math:asin"@en ;
+    rdfs:comment "Signature math:asin in section 4.8.11. The body and the result table are not axioms of this individual. IEEE 754 edge cases stay recorded and are not axioms of this individual."@en ;
+    cov:clauseNumber "4.8.11" .
+
+fo31:mathAcos a fo31:MathFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "math:acos" ;
+    fo31:usesPrefix fo31:mathNamespace ;
+    rdfs:label "math:acos"@en ;
+    rdfs:comment "Signature math:acos in section 4.8.12. The body and the result table are not axioms of this individual. IEEE 754 edge cases stay recorded and are not axioms of this individual."@en ;
+    cov:clauseNumber "4.8.12" .
+
+fo31:mathAtan a fo31:MathFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "math:atan" ;
+    fo31:usesPrefix fo31:mathNamespace ;
+    rdfs:label "math:atan"@en ;
+    rdfs:comment "Signature math:atan in section 4.8.13. The body and the result table are not axioms of this individual. IEEE 754 edge cases stay recorded and are not axioms of this individual."@en ;
+    cov:clauseNumber "4.8.13" .
+
+fo31:mathAtan2 a fo31:MathFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "math:atan2" ;
+    fo31:usesPrefix fo31:mathNamespace ;
+    rdfs:label "math:atan2"@en ;
+    rdfs:comment "Signature math:atan2 in section 4.8.14. The body and the result table are not axioms of this individual. IEEE 754 edge cases stay recorded and are not axioms of this individual."@en ;
+    cov:clauseNumber "4.8.14" .
+
+fo31:fnRandomNumberGenerator a fo31:NumericFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:random-number-generator" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:random-number-generator"@en ;
+    rdfs:comment "Signature fn:random-number-generator in section 4.9.1. The body and the result table are not axioms of this individual. IEEE 754 edge cases stay recorded and are not axioms of this individual."@en ;
+    cov:clauseNumber "4.9.1" .
+
+fo31:fnCodepointsToString a fo31:StringFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:codepoints-to-string" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:codepoints-to-string"@en ;
+    rdfs:comment "Signature fn:codepoints-to-string in section 5.2.1. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "5.2.1" .
+
+fo31:fnStringToCodepoints a fo31:StringFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:string-to-codepoints" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:string-to-codepoints"@en ;
+    rdfs:comment "Signature fn:string-to-codepoints in section 5.2.2. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "5.2.2" .
+
+fo31:fnCompare a fo31:StringFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:compare" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:compare"@en ;
+    rdfs:comment "Signature fn:compare in section 5.3.6. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "5.3.6" .
+
+fo31:fnCodepointEqual a fo31:StringFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:codepoint-equal" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:codepoint-equal"@en ;
+    rdfs:comment "Signature fn:codepoint-equal in section 5.3.7. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "5.3.7" .
+
+fo31:fnCollationKey a fo31:StringFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:collation-key" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:collation-key"@en ;
+    rdfs:comment "Signature fn:collation-key in section 5.3.8. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "5.3.8" .
+
+fo31:fnContainsToken a fo31:StringFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:contains-token" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:contains-token"@en ;
+    rdfs:comment "Signature fn:contains-token in section 5.3.9. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "5.3.9" .
+
+fo31:fnConcat a fo31:StringFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:concat" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:concat"@en ;
+    rdfs:comment "Signature fn:concat in section 5.4.1. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "5.4.1" .
+
+fo31:fnStringJoin a fo31:StringFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:string-join" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:string-join"@en ;
+    rdfs:comment "Signature fn:string-join in section 5.4.2. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "5.4.2" .
+
+fo31:fnSubstring a fo31:StringFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:substring" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:substring"@en ;
+    rdfs:comment "Signature fn:substring in section 5.4.3. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "5.4.3" .
+
+fo31:fnStringLength a fo31:StringFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:string-length" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:string-length"@en ;
+    rdfs:comment "Signature fn:string-length in section 5.4.4. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "5.4.4" .
+
+fo31:fnNormalizeSpace a fo31:StringFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:normalize-space" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:normalize-space"@en ;
+    rdfs:comment "Signature fn:normalize-space in section 5.4.5. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "5.4.5" .
+
+fo31:fnNormalizeUnicode a fo31:StringFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:normalize-unicode" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:normalize-unicode"@en ;
+    rdfs:comment "Signature fn:normalize-unicode in section 5.4.6. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "5.4.6" .
+
+fo31:fnUpperCase a fo31:StringFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:upper-case" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:upper-case"@en ;
+    rdfs:comment "Signature fn:upper-case in section 5.4.7. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "5.4.7" .
+
+fo31:fnLowerCase a fo31:StringFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:lower-case" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:lower-case"@en ;
+    rdfs:comment "Signature fn:lower-case in section 5.4.8. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "5.4.8" .
+
+fo31:fnTranslate a fo31:StringFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:translate" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:translate"@en ;
+    rdfs:comment "Signature fn:translate in section 5.4.9. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "5.4.9" .
+
+fo31:fnContains a fo31:StringFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:contains" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:contains"@en ;
+    rdfs:comment "Signature fn:contains in section 5.5.1. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "5.5.1" .
+
+fo31:fnStartsWith a fo31:StringFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:starts-with" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:starts-with"@en ;
+    rdfs:comment "Signature fn:starts-with in section 5.5.2. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "5.5.2" .
+
+fo31:fnEndsWith a fo31:StringFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:ends-with" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:ends-with"@en ;
+    rdfs:comment "Signature fn:ends-with in section 5.5.3. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "5.5.3" .
+
+fo31:fnSubstringBefore a fo31:StringFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:substring-before" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:substring-before"@en ;
+    rdfs:comment "Signature fn:substring-before in section 5.5.4. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "5.5.4" .
+
+fo31:fnSubstringAfter a fo31:StringFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:substring-after" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:substring-after"@en ;
+    rdfs:comment "Signature fn:substring-after in section 5.5.5. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "5.5.5" .
+
+fo31:fnMatches a fo31:StringFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:matches" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:matches"@en ;
+    rdfs:comment "Signature fn:matches in section 5.6.3. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "5.6.3" .
+
+fo31:fnReplace a fo31:StringFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:replace" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:replace"@en ;
+    rdfs:comment "Signature fn:replace in section 5.6.4. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "5.6.4" .
+
+fo31:fnTokenize a fo31:StringFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:tokenize" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:tokenize"@en ;
+    rdfs:comment "Signature fn:tokenize in section 5.6.5. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "5.6.5" .
+
+fo31:fnAnalyzeString a fo31:StringFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:analyze-string" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:analyze-string"@en ;
+    rdfs:comment "Signature fn:analyze-string in section 5.6.6. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "5.6.6" .
+
+fo31:fnResolveUri a fo31:UriFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:resolve-uri" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:resolve-uri"@en ;
+    rdfs:comment "Signature fn:resolve-uri in section 6.1. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "6.1" .
+
+fo31:fnEncodeForUri a fo31:UriFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:encode-for-uri" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:encode-for-uri"@en ;
+    rdfs:comment "Signature fn:encode-for-uri in section 6.2. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "6.2" .
+
+fo31:fnIriToUri a fo31:UriFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:iri-to-uri" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:iri-to-uri"@en ;
+    rdfs:comment "Signature fn:iri-to-uri in section 6.3. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "6.3" .
+
+fo31:fnEscapeHtmlUri a fo31:UriFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:escape-html-uri" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:escape-html-uri"@en ;
+    rdfs:comment "Signature fn:escape-html-uri in section 6.4. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "6.4" .
+
+fo31:fnTrue a fo31:BooleanFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:true" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:true"@en ;
+    rdfs:comment "Signature fn:true in section 7.1.1. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "7.1.1" .
+
+fo31:fnFalse a fo31:BooleanFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:false" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:false"@en ;
+    rdfs:comment "Signature fn:false in section 7.1.2. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "7.1.2" .
+
+fo31:opBooleanEqual a fo31:BooleanOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:boolean-equal" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:boolean-equal"@en ;
+    rdfs:comment "Signature op:boolean-equal in section 7.2.1. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "7.2.1" .
+
+fo31:opBooleanLessThan a fo31:BooleanOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:boolean-less-than" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:boolean-less-than"@en ;
+    rdfs:comment "Signature op:boolean-less-than in section 7.2.2. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "7.2.2" .
+
+fo31:opBooleanGreaterThan a fo31:BooleanOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:boolean-greater-than" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:boolean-greater-than"@en ;
+    rdfs:comment "Signature op:boolean-greater-than in section 7.2.3. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "7.2.3" .
+
+fo31:fnBoolean a fo31:BooleanFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:boolean" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:boolean"@en ;
+    rdfs:comment "Signature fn:boolean in section 7.3.1. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "7.3.1" .
+
+fo31:fnNot a fo31:BooleanFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:not" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:not"@en ;
+    rdfs:comment "Signature fn:not in section 7.3.2. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "7.3.2" .
+
+fo31:opYearMonthDurationLessThan a fo31:DurationOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:yearMonthDuration-less-than" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:yearMonthDuration-less-than"@en ;
+    rdfs:comment "Signature op:yearMonthDuration-less-than in section 8.2.1. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "8.2.1" .
+
+fo31:opYearMonthDurationGreaterThan a fo31:DurationOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:yearMonthDuration-greater-than" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:yearMonthDuration-greater-than"@en ;
+    rdfs:comment "Signature op:yearMonthDuration-greater-than in section 8.2.2. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "8.2.2" .
+
+fo31:opDayTimeDurationLessThan a fo31:DurationOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:dayTimeDuration-less-than" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:dayTimeDuration-less-than"@en ;
+    rdfs:comment "Signature op:dayTimeDuration-less-than in section 8.2.3. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "8.2.3" .
+
+fo31:opDayTimeDurationGreaterThan a fo31:DurationOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:dayTimeDuration-greater-than" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:dayTimeDuration-greater-than"@en ;
+    rdfs:comment "Signature op:dayTimeDuration-greater-than in section 8.2.4. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "8.2.4" .
+
+fo31:opDurationEqual a fo31:DurationOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:duration-equal" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:duration-equal"@en ;
+    rdfs:comment "Signature op:duration-equal in section 8.2.5. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "8.2.5" .
+
+fo31:fnYearsFromDuration a fo31:DurationFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:years-from-duration" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:years-from-duration"@en ;
+    rdfs:comment "Signature fn:years-from-duration in section 8.3.1. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "8.3.1" .
+
+fo31:fnMonthsFromDuration a fo31:DurationFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:months-from-duration" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:months-from-duration"@en ;
+    rdfs:comment "Signature fn:months-from-duration in section 8.3.2. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "8.3.2" .
+
+fo31:fnDaysFromDuration a fo31:DurationFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:days-from-duration" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:days-from-duration"@en ;
+    rdfs:comment "Signature fn:days-from-duration in section 8.3.3. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "8.3.3" .
+
+fo31:fnHoursFromDuration a fo31:DurationFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:hours-from-duration" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:hours-from-duration"@en ;
+    rdfs:comment "Signature fn:hours-from-duration in section 8.3.4. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "8.3.4" .
+
+fo31:fnMinutesFromDuration a fo31:DurationFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:minutes-from-duration" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:minutes-from-duration"@en ;
+    rdfs:comment "Signature fn:minutes-from-duration in section 8.3.5. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "8.3.5" .
+
+fo31:fnSecondsFromDuration a fo31:DurationFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:seconds-from-duration" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:seconds-from-duration"@en ;
+    rdfs:comment "Signature fn:seconds-from-duration in section 8.3.6. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "8.3.6" .
+
+fo31:opAddYearMonthDurations a fo31:DurationOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:add-yearMonthDurations" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:add-yearMonthDurations"@en ;
+    rdfs:comment "Signature op:add-yearMonthDurations in section 8.4.1. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "8.4.1" .
+
+fo31:opSubtractYearMonthDurations a fo31:DurationOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:subtract-yearMonthDurations" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:subtract-yearMonthDurations"@en ;
+    rdfs:comment "Signature op:subtract-yearMonthDurations in section 8.4.2. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "8.4.2" .
+
+fo31:opMultiplyYearMonthDuration a fo31:DurationOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:multiply-yearMonthDuration" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:multiply-yearMonthDuration"@en ;
+    rdfs:comment "Signature op:multiply-yearMonthDuration in section 8.4.3. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "8.4.3" .
+
+fo31:opDivideYearMonthDuration a fo31:DurationOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:divide-yearMonthDuration" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:divide-yearMonthDuration"@en ;
+    rdfs:comment "Signature op:divide-yearMonthDuration in section 8.4.4. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "8.4.4" .
+
+fo31:opDivideYearMonthDurationByYearMonthDuration a fo31:DurationOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:divide-yearMonthDuration-by-yearMonthDuration" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:divide-yearMonthDuration-by-yearMonthDuration"@en ;
+    rdfs:comment "Signature op:divide-yearMonthDuration-by-yearMonthDuration in section 8.4.5. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "8.4.5" .
+
+fo31:opAddDayTimeDurations a fo31:DurationOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:add-dayTimeDurations" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:add-dayTimeDurations"@en ;
+    rdfs:comment "Signature op:add-dayTimeDurations in section 8.4.6. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "8.4.6" .
+
+fo31:opSubtractDayTimeDurations a fo31:DurationOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:subtract-dayTimeDurations" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:subtract-dayTimeDurations"@en ;
+    rdfs:comment "Signature op:subtract-dayTimeDurations in section 8.4.7. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "8.4.7" .
+
+fo31:opMultiplyDayTimeDuration a fo31:DurationOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:multiply-dayTimeDuration" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:multiply-dayTimeDuration"@en ;
+    rdfs:comment "Signature op:multiply-dayTimeDuration in section 8.4.8. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "8.4.8" .
+
+fo31:opDivideDayTimeDuration a fo31:DurationOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:divide-dayTimeDuration" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:divide-dayTimeDuration"@en ;
+    rdfs:comment "Signature op:divide-dayTimeDuration in section 8.4.9. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "8.4.9" .
+
+fo31:opDivideDayTimeDurationByDayTimeDuration a fo31:DurationOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:divide-dayTimeDuration-by-dayTimeDuration" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:divide-dayTimeDuration-by-dayTimeDuration"@en ;
+    rdfs:comment "Signature op:divide-dayTimeDuration-by-dayTimeDuration in section 8.4.10. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "8.4.10" .
+
+fo31:fnDateTime a fo31:DateTimeFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:dateTime" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:dateTime"@en ;
+    rdfs:comment "Signature fn:dateTime in section 9.3.1. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "9.3.1" .
+
+fo31:opDateTimeEqual a fo31:DateTimeOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:dateTime-equal" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:dateTime-equal"@en ;
+    rdfs:comment "Signature op:dateTime-equal in section 9.4.1. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "9.4.1" .
+
+fo31:opDateTimeLessThan a fo31:DateTimeOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:dateTime-less-than" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:dateTime-less-than"@en ;
+    rdfs:comment "Signature op:dateTime-less-than in section 9.4.2. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "9.4.2" .
+
+fo31:opDateTimeGreaterThan a fo31:DateTimeOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:dateTime-greater-than" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:dateTime-greater-than"@en ;
+    rdfs:comment "Signature op:dateTime-greater-than in section 9.4.3. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "9.4.3" .
+
+fo31:opDateEqual a fo31:DateTimeOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:date-equal" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:date-equal"@en ;
+    rdfs:comment "Signature op:date-equal in section 9.4.4. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "9.4.4" .
+
+fo31:opDateLessThan a fo31:DateTimeOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:date-less-than" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:date-less-than"@en ;
+    rdfs:comment "Signature op:date-less-than in section 9.4.5. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "9.4.5" .
+
+fo31:opDateGreaterThan a fo31:DateTimeOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:date-greater-than" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:date-greater-than"@en ;
+    rdfs:comment "Signature op:date-greater-than in section 9.4.6. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "9.4.6" .
+
+fo31:opTimeEqual a fo31:DateTimeOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:time-equal" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:time-equal"@en ;
+    rdfs:comment "Signature op:time-equal in section 9.4.7. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "9.4.7" .
+
+fo31:opTimeLessThan a fo31:DateTimeOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:time-less-than" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:time-less-than"@en ;
+    rdfs:comment "Signature op:time-less-than in section 9.4.8. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "9.4.8" .
+
+fo31:opTimeGreaterThan a fo31:DateTimeOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:time-greater-than" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:time-greater-than"@en ;
+    rdfs:comment "Signature op:time-greater-than in section 9.4.9. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "9.4.9" .
+
+fo31:opGYearMonthEqual a fo31:DateTimeOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:gYearMonth-equal" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:gYearMonth-equal"@en ;
+    rdfs:comment "Signature op:gYearMonth-equal in section 9.4.10. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "9.4.10" .
+
+fo31:opGYearEqual a fo31:DateTimeOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:gYear-equal" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:gYear-equal"@en ;
+    rdfs:comment "Signature op:gYear-equal in section 9.4.11. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "9.4.11" .
+
+fo31:opGMonthDayEqual a fo31:DateTimeOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:gMonthDay-equal" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:gMonthDay-equal"@en ;
+    rdfs:comment "Signature op:gMonthDay-equal in section 9.4.12. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "9.4.12" .
+
+fo31:opGMonthEqual a fo31:DateTimeOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:gMonth-equal" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:gMonth-equal"@en ;
+    rdfs:comment "Signature op:gMonth-equal in section 9.4.13. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "9.4.13" .
+
+fo31:opGDayEqual a fo31:DateTimeOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:gDay-equal" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:gDay-equal"@en ;
+    rdfs:comment "Signature op:gDay-equal in section 9.4.14. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "9.4.14" .
+
+fo31:fnYearFromDateTime a fo31:DateTimeFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:year-from-dateTime" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:year-from-dateTime"@en ;
+    rdfs:comment "Signature fn:year-from-dateTime in section 9.5.1. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "9.5.1" .
+
+fo31:fnMonthFromDateTime a fo31:DateTimeFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:month-from-dateTime" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:month-from-dateTime"@en ;
+    rdfs:comment "Signature fn:month-from-dateTime in section 9.5.2. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "9.5.2" .
+
+fo31:fnDayFromDateTime a fo31:DateTimeFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:day-from-dateTime" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:day-from-dateTime"@en ;
+    rdfs:comment "Signature fn:day-from-dateTime in section 9.5.3. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "9.5.3" .
+
+fo31:fnHoursFromDateTime a fo31:DateTimeFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:hours-from-dateTime" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:hours-from-dateTime"@en ;
+    rdfs:comment "Signature fn:hours-from-dateTime in section 9.5.4. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "9.5.4" .
+
+fo31:fnMinutesFromDateTime a fo31:DateTimeFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:minutes-from-dateTime" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:minutes-from-dateTime"@en ;
+    rdfs:comment "Signature fn:minutes-from-dateTime in section 9.5.5. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "9.5.5" .
+
+fo31:fnSecondsFromDateTime a fo31:DateTimeFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:seconds-from-dateTime" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:seconds-from-dateTime"@en ;
+    rdfs:comment "Signature fn:seconds-from-dateTime in section 9.5.6. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "9.5.6" .
+
+fo31:fnTimezoneFromDateTime a fo31:DateTimeFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:timezone-from-dateTime" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:timezone-from-dateTime"@en ;
+    rdfs:comment "Signature fn:timezone-from-dateTime in section 9.5.7. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "9.5.7" .
+
+fo31:fnYearFromDate a fo31:DateTimeFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:year-from-date" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:year-from-date"@en ;
+    rdfs:comment "Signature fn:year-from-date in section 9.5.8. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "9.5.8" .
+
+fo31:fnMonthFromDate a fo31:DateTimeFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:month-from-date" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:month-from-date"@en ;
+    rdfs:comment "Signature fn:month-from-date in section 9.5.9. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "9.5.9" .
+
+fo31:fnDayFromDate a fo31:DateTimeFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:day-from-date" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:day-from-date"@en ;
+    rdfs:comment "Signature fn:day-from-date in section 9.5.10. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "9.5.10" .
+
+fo31:fnTimezoneFromDate a fo31:DateTimeFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:timezone-from-date" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:timezone-from-date"@en ;
+    rdfs:comment "Signature fn:timezone-from-date in section 9.5.11. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "9.5.11" .
+
+fo31:fnHoursFromTime a fo31:DateTimeFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:hours-from-time" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:hours-from-time"@en ;
+    rdfs:comment "Signature fn:hours-from-time in section 9.5.12. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "9.5.12" .
+
+fo31:fnMinutesFromTime a fo31:DateTimeFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:minutes-from-time" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:minutes-from-time"@en ;
+    rdfs:comment "Signature fn:minutes-from-time in section 9.5.13. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "9.5.13" .
+
+fo31:fnSecondsFromTime a fo31:DateTimeFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:seconds-from-time" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:seconds-from-time"@en ;
+    rdfs:comment "Signature fn:seconds-from-time in section 9.5.14. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "9.5.14" .
+
+fo31:fnTimezoneFromTime a fo31:DateTimeFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:timezone-from-time" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:timezone-from-time"@en ;
+    rdfs:comment "Signature fn:timezone-from-time in section 9.5.15. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "9.5.15" .
+
+fo31:fnAdjustDateTimeToTimezone a fo31:DateTimeFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:adjust-dateTime-to-timezone" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:adjust-dateTime-to-timezone"@en ;
+    rdfs:comment "Signature fn:adjust-dateTime-to-timezone in section 9.6.1. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "9.6.1" .
+
+fo31:fnAdjustDateToTimezone a fo31:DateTimeFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:adjust-date-to-timezone" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:adjust-date-to-timezone"@en ;
+    rdfs:comment "Signature fn:adjust-date-to-timezone in section 9.6.2. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "9.6.2" .
+
+fo31:fnAdjustTimeToTimezone a fo31:DateTimeFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:adjust-time-to-timezone" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:adjust-time-to-timezone"@en ;
+    rdfs:comment "Signature fn:adjust-time-to-timezone in section 9.6.3. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "9.6.3" .
+
+fo31:opSubtractDateTimes a fo31:DateTimeOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:subtract-dateTimes" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:subtract-dateTimes"@en ;
+    rdfs:comment "Signature op:subtract-dateTimes in section 9.7.2. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "9.7.2" .
+
+fo31:opSubtractDates a fo31:DateTimeOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:subtract-dates" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:subtract-dates"@en ;
+    rdfs:comment "Signature op:subtract-dates in section 9.7.3. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "9.7.3" .
+
+fo31:opSubtractTimes a fo31:DateTimeOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:subtract-times" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:subtract-times"@en ;
+    rdfs:comment "Signature op:subtract-times in section 9.7.4. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "9.7.4" .
+
+fo31:opAddYearMonthDurationToDateTime a fo31:DateTimeOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:add-yearMonthDuration-to-dateTime" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:add-yearMonthDuration-to-dateTime"@en ;
+    rdfs:comment "Signature op:add-yearMonthDuration-to-dateTime in section 9.7.5. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "9.7.5" .
+
+fo31:opAddDayTimeDurationToDateTime a fo31:DateTimeOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:add-dayTimeDuration-to-dateTime" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:add-dayTimeDuration-to-dateTime"@en ;
+    rdfs:comment "Signature op:add-dayTimeDuration-to-dateTime in section 9.7.6. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "9.7.6" .
+
+fo31:opSubtractYearMonthDurationFromDateTime a fo31:DateTimeOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:subtract-yearMonthDuration-from-dateTime" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:subtract-yearMonthDuration-from-dateTime"@en ;
+    rdfs:comment "Signature op:subtract-yearMonthDuration-from-dateTime in section 9.7.7. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "9.7.7" .
+
+fo31:opSubtractDayTimeDurationFromDateTime a fo31:DateTimeOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:subtract-dayTimeDuration-from-dateTime" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:subtract-dayTimeDuration-from-dateTime"@en ;
+    rdfs:comment "Signature op:subtract-dayTimeDuration-from-dateTime in section 9.7.8. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "9.7.8" .
+
+fo31:opAddYearMonthDurationToDate a fo31:DateTimeOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:add-yearMonthDuration-to-date" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:add-yearMonthDuration-to-date"@en ;
+    rdfs:comment "Signature op:add-yearMonthDuration-to-date in section 9.7.9. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "9.7.9" .
+
+fo31:opAddDayTimeDurationToDate a fo31:DateTimeOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:add-dayTimeDuration-to-date" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:add-dayTimeDuration-to-date"@en ;
+    rdfs:comment "Signature op:add-dayTimeDuration-to-date in section 9.7.10. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "9.7.10" .
+
+fo31:opSubtractYearMonthDurationFromDate a fo31:DateTimeOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:subtract-yearMonthDuration-from-date" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:subtract-yearMonthDuration-from-date"@en ;
+    rdfs:comment "Signature op:subtract-yearMonthDuration-from-date in section 9.7.11. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "9.7.11" .
+
+fo31:opSubtractDayTimeDurationFromDate a fo31:DateTimeOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:subtract-dayTimeDuration-from-date" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:subtract-dayTimeDuration-from-date"@en ;
+    rdfs:comment "Signature op:subtract-dayTimeDuration-from-date in section 9.7.12. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "9.7.12" .
+
+fo31:opAddDayTimeDurationToTime a fo31:DateTimeOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:add-dayTimeDuration-to-time" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:add-dayTimeDuration-to-time"@en ;
+    rdfs:comment "Signature op:add-dayTimeDuration-to-time in section 9.7.13. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "9.7.13" .
+
+fo31:opSubtractDayTimeDurationFromTime a fo31:DateTimeOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:subtract-dayTimeDuration-from-time" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:subtract-dayTimeDuration-from-time"@en ;
+    rdfs:comment "Signature op:subtract-dayTimeDuration-from-time in section 9.7.14. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "9.7.14" .
+
+fo31:fnFormatDateTime a fo31:DateTimeFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:format-dateTime" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:format-dateTime"@en ;
+    rdfs:comment "Signature fn:format-dateTime in section 9.8.1. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "9.8.1" .
+
+fo31:fnFormatDate a fo31:DateTimeFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:format-date" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:format-date"@en ;
+    rdfs:comment "Signature fn:format-date in section 9.8.2. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "9.8.2" .
+
+fo31:fnFormatTime a fo31:DateTimeFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:format-time" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:format-time"@en ;
+    rdfs:comment "Signature fn:format-time in section 9.8.3. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "9.8.3" .
+
+fo31:fnParseIetfDate a fo31:DateTimeFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:parse-ietf-date" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:parse-ietf-date"@en ;
+    rdfs:comment "Signature fn:parse-ietf-date in section 9.9.1. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "9.9.1" .
+
+fo31:fnResolveQName a fo31:QNameFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:resolve-QName" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:resolve-QName"@en ;
+    rdfs:comment "Signature fn:resolve-QName in section 10.1.1. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "10.1.1" .
+
+fo31:fnQName a fo31:QNameFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:QName" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:QName"@en ;
+    rdfs:comment "Signature fn:QName in section 10.1.2. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "10.1.2" .
+
+fo31:opQNameEqual a fo31:QNameOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:QName-equal" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:QName-equal"@en ;
+    rdfs:comment "Signature op:QName-equal in section 10.2.1. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "10.2.1" .
+
+fo31:fnPrefixFromQName a fo31:QNameFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:prefix-from-QName" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:prefix-from-QName"@en ;
+    rdfs:comment "Signature fn:prefix-from-QName in section 10.2.2. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "10.2.2" .
+
+fo31:fnLocalNameFromQName a fo31:QNameFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:local-name-from-QName" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:local-name-from-QName"@en ;
+    rdfs:comment "Signature fn:local-name-from-QName in section 10.2.3. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "10.2.3" .
+
+fo31:fnNamespaceUriFromQName a fo31:QNameFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:namespace-uri-from-QName" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:namespace-uri-from-QName"@en ;
+    rdfs:comment "Signature fn:namespace-uri-from-QName in section 10.2.4. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "10.2.4" .
+
+fo31:fnNamespaceUriForPrefix a fo31:QNameFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:namespace-uri-for-prefix" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:namespace-uri-for-prefix"@en ;
+    rdfs:comment "Signature fn:namespace-uri-for-prefix in section 10.2.5. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "10.2.5" .
+
+fo31:fnInScopePrefixes a fo31:QNameFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:in-scope-prefixes" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:in-scope-prefixes"@en ;
+    rdfs:comment "Signature fn:in-scope-prefixes in section 10.2.6. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "10.2.6" .
+
+fo31:opHexBinaryEqual a fo31:BinaryOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:hexBinary-equal" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:hexBinary-equal"@en ;
+    rdfs:comment "Signature op:hexBinary-equal in section 11.1.1. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "11.1.1" .
+
+fo31:opHexBinaryLessThan a fo31:BinaryOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:hexBinary-less-than" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:hexBinary-less-than"@en ;
+    rdfs:comment "Signature op:hexBinary-less-than in section 11.1.2. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "11.1.2" .
+
+fo31:opHexBinaryGreaterThan a fo31:BinaryOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:hexBinary-greater-than" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:hexBinary-greater-than"@en ;
+    rdfs:comment "Signature op:hexBinary-greater-than in section 11.1.3. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "11.1.3" .
+
+fo31:opBase64BinaryEqual a fo31:BinaryOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:base64Binary-equal" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:base64Binary-equal"@en ;
+    rdfs:comment "Signature op:base64Binary-equal in section 11.1.4. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "11.1.4" .
+
+fo31:opBase64BinaryLessThan a fo31:BinaryOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:base64Binary-less-than" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:base64Binary-less-than"@en ;
+    rdfs:comment "Signature op:base64Binary-less-than in section 11.1.5. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "11.1.5" .
+
+fo31:opBase64BinaryGreaterThan a fo31:BinaryOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:base64Binary-greater-than" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:base64Binary-greater-than"@en ;
+    rdfs:comment "Signature op:base64Binary-greater-than in section 11.1.6. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "11.1.6" .
+
+fo31:opNOTATIONEqual a fo31:NotationOperator , fo31:OperatorSignature ;
+    fo31:lexicalName "op:NOTATION-equal" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:NOTATION-equal"@en ;
+    rdfs:comment "Signature op:NOTATION-equal in section 12.1. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "12.1" .
+
+fo31:fnName a fo31:NodeFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:name" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:name"@en ;
+    rdfs:comment "Signature fn:name in section 13.1. The body and the result table are not axioms of this individual. A zero-argument form may read the focus. That form is not a second signature and is not a separate class."@en ;
+    cov:clauseNumber "13.1" .
+
+fo31:fnLocalName a fo31:NodeFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:local-name" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:local-name"@en ;
+    rdfs:comment "Signature fn:local-name in section 13.2. The body and the result table are not axioms of this individual. A zero-argument form may read the focus. That form is not a second signature and is not a separate class."@en ;
+    cov:clauseNumber "13.2" .
+
+fo31:fnNamespaceUri a fo31:NodeFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:namespace-uri" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:namespace-uri"@en ;
+    rdfs:comment "Signature fn:namespace-uri in section 13.3. The body and the result table are not axioms of this individual. A zero-argument form may read the focus. That form is not a second signature and is not a separate class."@en ;
+    cov:clauseNumber "13.3" .
+
+fo31:fnLang a fo31:NodeFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:lang" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:lang"@en ;
+    rdfs:comment "Signature fn:lang in section 13.4. The body and the result table are not axioms of this individual. A zero-argument form may read the focus. That form is not a second signature and is not a separate class."@en ;
+    cov:clauseNumber "13.4" .
+
+fo31:fnRoot a fo31:NodeFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:root" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:root"@en ;
+    rdfs:comment "Signature fn:root in section 13.5. The body and the result table are not axioms of this individual. A zero-argument form may read the focus. That form is not a second signature and is not a separate class."@en ;
+    cov:clauseNumber "13.5" .
+
+fo31:fnPath a fo31:NodeFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:path" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:path"@en ;
+    rdfs:comment "Signature fn:path in section 13.6. The body and the result table are not axioms of this individual. A zero-argument form may read the focus. That form is not a second signature and is not a separate class."@en ;
+    cov:clauseNumber "13.6" .
+
+fo31:fnHasChildren a fo31:NodeFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:has-children" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:has-children"@en ;
+    rdfs:comment "Signature fn:has-children in section 13.7. The body and the result table are not axioms of this individual. A zero-argument form may read the focus. That form is not a second signature and is not a separate class."@en ;
+    cov:clauseNumber "13.7" .
+
+fo31:fnInnermost a fo31:NodeFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:innermost" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:innermost"@en ;
+    rdfs:comment "Signature fn:innermost in section 13.8. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "13.8" .
+
+fo31:fnOutermost a fo31:NodeFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:outermost" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:outermost"@en ;
+    rdfs:comment "Signature fn:outermost in section 13.9. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "13.9" .
+
+fo31:fnEmpty a fo31:SequenceFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:empty" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:empty"@en ;
+    rdfs:comment "Signature fn:empty in section 14.1.1. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "14.1.1" .
+
+fo31:fnExists a fo31:SequenceFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:exists" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:exists"@en ;
+    rdfs:comment "Signature fn:exists in section 14.1.2. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "14.1.2" .
+
+fo31:fnHead a fo31:SequenceFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:head" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:head"@en ;
+    rdfs:comment "Signature fn:head in section 14.1.3. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "14.1.3" .
+
+fo31:fnTail a fo31:SequenceFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:tail" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:tail"@en ;
+    rdfs:comment "Signature fn:tail in section 14.1.4. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "14.1.4" .
+
+fo31:fnInsertBefore a fo31:SequenceFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:insert-before" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:insert-before"@en ;
+    rdfs:comment "Signature fn:insert-before in section 14.1.5. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "14.1.5" .
+
+fo31:fnRemove a fo31:SequenceFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:remove" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:remove"@en ;
+    rdfs:comment "Signature fn:remove in section 14.1.6. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "14.1.6" .
+
+fo31:fnReverse a fo31:SequenceFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:reverse" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:reverse"@en ;
+    rdfs:comment "Signature fn:reverse in section 14.1.7. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "14.1.7" .
+
+fo31:fnSubsequence a fo31:SequenceFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:subsequence" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:subsequence"@en ;
+    rdfs:comment "Signature fn:subsequence in section 14.1.8. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "14.1.8" .
+
+fo31:fnUnordered a fo31:SequenceFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:unordered" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:unordered"@en ;
+    rdfs:comment "Signature fn:unordered in section 14.1.9. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "14.1.9" .
+
+fo31:fnDistinctValues a fo31:SequenceFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:distinct-values" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:distinct-values"@en ;
+    rdfs:comment "Signature fn:distinct-values in section 14.2.1. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "14.2.1" .
+
+fo31:fnIndexOf a fo31:SequenceFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:index-of" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:index-of"@en ;
+    rdfs:comment "Signature fn:index-of in section 14.2.2. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "14.2.2" .
+
+fo31:fnDeepEqual a fo31:SequenceFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:deep-equal" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:deep-equal"@en ;
+    rdfs:comment "Signature fn:deep-equal in section 14.2.3. The body and the result table are not axioms of this individual. Pairwise comparison of nodes, maps, arrays, and function items is not an OWL axiom of this individual."@en ;
+    cov:clauseNumber "14.2.3" .
+
+fo31:fnZeroOrOne a fo31:SequenceFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:zero-or-one" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:zero-or-one"@en ;
+    rdfs:comment "Signature fn:zero-or-one in section 14.3.1. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "14.3.1" .
+
+fo31:fnOneOrMore a fo31:SequenceFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:one-or-more" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:one-or-more"@en ;
+    rdfs:comment "Signature fn:one-or-more in section 14.3.2. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "14.3.2" .
+
+fo31:fnExactlyOne a fo31:SequenceFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:exactly-one" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:exactly-one"@en ;
+    rdfs:comment "Signature fn:exactly-one in section 14.3.3. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "14.3.3" .
+
+fo31:fnCount a fo31:SequenceFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:count" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:count"@en ;
+    rdfs:comment "Signature fn:count in section 14.4.1. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "14.4.1" .
+
+fo31:fnAvg a fo31:SequenceFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:avg" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:avg"@en ;
+    rdfs:comment "Signature fn:avg in section 14.4.2. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "14.4.2" .
+
+fo31:fnMax a fo31:SequenceFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:max" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:max"@en ;
+    rdfs:comment "Signature fn:max in section 14.4.3. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "14.4.3" .
+
+fo31:fnMin a fo31:SequenceFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:min" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:min"@en ;
+    rdfs:comment "Signature fn:min in section 14.4.4. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "14.4.4" .
+
+fo31:fnSum a fo31:SequenceFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:sum" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:sum"@en ;
+    rdfs:comment "Signature fn:sum in section 14.4.5. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "14.4.5" .
+
+fo31:fnId a fo31:SequenceFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:id" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:id"@en ;
+    rdfs:comment "Signature fn:id in section 14.5.1. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "14.5.1" .
+
+fo31:fnElementWithId a fo31:SequenceFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:element-with-id" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:element-with-id"@en ;
+    rdfs:comment "Signature fn:element-with-id in section 14.5.2. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "14.5.2" .
+
+fo31:fnIdref a fo31:SequenceFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:idref" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:idref"@en ;
+    rdfs:comment "Signature fn:idref in section 14.5.3. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "14.5.3" .
+
+fo31:fnGenerateId a fo31:SequenceFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:generate-id" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:generate-id"@en ;
+    rdfs:comment "Signature fn:generate-id in section 14.5.4. The body and the result table are not axioms of this individual. A zero-argument form may read the focus. That form is not a second signature and is not a separate class."@en ;
+    cov:clauseNumber "14.5.4" .
+
+fo31:fnDoc a fo31:SequenceFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:doc" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:doc"@en ;
+    rdfs:comment "Signature fn:doc in section 14.6.1. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "14.6.1" .
+
+fo31:fnDocAvailable a fo31:SequenceFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:doc-available" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:doc-available"@en ;
+    rdfs:comment "Signature fn:doc-available in section 14.6.2. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "14.6.2" .
+
+fo31:fnCollection a fo31:SequenceFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:collection" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:collection"@en ;
+    rdfs:comment "Signature fn:collection in section 14.6.3. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "14.6.3" .
+
+fo31:fnUriCollection a fo31:SequenceFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:uri-collection" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:uri-collection"@en ;
+    rdfs:comment "Signature fn:uri-collection in section 14.6.4. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "14.6.4" .
+
+fo31:fnUnparsedText a fo31:SequenceFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:unparsed-text" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:unparsed-text"@en ;
+    rdfs:comment "Signature fn:unparsed-text in section 14.6.5. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "14.6.5" .
+
+fo31:fnUnparsedTextLines a fo31:SequenceFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:unparsed-text-lines" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:unparsed-text-lines"@en ;
+    rdfs:comment "Signature fn:unparsed-text-lines in section 14.6.6. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "14.6.6" .
+
+fo31:fnUnparsedTextAvailable a fo31:SequenceFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:unparsed-text-available" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:unparsed-text-available"@en ;
+    rdfs:comment "Signature fn:unparsed-text-available in section 14.6.7. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "14.6.7" .
+
+fo31:fnEnvironmentVariable a fo31:SequenceFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:environment-variable" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:environment-variable"@en ;
+    rdfs:comment "Signature fn:environment-variable in section 14.6.8. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "14.6.8" .
+
+fo31:fnAvailableEnvironmentVariables a fo31:SequenceFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:available-environment-variables" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:available-environment-variables"@en ;
+    rdfs:comment "Signature fn:available-environment-variables in section 14.6.9. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "14.6.9" .
+
+fo31:fnParseXml a fo31:SequenceFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:parse-xml" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:parse-xml"@en ;
+    rdfs:comment "Signature fn:parse-xml in section 14.7.1. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "14.7.1" .
+
+fo31:fnParseXmlFragment a fo31:SequenceFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:parse-xml-fragment" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:parse-xml-fragment"@en ;
+    rdfs:comment "Signature fn:parse-xml-fragment in section 14.7.2. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "14.7.2" .
+
+fo31:fnSerialize a fo31:SequenceFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:serialize" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:serialize"@en ;
+    rdfs:comment "Signature fn:serialize in section 14.7.3. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "14.7.3" .
+
+fo31:fnPosition a fo31:ContextFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:position" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:position"@en ;
+    rdfs:comment "Signature fn:position in section 15.1. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "15.1" .
+
+fo31:fnLast a fo31:ContextFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:last" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:last"@en ;
+    rdfs:comment "Signature fn:last in section 15.2. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "15.2" .
+
+fo31:fnCurrentDateTime a fo31:ContextFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:current-dateTime" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:current-dateTime"@en ;
+    rdfs:comment "Signature fn:current-dateTime in section 15.3. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "15.3" .
+
+fo31:fnCurrentDate a fo31:ContextFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:current-date" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:current-date"@en ;
+    rdfs:comment "Signature fn:current-date in section 15.4. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "15.4" .
+
+fo31:fnCurrentTime a fo31:ContextFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:current-time" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:current-time"@en ;
+    rdfs:comment "Signature fn:current-time in section 15.5. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "15.5" .
+
+fo31:fnImplicitTimezone a fo31:ContextFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:implicit-timezone" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:implicit-timezone"@en ;
+    rdfs:comment "Signature fn:implicit-timezone in section 15.6. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "15.6" .
+
+fo31:fnDefaultCollation a fo31:ContextFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:default-collation" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:default-collation"@en ;
+    rdfs:comment "Signature fn:default-collation in section 15.7. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "15.7" .
+
+fo31:fnDefaultLanguage a fo31:ContextFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:default-language" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:default-language"@en ;
+    rdfs:comment "Signature fn:default-language in section 15.8. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "15.8" .
+
+fo31:fnStaticBaseUri a fo31:ContextFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:static-base-uri" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:static-base-uri"@en ;
+    rdfs:comment "Signature fn:static-base-uri in section 15.9. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "15.9" .
+
+fo31:fnFunctionLookup a fo31:HigherOrderFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:function-lookup" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:function-lookup"@en ;
+    rdfs:comment "Signature fn:function-lookup in section 16.1.1. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "16.1.1" .
+
+fo31:fnFunctionName a fo31:HigherOrderFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:function-name" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:function-name"@en ;
+    rdfs:comment "Signature fn:function-name in section 16.1.2. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "16.1.2" .
+
+fo31:fnFunctionArity a fo31:HigherOrderFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:function-arity" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:function-arity"@en ;
+    rdfs:comment "Signature fn:function-arity in section 16.1.3. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "16.1.3" .
+
+fo31:fnForEach a fo31:HigherOrderFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:for-each" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:for-each"@en ;
+    rdfs:comment "Signature fn:for-each in section 16.2.1. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "16.2.1" .
+
+fo31:fnFilter a fo31:HigherOrderFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:filter" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:filter"@en ;
+    rdfs:comment "Signature fn:filter in section 16.2.2. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "16.2.2" .
+
+fo31:fnFoldLeft a fo31:HigherOrderFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:fold-left" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:fold-left"@en ;
+    rdfs:comment "Signature fn:fold-left in section 16.2.3. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "16.2.3" .
+
+fo31:fnFoldRight a fo31:HigherOrderFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:fold-right" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:fold-right"@en ;
+    rdfs:comment "Signature fn:fold-right in section 16.2.4. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "16.2.4" .
+
+fo31:fnForEachPair a fo31:HigherOrderFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:for-each-pair" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:for-each-pair"@en ;
+    rdfs:comment "Signature fn:for-each-pair in section 16.2.5. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "16.2.5" .
+
+fo31:fnSort a fo31:HigherOrderFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:sort" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:sort"@en ;
+    rdfs:comment "Signature fn:sort in section 16.2.6. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "16.2.6" .
+
+fo31:fnApply a fo31:HigherOrderFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:apply" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:apply"@en ;
+    rdfs:comment "Signature fn:apply in section 16.2.7. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "16.2.7" .
+
+fo31:fnLoadXqueryModule a fo31:HigherOrderFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:load-xquery-module" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:load-xquery-module"@en ;
+    rdfs:comment "Signature fn:load-xquery-module in section 16.3.1. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "16.3.1" .
+
+fo31:fnTransform a fo31:HigherOrderFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:transform" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:transform"@en ;
+    rdfs:comment "Signature fn:transform in section 16.3.2. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "16.3.2" .
+
+fo31:opSameKey a fo31:OperatorSignature ;
+    fo31:lexicalName "op:same-key" ;
+    fo31:usesPrefix fo31:opPrefix ;
+    rdfs:label "op:same-key"@en ;
+    rdfs:comment "Signature op:same-key in section 17.1.1. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "17.1.1" .
+
+fo31:mapMerge a fo31:MapFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "map:merge" ;
+    fo31:usesPrefix fo31:mapNamespace ;
+    rdfs:label "map:merge"@en ;
+    rdfs:comment "Signature map:merge in section 17.1.2. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "17.1.2" .
+
+fo31:mapSize a fo31:MapFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "map:size" ;
+    fo31:usesPrefix fo31:mapNamespace ;
+    rdfs:label "map:size"@en ;
+    rdfs:comment "Signature map:size in section 17.1.3. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "17.1.3" .
+
+fo31:mapKeys a fo31:MapFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "map:keys" ;
+    fo31:usesPrefix fo31:mapNamespace ;
+    rdfs:label "map:keys"@en ;
+    rdfs:comment "Signature map:keys in section 17.1.4. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "17.1.4" .
+
+fo31:mapContains a fo31:MapFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "map:contains" ;
+    fo31:usesPrefix fo31:mapNamespace ;
+    rdfs:label "map:contains"@en ;
+    rdfs:comment "Signature map:contains in section 17.1.5. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "17.1.5" .
+
+fo31:mapGet a fo31:MapFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "map:get" ;
+    fo31:usesPrefix fo31:mapNamespace ;
+    rdfs:label "map:get"@en ;
+    rdfs:comment "Signature map:get in section 17.1.6. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "17.1.6" .
+
+fo31:mapFind a fo31:MapFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "map:find" ;
+    fo31:usesPrefix fo31:mapNamespace ;
+    rdfs:label "map:find"@en ;
+    rdfs:comment "Signature map:find in section 17.1.7. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "17.1.7" .
+
+fo31:mapPut a fo31:MapFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "map:put" ;
+    fo31:usesPrefix fo31:mapNamespace ;
+    rdfs:label "map:put"@en ;
+    rdfs:comment "Signature map:put in section 17.1.8. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "17.1.8" .
+
+fo31:mapEntry a fo31:MapFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "map:entry" ;
+    fo31:usesPrefix fo31:mapNamespace ;
+    rdfs:label "map:entry"@en ;
+    rdfs:comment "Signature map:entry in section 17.1.9. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "17.1.9" .
+
+fo31:mapRemove a fo31:MapFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "map:remove" ;
+    fo31:usesPrefix fo31:mapNamespace ;
+    rdfs:label "map:remove"@en ;
+    rdfs:comment "Signature map:remove in section 17.1.10. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "17.1.10" .
+
+fo31:mapForEach a fo31:MapFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "map:for-each" ;
+    fo31:usesPrefix fo31:mapNamespace ;
+    rdfs:label "map:for-each"@en ;
+    rdfs:comment "Signature map:for-each in section 17.1.11. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "17.1.11" .
+
+fo31:arraySize a fo31:ArrayFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "array:size" ;
+    fo31:usesPrefix fo31:arrayNamespace ;
+    rdfs:label "array:size"@en ;
+    rdfs:comment "Signature array:size in section 17.3.1. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "17.3.1" .
+
+fo31:arrayGet a fo31:ArrayFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "array:get" ;
+    fo31:usesPrefix fo31:arrayNamespace ;
+    rdfs:label "array:get"@en ;
+    rdfs:comment "Signature array:get in section 17.3.2. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "17.3.2" .
+
+fo31:arrayPut a fo31:ArrayFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "array:put" ;
+    fo31:usesPrefix fo31:arrayNamespace ;
+    rdfs:label "array:put"@en ;
+    rdfs:comment "Signature array:put in section 17.3.3. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "17.3.3" .
+
+fo31:arrayAppend a fo31:ArrayFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "array:append" ;
+    fo31:usesPrefix fo31:arrayNamespace ;
+    rdfs:label "array:append"@en ;
+    rdfs:comment "Signature array:append in section 17.3.4. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "17.3.4" .
+
+fo31:arraySubarray a fo31:ArrayFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "array:subarray" ;
+    fo31:usesPrefix fo31:arrayNamespace ;
+    rdfs:label "array:subarray"@en ;
+    rdfs:comment "Signature array:subarray in section 17.3.5. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "17.3.5" .
+
+fo31:arrayRemove a fo31:ArrayFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "array:remove" ;
+    fo31:usesPrefix fo31:arrayNamespace ;
+    rdfs:label "array:remove"@en ;
+    rdfs:comment "Signature array:remove in section 17.3.6. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "17.3.6" .
+
+fo31:arrayInsertBefore a fo31:ArrayFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "array:insert-before" ;
+    fo31:usesPrefix fo31:arrayNamespace ;
+    rdfs:label "array:insert-before"@en ;
+    rdfs:comment "Signature array:insert-before in section 17.3.7. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "17.3.7" .
+
+fo31:arrayHead a fo31:ArrayFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "array:head" ;
+    fo31:usesPrefix fo31:arrayNamespace ;
+    rdfs:label "array:head"@en ;
+    rdfs:comment "Signature array:head in section 17.3.8. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "17.3.8" .
+
+fo31:arrayTail a fo31:ArrayFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "array:tail" ;
+    fo31:usesPrefix fo31:arrayNamespace ;
+    rdfs:label "array:tail"@en ;
+    rdfs:comment "Signature array:tail in section 17.3.9. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "17.3.9" .
+
+fo31:arrayReverse a fo31:ArrayFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "array:reverse" ;
+    fo31:usesPrefix fo31:arrayNamespace ;
+    rdfs:label "array:reverse"@en ;
+    rdfs:comment "Signature array:reverse in section 17.3.10. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "17.3.10" .
+
+fo31:arrayJoin a fo31:ArrayFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "array:join" ;
+    fo31:usesPrefix fo31:arrayNamespace ;
+    rdfs:label "array:join"@en ;
+    rdfs:comment "Signature array:join in section 17.3.11. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "17.3.11" .
+
+fo31:arrayForEach a fo31:ArrayFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "array:for-each" ;
+    fo31:usesPrefix fo31:arrayNamespace ;
+    rdfs:label "array:for-each"@en ;
+    rdfs:comment "Signature array:for-each in section 17.3.12. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "17.3.12" .
+
+fo31:arrayFilter a fo31:ArrayFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "array:filter" ;
+    fo31:usesPrefix fo31:arrayNamespace ;
+    rdfs:label "array:filter"@en ;
+    rdfs:comment "Signature array:filter in section 17.3.13. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "17.3.13" .
+
+fo31:arrayFoldLeft a fo31:ArrayFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "array:fold-left" ;
+    fo31:usesPrefix fo31:arrayNamespace ;
+    rdfs:label "array:fold-left"@en ;
+    rdfs:comment "Signature array:fold-left in section 17.3.14. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "17.3.14" .
+
+fo31:arrayFoldRight a fo31:ArrayFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "array:fold-right" ;
+    fo31:usesPrefix fo31:arrayNamespace ;
+    rdfs:label "array:fold-right"@en ;
+    rdfs:comment "Signature array:fold-right in section 17.3.15. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "17.3.15" .
+
+fo31:arrayForEachPair a fo31:ArrayFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "array:for-each-pair" ;
+    fo31:usesPrefix fo31:arrayNamespace ;
+    rdfs:label "array:for-each-pair"@en ;
+    rdfs:comment "Signature array:for-each-pair in section 17.3.16. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "17.3.16" .
+
+fo31:arraySort a fo31:ArrayFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "array:sort" ;
+    fo31:usesPrefix fo31:arrayNamespace ;
+    rdfs:label "array:sort"@en ;
+    rdfs:comment "Signature array:sort in section 17.3.17. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "17.3.17" .
+
+fo31:arrayFlatten a fo31:ArrayFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "array:flatten" ;
+    fo31:usesPrefix fo31:arrayNamespace ;
+    rdfs:label "array:flatten"@en ;
+    rdfs:comment "Signature array:flatten in section 17.3.18. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "17.3.18" .
+
+fo31:fnParseJson a fo31:JsonFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:parse-json" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:parse-json"@en ;
+    rdfs:comment "Signature fn:parse-json in section 17.5.1. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "17.5.1" .
+
+fo31:fnJsonDoc a fo31:JsonFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:json-doc" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:json-doc"@en ;
+    rdfs:comment "Signature fn:json-doc in section 17.5.2. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "17.5.2" .
+
+fo31:fnJsonToXml a fo31:JsonFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:json-to-xml" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:json-to-xml"@en ;
+    rdfs:comment "Signature fn:json-to-xml in section 17.5.3. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "17.5.3" .
+
+fo31:fnXmlToJson a fo31:JsonFunction , fo31:FunctionSignature , xdm:FunctionItem ;
+    fo31:lexicalName "fn:xml-to-json" ;
+    fo31:usesPrefix fo31:fnNamespace ;
+    rdfs:label "fn:xml-to-json"@en ;
+    rdfs:comment "Signature fn:xml-to-json in section 17.5.4. The body and the result table are not axioms of this individual."@en ;
+    cov:clauseNumber "17.5.4" .
+
+fo31:functionLibrary fo31:definesSignature
+    fo31:fnNodeName ,
+    fo31:fnNilled ,
+    fo31:fnString ,
+    fo31:fnData ,
+    fo31:fnBaseUri ,
+    fo31:fnDocumentUri ,
+    fo31:fnError ,
+    fo31:fnTrace ,
+    fo31:opNumericAdd ,
+    fo31:opNumericSubtract ,
+    fo31:opNumericMultiply ,
+    fo31:opNumericDivide ,
+    fo31:opNumericIntegerDivide ,
+    fo31:opNumericMod ,
+    fo31:opNumericUnaryPlus ,
+    fo31:opNumericUnaryMinus ,
+    fo31:opNumericEqual ,
+    fo31:opNumericLessThan ,
+    fo31:opNumericGreaterThan ,
+    fo31:fnAbs ,
+    fo31:fnCeiling ,
+    fo31:fnFloor ,
+    fo31:fnRound ,
+    fo31:fnRoundHalfToEven ,
+    fo31:fnNumber ,
+    fo31:fnFormatInteger ,
+    fo31:fnFormatNumber ,
+    fo31:mathPi ,
+    fo31:mathExp ,
+    fo31:mathExp10 ,
+    fo31:mathLog ,
+    fo31:mathLog10 ,
+    fo31:mathPow ,
+    fo31:mathSqrt ,
+    fo31:mathSin ,
+    fo31:mathCos ,
+    fo31:mathTan ,
+    fo31:mathAsin ,
+    fo31:mathAcos ,
+    fo31:mathAtan ,
+    fo31:mathAtan2 ,
+    fo31:fnRandomNumberGenerator ,
+    fo31:fnCodepointsToString ,
+    fo31:fnStringToCodepoints ,
+    fo31:fnCompare ,
+    fo31:fnCodepointEqual ,
+    fo31:fnCollationKey ,
+    fo31:fnContainsToken ,
+    fo31:fnConcat ,
+    fo31:fnStringJoin ,
+    fo31:fnSubstring ,
+    fo31:fnStringLength ,
+    fo31:fnNormalizeSpace ,
+    fo31:fnNormalizeUnicode ,
+    fo31:fnUpperCase ,
+    fo31:fnLowerCase ,
+    fo31:fnTranslate ,
+    fo31:fnContains ,
+    fo31:fnStartsWith ,
+    fo31:fnEndsWith ,
+    fo31:fnSubstringBefore ,
+    fo31:fnSubstringAfter ,
+    fo31:fnMatches ,
+    fo31:fnReplace ,
+    fo31:fnTokenize ,
+    fo31:fnAnalyzeString ,
+    fo31:fnResolveUri ,
+    fo31:fnEncodeForUri ,
+    fo31:fnIriToUri ,
+    fo31:fnEscapeHtmlUri ,
+    fo31:fnTrue ,
+    fo31:fnFalse ,
+    fo31:opBooleanEqual ,
+    fo31:opBooleanLessThan ,
+    fo31:opBooleanGreaterThan ,
+    fo31:fnBoolean ,
+    fo31:fnNot ,
+    fo31:opYearMonthDurationLessThan ,
+    fo31:opYearMonthDurationGreaterThan ,
+    fo31:opDayTimeDurationLessThan ,
+    fo31:opDayTimeDurationGreaterThan ,
+    fo31:opDurationEqual ,
+    fo31:fnYearsFromDuration ,
+    fo31:fnMonthsFromDuration ,
+    fo31:fnDaysFromDuration ,
+    fo31:fnHoursFromDuration ,
+    fo31:fnMinutesFromDuration ,
+    fo31:fnSecondsFromDuration ,
+    fo31:opAddYearMonthDurations ,
+    fo31:opSubtractYearMonthDurations ,
+    fo31:opMultiplyYearMonthDuration ,
+    fo31:opDivideYearMonthDuration ,
+    fo31:opDivideYearMonthDurationByYearMonthDuration ,
+    fo31:opAddDayTimeDurations ,
+    fo31:opSubtractDayTimeDurations ,
+    fo31:opMultiplyDayTimeDuration ,
+    fo31:opDivideDayTimeDuration ,
+    fo31:opDivideDayTimeDurationByDayTimeDuration ,
+    fo31:fnDateTime ,
+    fo31:opDateTimeEqual ,
+    fo31:opDateTimeLessThan ,
+    fo31:opDateTimeGreaterThan ,
+    fo31:opDateEqual ,
+    fo31:opDateLessThan ,
+    fo31:opDateGreaterThan ,
+    fo31:opTimeEqual ,
+    fo31:opTimeLessThan ,
+    fo31:opTimeGreaterThan ,
+    fo31:opGYearMonthEqual ,
+    fo31:opGYearEqual ,
+    fo31:opGMonthDayEqual ,
+    fo31:opGMonthEqual ,
+    fo31:opGDayEqual ,
+    fo31:fnYearFromDateTime ,
+    fo31:fnMonthFromDateTime ,
+    fo31:fnDayFromDateTime ,
+    fo31:fnHoursFromDateTime ,
+    fo31:fnMinutesFromDateTime ,
+    fo31:fnSecondsFromDateTime ,
+    fo31:fnTimezoneFromDateTime ,
+    fo31:fnYearFromDate ,
+    fo31:fnMonthFromDate ,
+    fo31:fnDayFromDate ,
+    fo31:fnTimezoneFromDate ,
+    fo31:fnHoursFromTime ,
+    fo31:fnMinutesFromTime ,
+    fo31:fnSecondsFromTime ,
+    fo31:fnTimezoneFromTime ,
+    fo31:fnAdjustDateTimeToTimezone ,
+    fo31:fnAdjustDateToTimezone ,
+    fo31:fnAdjustTimeToTimezone ,
+    fo31:opSubtractDateTimes ,
+    fo31:opSubtractDates ,
+    fo31:opSubtractTimes ,
+    fo31:opAddYearMonthDurationToDateTime ,
+    fo31:opAddDayTimeDurationToDateTime ,
+    fo31:opSubtractYearMonthDurationFromDateTime ,
+    fo31:opSubtractDayTimeDurationFromDateTime ,
+    fo31:opAddYearMonthDurationToDate ,
+    fo31:opAddDayTimeDurationToDate ,
+    fo31:opSubtractYearMonthDurationFromDate ,
+    fo31:opSubtractDayTimeDurationFromDate ,
+    fo31:opAddDayTimeDurationToTime ,
+    fo31:opSubtractDayTimeDurationFromTime ,
+    fo31:fnFormatDateTime ,
+    fo31:fnFormatDate ,
+    fo31:fnFormatTime ,
+    fo31:fnParseIetfDate ,
+    fo31:fnResolveQName ,
+    fo31:fnQName ,
+    fo31:opQNameEqual ,
+    fo31:fnPrefixFromQName ,
+    fo31:fnLocalNameFromQName ,
+    fo31:fnNamespaceUriFromQName ,
+    fo31:fnNamespaceUriForPrefix ,
+    fo31:fnInScopePrefixes ,
+    fo31:opHexBinaryEqual ,
+    fo31:opHexBinaryLessThan ,
+    fo31:opHexBinaryGreaterThan ,
+    fo31:opBase64BinaryEqual ,
+    fo31:opBase64BinaryLessThan ,
+    fo31:opBase64BinaryGreaterThan ,
+    fo31:opNOTATIONEqual ,
+    fo31:fnName ,
+    fo31:fnLocalName ,
+    fo31:fnNamespaceUri ,
+    fo31:fnLang ,
+    fo31:fnRoot ,
+    fo31:fnPath ,
+    fo31:fnHasChildren ,
+    fo31:fnInnermost ,
+    fo31:fnOutermost ,
+    fo31:fnEmpty ,
+    fo31:fnExists ,
+    fo31:fnHead ,
+    fo31:fnTail ,
+    fo31:fnInsertBefore ,
+    fo31:fnRemove ,
+    fo31:fnReverse ,
+    fo31:fnSubsequence ,
+    fo31:fnUnordered ,
+    fo31:fnDistinctValues ,
+    fo31:fnIndexOf ,
+    fo31:fnDeepEqual ,
+    fo31:fnZeroOrOne ,
+    fo31:fnOneOrMore ,
+    fo31:fnExactlyOne ,
+    fo31:fnCount ,
+    fo31:fnAvg ,
+    fo31:fnMax ,
+    fo31:fnMin ,
+    fo31:fnSum ,
+    fo31:fnId ,
+    fo31:fnElementWithId ,
+    fo31:fnIdref ,
+    fo31:fnGenerateId ,
+    fo31:fnDoc ,
+    fo31:fnDocAvailable ,
+    fo31:fnCollection ,
+    fo31:fnUriCollection ,
+    fo31:fnUnparsedText ,
+    fo31:fnUnparsedTextLines ,
+    fo31:fnUnparsedTextAvailable ,
+    fo31:fnEnvironmentVariable ,
+    fo31:fnAvailableEnvironmentVariables ,
+    fo31:fnParseXml ,
+    fo31:fnParseXmlFragment ,
+    fo31:fnSerialize ,
+    fo31:fnPosition ,
+    fo31:fnLast ,
+    fo31:fnCurrentDateTime ,
+    fo31:fnCurrentDate ,
+    fo31:fnCurrentTime ,
+    fo31:fnImplicitTimezone ,
+    fo31:fnDefaultCollation ,
+    fo31:fnDefaultLanguage ,
+    fo31:fnStaticBaseUri ,
+    fo31:fnFunctionLookup ,
+    fo31:fnFunctionName ,
+    fo31:fnFunctionArity ,
+    fo31:fnForEach ,
+    fo31:fnFilter ,
+    fo31:fnFoldLeft ,
+    fo31:fnFoldRight ,
+    fo31:fnForEachPair ,
+    fo31:fnSort ,
+    fo31:fnApply ,
+    fo31:fnLoadXqueryModule ,
+    fo31:fnTransform ,
+    fo31:opSameKey ,
+    fo31:mapMerge ,
+    fo31:mapSize ,
+    fo31:mapKeys ,
+    fo31:mapContains ,
+    fo31:mapGet ,
+    fo31:mapFind ,
+    fo31:mapPut ,
+    fo31:mapEntry ,
+    fo31:mapRemove ,
+    fo31:mapForEach ,
+    fo31:arraySize ,
+    fo31:arrayGet ,
+    fo31:arrayPut ,
+    fo31:arrayAppend ,
+    fo31:arraySubarray ,
+    fo31:arrayRemove ,
+    fo31:arrayInsertBefore ,
+    fo31:arrayHead ,
+    fo31:arrayTail ,
+    fo31:arrayReverse ,
+    fo31:arrayJoin ,
+    fo31:arrayForEach ,
+    fo31:arrayFilter ,
+    fo31:arrayFoldLeft ,
+    fo31:arrayFoldRight ,
+    fo31:arrayForEachPair ,
+    fo31:arraySort ,
+    fo31:arrayFlatten ,
+    fo31:fnParseJson ,
+    fo31:fnJsonDoc ,
+    fo31:fnJsonToXml ,
+    fo31:fnXmlToJson .
+
