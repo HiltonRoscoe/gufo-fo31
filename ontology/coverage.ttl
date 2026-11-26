@@ -1,0 +1,9 @@
+@prefix fo31: <https://hiltonroscoe.com/ns/gufo/xpath-functions#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xpath-functions#coverage> a owl:Ontology ;
+    dc:title "gUFO Functions and Operators 3.1 clause coverage"@en ;
+    rdfs:comment "Scaffold. No leaf yet. Not part of the reasoned ontology."@en .
