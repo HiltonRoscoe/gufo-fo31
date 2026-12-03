@@ -1,0 +1,15 @@
+context ExistsTest
+
+sets
+  Sequence
+  Phase
+
+constants
+  pending
+  existsTrue
+  existsFalse
+
+axioms
+  @phases partition(Phase,{pending},{existsTrue},{existsFalse})
+
+end

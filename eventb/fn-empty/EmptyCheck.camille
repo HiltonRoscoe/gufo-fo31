@@ -1,0 +1,30 @@
+machine EmptyCheck
+
+sees EmptyTest
+
+variables
+  phase
+
+invariants
+  @phase_ty phase∈Phase
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+  end
+
+  event checkEmpty
+  any
+    arg
+    empty
+  where
+    @g1 phase=pending
+    @g2 arg∈Sequence
+    @g3 empty∈BOOL
+  then
+    @a1 phase:∈{emptyTrue,emptyFalse}
+  end
+
+end

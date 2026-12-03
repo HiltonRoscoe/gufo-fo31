@@ -1,0 +1,139 @@
+machine ApplySignature_flag
+
+refines ApplySignature
+
+sees FunctionApply
+
+variables
+  phase
+  failedFlag
+
+invariants
+  @phase_ty phase∈Phase
+  @failedFlag_ty failedFlag∈BOOL
+  @glue_failedFlag phase=failed⇔failedFlag=TRUE
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+    @a2 failedFlag ≔ FALSE
+  end
+
+  event apply_value
+  refines apply
+  any
+    signature
+    argument
+    processor
+    result
+  where
+    @g1 phase=pending
+    @g2 signature∈Signature
+    @g3 argument∈Sequence
+    @g4 processor∈Processor
+    @g5 result∈Sequence
+  then
+    @a1 phase ≔ valued
+    @a2 failedFlag ≔ FALSE
+  end
+
+  event apply_error
+  refines apply
+  any
+    signature
+    argument
+    processor
+  where
+    @g1 phase=pending
+    @g2 signature∈Signature
+    @g3 argument∈Sequence
+    @g4 processor∈Processor
+  then
+    @a1 phase ≔ failed
+    @a2 failedFlag ≔ TRUE
+  end
+
+  event collation_unsupported
+  refines apply
+  any
+    signature
+    argument
+    processor
+    collation
+    supported
+  where
+    @g1 phase=pending
+    @g2 signature∈Signature
+    @g3 argument∈Sequence
+    @g4 processor∈Processor
+    @g5 collation∈Collation
+    @g6 supported∈BOOL
+    @g7 supported=FALSE
+  then
+    @a1 phase ≔ failed
+    @a2 failedFlag ≔ TRUE
+  end
+
+  event collation_unresolved
+  refines apply
+  any
+    signature
+    argument
+    processor
+    unresolved
+  where
+    @g1 phase=pending
+    @g2 signature∈Signature
+    @g3 argument∈Sequence
+    @g4 processor∈Processor
+    @g5 unresolved∈BOOL
+    @g6 unresolved=TRUE
+  then
+    @a1 phase ≔ failed
+    @a2 failedFlag ≔ TRUE
+  end
+
+  event unary_plus
+  refines apply
+  any
+    signature
+    argument
+    processor
+    result
+  where
+    @g1 phase=pending
+    @g2 signature∈Signature
+    @g3 argument∈Sequence
+    @g4 processor∈Processor
+    @g5 result∈Sequence
+    @g6 result=argument
+  then
+    @a1 phase ≔ valued
+    @a2 failedFlag ≔ FALSE
+  end
+
+  event decimal_overflow
+  refines apply
+  any
+    signature
+    argument
+    processor
+    decimal
+    overflow
+  where
+    @g1 phase=pending
+    @g2 signature∈Signature
+    @g3 argument∈Sequence
+    @g4 processor∈Processor
+    @g5 decimal∈BOOL
+    @g6 decimal=TRUE
+    @g7 overflow∈BOOL
+    @g8 overflow=TRUE
+  then
+    @a1 phase ≔ failed
+    @a2 failedFlag ≔ TRUE
+  end
+
+end

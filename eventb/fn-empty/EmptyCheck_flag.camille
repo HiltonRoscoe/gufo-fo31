@@ -1,0 +1,54 @@
+machine EmptyCheck_flag
+
+refines EmptyCheck
+
+sees EmptyTest
+
+variables
+  phase
+  emptyTrueFlag
+
+invariants
+  @phase_ty phase∈Phase
+  @emptyTrueFlag_ty emptyTrueFlag∈BOOL
+  @glue_emptyTrueFlag phase=emptyTrue⇔emptyTrueFlag=TRUE
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+    @a2 emptyTrueFlag ≔ FALSE
+  end
+
+  event empty_yes
+  refines checkEmpty
+  any
+    arg
+    empty
+  where
+    @g1 phase=pending
+    @g2 arg∈Sequence
+    @g3 empty∈BOOL
+    @g4 empty=TRUE
+  then
+    @a1 phase ≔ emptyTrue
+    @a2 emptyTrueFlag ≔ TRUE
+  end
+
+  event empty_no
+  refines checkEmpty
+  any
+    arg
+    empty
+  where
+    @g1 phase=pending
+    @g2 arg∈Sequence
+    @g3 empty∈BOOL
+    @g4 empty=FALSE
+  then
+    @a1 phase ≔ emptyFalse
+    @a2 emptyTrueFlag ≔ FALSE
+  end
+
+end

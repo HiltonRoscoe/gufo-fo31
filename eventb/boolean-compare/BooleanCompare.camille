@@ -1,0 +1,13 @@
+context BooleanCompare
+
+sets
+  Phase
+
+constants
+  pending
+  comparedTrue
+
+axioms
+  @phases partition(Phase,{pending},{comparedTrue})
+
+end
