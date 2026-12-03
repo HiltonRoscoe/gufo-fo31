@@ -1,0 +1,30 @@
+machine CompareBooleans
+
+sees BooleanCompare
+
+variables
+  phase
+
+invariants
+  @phase_ty phase∈Phase
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+  end
+
+  event compare
+  any
+    left
+    right
+  where
+    @g1 phase=pending
+    @g2 left∈BOOL
+    @g3 right∈BOOL
+  then
+    @a1 phase ≔ comparedTrue
+  end
+
+end

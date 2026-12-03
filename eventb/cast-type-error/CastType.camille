@@ -1,0 +1,15 @@
+context CastType
+
+sets
+  Sequence
+  Datatype
+  Phase
+
+constants
+  pending
+  typeError
+
+axioms
+  @phases partition(Phase,{pending},{typeError})
+
+end

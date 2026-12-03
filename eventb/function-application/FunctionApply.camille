@@ -1,0 +1,18 @@
+context FunctionApply
+
+sets
+  Signature
+  Sequence
+  Processor
+  Collation
+  Phase
+
+constants
+  pending
+  valued
+  failed
+
+axioms
+  @phases partition(Phase,{pending},{valued},{failed})
+
+end

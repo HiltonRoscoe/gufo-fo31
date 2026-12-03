@@ -1,0 +1,1038 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix fo31: <https://hiltonroscoe.com/ns/gufo/xpath-functions#> .
+
+# Sentences of XPath and XQuery Functions and Operators 3.1 considered for Rodin.
+# Not part of the reasoned ontology. The library module does not import this
+# document or the vocabulary.
+# Appendix B, the error summary, has no row. An error code is not a passage.
+
+<https://hiltonroscoe.com/ns/gufo/xpath-functions#eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    rdfs:label "Functions and Operators 3.1 Event-B coverage"@en ;
+    rdfs:comment "Sentences of XPath and XQuery Functions and Operators 3.1 considered for Rodin. Developments are the directories under eventb/. The spine https://hiltonroscoe.com/ns/gufo/xpath-functions# declares no domain class, so no machine is published at the spine IRI. Domain classes are in https://hiltonroscoe.com/ns/gufo/xpath-functions#library. That document imports gUFO, markup, the XPath 3.1 spine, and the XDM spine. XPath 3.1 machines, including cast-empty, and the XDM construction machines are not restated."@en .
+
+fo31:EventB-apply-set-Signature a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.4" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/xpath-functions#Signature> ;
+    ebcov:rodinComponent "FunctionApply.buc" ;
+    ebcov:rodinElement "Signature" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath-functions#Signature; class: fo31:Signature; claim: carrier set. The set is a signature the call selects. It is not the call."@en ;
+    rdfs:label "Signature carrier"@en .
+
+fo31:EventB-apply-set-Sequence a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.4" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/xdm#Sequence> ;
+    ebcov:rodinComponent "FunctionApply.buc" ;
+    ebcov:rodinElement "Sequence" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Sequence; class: xdm:Sequence; claim: carrier set. The set is the argument sequence and the result sequence. It is imported from XDM and is not redeclared."@en ;
+    rdfs:label "Sequence carrier"@en .
+
+fo31:EventB-apply-set-Processor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.4" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/xpath31#XPathProcessor> ;
+    ebcov:rodinComponent "FunctionApply.buc" ;
+    ebcov:rodinElement "Processor" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath31#XPathProcessor; class: xpath31:XPathProcessor; claim: carrier set. The set is the processor that performs the call. It is imported from XPath 3.1 and is not redeclared."@en ;
+    rdfs:label "Processor carrier"@en .
+
+fo31:EventB-apply-set-Collation a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.4" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/xpath-functions#Collation> ;
+    ebcov:rodinComponent "FunctionApply.buc" ;
+    ebcov:rodinElement "Collation" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath-functions#Collation; class: fo31:Collation; claim: carrier set. The set is a collation a call may select."@en ;
+    rdfs:label "Collation carrier"@en .
+
+fo31:EventB-apply-set-Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.4" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "FunctionApply.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: machine state; claim: carrier set. Axiom phases partitions Phase into pending, valued, and failed. The constants are machine state and not a gUFO class."@en ;
+    rdfs:label "Phase carrier"@en .
+
+fo31:EventB-apply-axiom-phases a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.4" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "FunctionApply.buc" ;
+    ebcov:rodinElement "phases" ;
+    ebcov:rationale "event: none; carrier: none; class: machine state; claim: phase partition. The axiom is partition(Phase,{pending},{valued},{failed}). The members are machine state and not a gUFO class."@en ;
+    rdfs:label "phase partition"@en .
+
+fo31:EventB-apply-var-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.4" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "ApplySignature.bum" ;
+    ebcov:rodinElement "phase" ;
+    ebcov:rationale "event: none; carrier: none; class: machine state; claim: phase variable. The variable records the phase. It is machine state and not a gUFO class."@en ;
+    rdfs:label "phase variable"@en .
+
+fo31:EventB-apply-flag-failedFlag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ApplySignature_flag.bum" ;
+    ebcov:rodinElement "failedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: machine state; claim: flag failedFlag. The variable is the concrete flag for one phase. It is machine state and not a gUFO class."@en ;
+    rdfs:label "failedFlag"@en .
+
+fo31:EventB-apply-glue-glue_failedFlag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ApplySignature_flag.bum" ;
+    ebcov:rodinElement "glue_failedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: machine state; claim: gluing invariant. The invariant is phase=failed⇔failedFlag=TRUE. The flag is not a second class."@en ;
+    rdfs:label "glue_failedFlag"@en .
+
+fo31:EventB-apply-apply a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.4" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/xdm#Sequence> ;
+    ebcov:rodinComponent "ApplySignature.bum" ;
+    ebcov:rodinElement "apply" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "signature∈Signature" ;
+    ebcov:guard "argument∈Sequence" ;
+    ebcov:guard "processor∈Processor" ;
+    ebcov:action "phase:∈{valued,failed}" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#FunctionApplication; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Sequence; class: FunctionApplication; claim: behavioral transition. Clause 1.4 applies the signature rules in written order, and an error condition takes precedence over a value. From pending the phase becomes valued or failed. The computed value is not this action."@en ;
+    rdfs:label "apply"@en .
+
+fo31:EventB-apply-apply_value a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/xdm#Sequence> ;
+    ebcov:rodinComponent "ApplySignature_flag.bum" ;
+    ebcov:rodinElement "apply_value" ;
+    ebcov:refines "apply" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "signature∈Signature" ;
+    ebcov:guard "argument∈Sequence" ;
+    ebcov:guard "processor∈Processor" ;
+    ebcov:guard "result∈Sequence" ;
+    ebcov:action "phase ≔ valued" ;
+    ebcov:action "failedFlag ≔ FALSE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#FunctionApplication; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Sequence; class: FunctionApplication; claim: behavioral transition. The call obtains one result sequence and the phase is valued. The failure flag stays false. The sequence parameter is that result and is not a second class."@en ;
+    rdfs:label "apply_value"@en .
+
+fo31:EventB-apply-apply_error a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ApplySignature_flag.bum" ;
+    ebcov:rodinElement "apply_error" ;
+    ebcov:refines "apply" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "signature∈Signature" ;
+    ebcov:guard "argument∈Sequence" ;
+    ebcov:guard "processor∈Processor" ;
+    ebcov:action "phase ≔ failed" ;
+    ebcov:action "failedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#FunctionApplication; carrier: none; class: FunctionApplication; claim: behavioral transition. An error condition takes precedence, so the phase is failed. The flag records that outcome. It is not an error class, and the error code stays off this event."@en ;
+    rdfs:label "apply_error"@en .
+
+fo31:EventB-apply-collation_unsupported a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.3.5" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/xpath-functions#Collation> ;
+    ebcov:rodinComponent "ApplySignature_flag.bum" ;
+    ebcov:rodinElement "collation_unsupported" ;
+    ebcov:refines "apply" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "signature∈Signature" ;
+    ebcov:guard "argument∈Sequence" ;
+    ebcov:guard "processor∈Processor" ;
+    ebcov:guard "collation∈Collation" ;
+    ebcov:guard "supported∈BOOL" ;
+    ebcov:guard "supported=FALSE" ;
+    ebcov:action "phase ≔ failed" ;
+    ebcov:action "failedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#FunctionApplication; carrier: https://hiltonroscoe.com/ns/gufo/xpath-functions#Collation; class: FunctionApplication; claim: behavioral transition. Clause 5.3.5: a collation that the implementation does not support ends the call failed. The support test is the boolean parameter stated false. This is the same failed outcome as the call."@en ;
+    rdfs:label "collation_unsupported"@en .
+
+fo31:EventB-apply-collation_unresolved a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.3.5" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/xpath-functions#Collation> ;
+    ebcov:rodinComponent "ApplySignature_flag.bum" ;
+    ebcov:rodinElement "collation_unresolved" ;
+    ebcov:refines "apply" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "signature∈Signature" ;
+    ebcov:guard "argument∈Sequence" ;
+    ebcov:guard "processor∈Processor" ;
+    ebcov:guard "unresolved∈BOOL" ;
+    ebcov:guard "unresolved=TRUE" ;
+    ebcov:action "phase ≔ failed" ;
+    ebcov:action "failedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#FunctionApplication; carrier: https://hiltonroscoe.com/ns/gufo/xpath-functions#Collation; class: FunctionApplication; claim: behavioral transition. Clause 5.3.5: a relative collation URI that cannot be resolved ends the call failed. The unresolved test is the boolean parameter stated true."@en ;
+    rdfs:label "collation_unresolved"@en .
+
+fo31:EventB-apply-unary_plus a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2.7" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/xdm#Sequence> ;
+    ebcov:rodinComponent "ApplySignature_flag.bum" ;
+    ebcov:rodinElement "unary_plus" ;
+    ebcov:refines "apply" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "signature∈Signature" ;
+    ebcov:guard "argument∈Sequence" ;
+    ebcov:guard "processor∈Processor" ;
+    ebcov:guard "result∈Sequence" ;
+    ebcov:guard "result=argument" ;
+    ebcov:action "phase ≔ valued" ;
+    ebcov:action "failedFlag ≔ FALSE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#FunctionApplication; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Sequence; class: FunctionApplication; claim: behavioral transition. Clause 4.2.7: op:numeric-unary-plus returns its operand, so the result sequence is the argument sequence and the phase is valued."@en ;
+    rdfs:label "unary_plus"@en .
+
+fo31:EventB-apply-decimal_overflow a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ApplySignature_flag.bum" ;
+    ebcov:rodinElement "decimal_overflow" ;
+    ebcov:refines "apply" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "signature∈Signature" ;
+    ebcov:guard "argument∈Sequence" ;
+    ebcov:guard "processor∈Processor" ;
+    ebcov:guard "decimal∈BOOL" ;
+    ebcov:guard "decimal=TRUE" ;
+    ebcov:guard "overflow∈BOOL" ;
+    ebcov:guard "overflow=TRUE" ;
+    ebcov:action "phase ≔ failed" ;
+    ebcov:action "failedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#FunctionApplication; carrier: none; class: FunctionApplication; claim: behavioral transition. Clause 4.2: an xs:decimal operation that overflows must raise an error, so the call ends failed. Float and double overflow are not this event."@en ;
+    rdfs:label "decimal_overflow"@en .
+
+fo31:EventB-collation-set-Collation a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.3.5" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/xpath-functions#Collation> ;
+    ebcov:rodinComponent "CollationChoice.buc" ;
+    ebcov:rodinElement "Collation" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath-functions#Collation; class: fo31:Collation; claim: carrier set. The set is the collation being chosen."@en ;
+    rdfs:label "Collation carrier"@en .
+
+fo31:EventB-collation-set-Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.3.5" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "CollationChoice.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: machine state; claim: carrier set. Axiom phases partitions Phase into pending and chosen. The constants are machine state and not a gUFO class. Chosen is not the valued or failed outcome of the call."@en ;
+    rdfs:label "Phase carrier"@en .
+
+fo31:EventB-collation-axiom-phases a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.3.5" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "CollationChoice.buc" ;
+    ebcov:rodinElement "phases" ;
+    ebcov:rationale "event: none; carrier: none; class: machine state; claim: phase partition. The axiom is partition(Phase,{pending},{chosen}). The members are machine state and not a gUFO class."@en ;
+    rdfs:label "phase partition"@en .
+
+fo31:EventB-collation-var-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.3.5" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "ChooseCollation.bum" ;
+    ebcov:rodinElement "phase" ;
+    ebcov:rationale "event: none; carrier: none; class: machine state; claim: phase variable. The variable records the phase. It is machine state and not a gUFO class."@en ;
+    rdfs:label "phase variable"@en .
+
+fo31:EventB-collation-flag-chosenFlag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.3.5" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ChooseCollation_flag.bum" ;
+    ebcov:rodinElement "chosenFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: machine state; claim: flag chosenFlag. The variable is the concrete flag for one phase. It is machine state and not a gUFO class."@en ;
+    rdfs:label "chosenFlag"@en .
+
+fo31:EventB-collation-glue-glue_chosenFlag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.3.5" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ChooseCollation_flag.bum" ;
+    ebcov:rodinElement "glue_chosenFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: machine state; claim: gluing invariant. The invariant is phase=chosen⇔chosenFlag=TRUE. The flag is not a second class."@en ;
+    rdfs:label "glue_chosenFlag"@en .
+
+fo31:EventB-collation-choose a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.3.5" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/xpath-functions#Collation> ;
+    ebcov:rodinComponent "ChooseCollation.bum" ;
+    ebcov:rodinElement "choose" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "collation∈Collation" ;
+    ebcov:guard "supported∈BOOL" ;
+    ebcov:guard "supported=TRUE" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#FunctionApplication; carrier: https://hiltonroscoe.com/ns/gufo/xpath-functions#Collation; class: FunctionApplication; claim: behavioral transition. Clause 5.3.5 selects a collation the implementation supports. The after-state chosen is not valued or failed, so the selection is its own development."@en ;
+    rdfs:label "choose"@en .
+
+fo31:EventB-collation-choose_explicit a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.3.5" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/xpath-functions#Collation> ;
+    ebcov:rodinComponent "ChooseCollation_flag.bum" ;
+    ebcov:rodinElement "choose_explicit" ;
+    ebcov:refines "choose" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "collation∈Collation" ;
+    ebcov:guard "supported∈BOOL" ;
+    ebcov:guard "supported=TRUE" ;
+    ebcov:guard "explicit∈BOOL" ;
+    ebcov:guard "explicit=TRUE" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "chosenFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#FunctionApplication; carrier: https://hiltonroscoe.com/ns/gufo/xpath-functions#Collation; class: FunctionApplication; claim: behavioral transition. The call supplies a collation argument and that collation is supported, so that collation is chosen."@en ;
+    rdfs:label "choose_explicit"@en .
+
+fo31:EventB-collation-choose_default a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.3.5" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/xpath-functions#Collation> ;
+    ebcov:rodinComponent "ChooseCollation_flag.bum" ;
+    ebcov:rodinElement "choose_default" ;
+    ebcov:refines "choose" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "collation∈Collation" ;
+    ebcov:guard "supported∈BOOL" ;
+    ebcov:guard "supported=TRUE" ;
+    ebcov:guard "explicit∈BOOL" ;
+    ebcov:guard "explicit=FALSE" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "chosenFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#FunctionApplication; carrier: https://hiltonroscoe.com/ns/gufo/xpath-functions#Collation; class: FunctionApplication; claim: behavioral transition. The call supplies no collation argument and the default collation is supported, so the default is chosen."@en ;
+    rdfs:label "choose_default"@en .
+
+fo31:EventB-cast-set-Sequence a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "19" ;
+    ebcov:clauseNumber "19.1" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/xdm#Sequence> ;
+    ebcov:rodinComponent "CastType.buc" ;
+    ebcov:rodinElement "Sequence" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Sequence; class: xdm:Sequence; claim: carrier set. The set is the operand sequence. It is imported from XDM and is not redeclared."@en ;
+    rdfs:label "Sequence carrier"@en .
+
+fo31:EventB-cast-set-Datatype a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "19" ;
+    ebcov:clauseNumber "19.1" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/xsddt#Datatype> ;
+    ebcov:rodinComponent "CastType.buc" ;
+    ebcov:rodinElement "Datatype" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#Datatype; class: xsddt:Datatype; claim: carrier set. The set is the target datatype. It is imported through the XPath and XDM spines and is not redeclared."@en ;
+    rdfs:label "Datatype carrier"@en .
+
+fo31:EventB-cast-set-Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "19" ;
+    ebcov:clauseNumber "19.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "CastType.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: machine state; claim: carrier set. Axiom phases partitions Phase into pending and typeError. The constants are machine state and not a gUFO class."@en ;
+    rdfs:label "Phase carrier"@en .
+
+fo31:EventB-cast-axiom-phases a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "19" ;
+    ebcov:clauseNumber "19.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "CastType.buc" ;
+    ebcov:rodinElement "phases" ;
+    ebcov:rationale "event: none; carrier: none; class: machine state; claim: phase partition. The axiom is partition(Phase,{pending},{typeError}). The members are machine state and not a gUFO class."@en ;
+    rdfs:label "phase partition"@en .
+
+fo31:EventB-cast-var-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "19" ;
+    ebcov:clauseNumber "19.1" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "CastTypeError.bum" ;
+    ebcov:rodinElement "phase" ;
+    ebcov:rationale "event: none; carrier: none; class: machine state; claim: phase variable. The variable records the phase. It is machine state and not a gUFO class."@en ;
+    rdfs:label "phase variable"@en .
+
+fo31:EventB-cast-flag-typeErrorFlag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "19" ;
+    ebcov:clauseNumber "19.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "CastTypeError_flag.bum" ;
+    ebcov:rodinElement "typeErrorFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: machine state; claim: flag typeErrorFlag. The variable is the concrete flag for one phase. It is machine state and not a gUFO class."@en ;
+    rdfs:label "typeErrorFlag"@en .
+
+fo31:EventB-cast-glue-glue_typeErrorFlag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "19" ;
+    ebcov:clauseNumber "19.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "CastTypeError_flag.bum" ;
+    ebcov:rodinElement "glue_typeErrorFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: machine state; claim: gluing invariant. The invariant is phase=typeError⇔typeErrorFlag=TRUE. The flag is not a second class."@en ;
+    rdfs:label "glue_typeErrorFlag"@en .
+
+fo31:EventB-cast-rejectCast a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "19" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/xsddt#Datatype> ;
+    ebcov:rodinComponent "CastTypeError.bum" ;
+    ebcov:rodinElement "rejectCast" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "source∈Sequence" ;
+    ebcov:guard "target∈Datatype" ;
+    ebcov:action "phase ≔ typeError" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#Cast; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#Datatype; class: Cast; claim: behavioral transition. Clause 19: a cast may end in a type error. The concrete events state the two conditions the edition enables. The empty optional operand is the XPath 3.1 cast-empty machine and is not restated."@en ;
+    rdfs:label "rejectCast"@en .
+
+fo31:EventB-cast-unsupported a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "19.1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/xsddt#Datatype> ;
+    ebcov:rodinComponent "CastTypeError_flag.bum" ;
+    ebcov:rodinElement "unsupported" ;
+    ebcov:refines "rejectCast" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "source∈Sequence" ;
+    ebcov:guard "target∈Datatype" ;
+    ebcov:guard "supported∈BOOL" ;
+    ebcov:guard "supported=FALSE" ;
+    ebcov:action "phase ≔ typeError" ;
+    ebcov:action "typeErrorFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#Cast; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#Datatype; class: Cast; claim: behavioral transition. Clause 19.1: a source and target pair the table does not support ends in a type error. The support test is the boolean parameter stated false."@en ;
+    rdfs:label "unsupported"@en .
+
+fo31:EventB-cast-empty_required a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "19" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/xdm#Sequence> ;
+    ebcov:rodinComponent "CastTypeError_flag.bum" ;
+    ebcov:rodinElement "empty_required" ;
+    ebcov:refines "rejectCast" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "source∈Sequence" ;
+    ebcov:guard "target∈Datatype" ;
+    ebcov:guard "empty∈BOOL" ;
+    ebcov:guard "optional∈BOOL" ;
+    ebcov:guard "empty=TRUE" ;
+    ebcov:guard "optional=FALSE" ;
+    ebcov:action "phase ≔ typeError" ;
+    ebcov:action "typeErrorFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#Cast; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Sequence; class: Cast; claim: behavioral transition. Clause 19: an empty operand whose target does not allow the empty sequence ends in a type error. This is not the empty optional case."@en ;
+    rdfs:label "empty_required"@en .
+
+fo31:EventB-not-set-Sequence a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.3.2" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/xdm#Sequence> ;
+    ebcov:rodinComponent "NotValue.buc" ;
+    ebcov:rodinElement "Sequence" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Sequence; class: xdm:Sequence; claim: carrier set. The set is the argument of fn:not. It is imported from XDM and is not redeclared."@en ;
+    rdfs:label "Sequence carrier"@en .
+
+fo31:EventB-not-set-Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.3.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "NotValue.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: machine state; claim: carrier set. Axiom phases partitions Phase into pending, notTrue, and notFalse. Those constants are machine state and not a gUFO class, and they are not the after-values of another boolean function."@en ;
+    rdfs:label "Phase carrier"@en .
+
+fo31:EventB-not-axiom-phases a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.3.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "NotValue.buc" ;
+    ebcov:rodinElement "phases" ;
+    ebcov:rationale "event: none; carrier: none; class: machine state; claim: phase partition. The axiom is partition(Phase,{pending},{notTrue},{notFalse}). The members are machine state and not a gUFO class."@en ;
+    rdfs:label "phase partition"@en .
+
+fo31:EventB-not-var-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.3.2" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "NotFlip.bum" ;
+    ebcov:rodinElement "phase" ;
+    ebcov:rationale "event: none; carrier: none; class: machine state; claim: phase variable. The variable records the phase. It is machine state and not a gUFO class."@en ;
+    rdfs:label "phase variable"@en .
+
+fo31:EventB-not-flag-notTrueFlag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.3.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "NotFlip_flag.bum" ;
+    ebcov:rodinElement "notTrueFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: machine state; claim: flag notTrueFlag. The variable is the concrete flag for one phase. It is machine state and not a gUFO class."@en ;
+    rdfs:label "notTrueFlag"@en .
+
+fo31:EventB-not-glue-glue_notTrueFlag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.3.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "NotFlip_flag.bum" ;
+    ebcov:rodinElement "glue_notTrueFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: machine state; claim: gluing invariant. The invariant is phase=notTrue⇔notTrueFlag=TRUE. The flag is not a second class."@en ;
+    rdfs:label "glue_notTrueFlag"@en .
+
+fo31:EventB-not-flip a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.3.2" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/xdm#Sequence> ;
+    ebcov:rodinComponent "NotFlip.bum" ;
+    ebcov:rodinElement "flip" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "arg∈Sequence" ;
+    ebcov:guard "ebv∈BOOL" ;
+    ebcov:action "phase:∈{notTrue,notFalse}" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#FunctionApplication; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Sequence; class: FunctionApplication; claim: behavioral transition. Clause 7.3.2: fn:not returns true or false from the effective boolean value of its argument. That value is the parameter ebv. Computing it is clause 7.3.1 and is not this event."@en ;
+    rdfs:label "flip"@en .
+
+fo31:EventB-not-not_from_false a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.3.2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/xdm#Sequence> ;
+    ebcov:rodinComponent "NotFlip_flag.bum" ;
+    ebcov:rodinElement "not_from_false" ;
+    ebcov:refines "flip" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "arg∈Sequence" ;
+    ebcov:guard "ebv∈BOOL" ;
+    ebcov:guard "ebv=FALSE" ;
+    ebcov:action "phase ≔ notTrue" ;
+    ebcov:action "notTrueFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#FunctionApplication; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Sequence; class: FunctionApplication; claim: behavioral transition. When the effective boolean value is false, fn:not returns true and the phase is notTrue."@en ;
+    rdfs:label "not_from_false"@en .
+
+fo31:EventB-not-not_from_true a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.3.2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/xdm#Sequence> ;
+    ebcov:rodinComponent "NotFlip_flag.bum" ;
+    ebcov:rodinElement "not_from_true" ;
+    ebcov:refines "flip" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "arg∈Sequence" ;
+    ebcov:guard "ebv∈BOOL" ;
+    ebcov:guard "ebv=TRUE" ;
+    ebcov:action "phase ≔ notFalse" ;
+    ebcov:action "notTrueFlag ≔ FALSE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#FunctionApplication; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Sequence; class: FunctionApplication; claim: behavioral transition. When the effective boolean value is true, fn:not returns false and the phase is notFalse."@en ;
+    rdfs:label "not_from_true"@en .
+
+fo31:EventB-empty-set-Sequence a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "14.1.1" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/xdm#Sequence> ;
+    ebcov:rodinComponent "EmptyTest.buc" ;
+    ebcov:rodinElement "Sequence" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Sequence; class: xdm:Sequence; claim: carrier set. The set is the argument of fn:empty. It is imported from XDM and is not redeclared."@en ;
+    rdfs:label "Sequence carrier"@en .
+
+fo31:EventB-empty-set-Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "14.1.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "EmptyTest.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: machine state; claim: carrier set. Axiom phases partitions Phase into pending, emptyTrue, and emptyFalse. Those constants are machine state and not a gUFO class."@en ;
+    rdfs:label "Phase carrier"@en .
+
+fo31:EventB-empty-axiom-phases a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "14.1.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "EmptyTest.buc" ;
+    ebcov:rodinElement "phases" ;
+    ebcov:rationale "event: none; carrier: none; class: machine state; claim: phase partition. The axiom is partition(Phase,{pending},{emptyTrue},{emptyFalse}). The members are machine state and not a gUFO class."@en ;
+    rdfs:label "phase partition"@en .
+
+fo31:EventB-empty-var-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "14.1.1" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "EmptyCheck.bum" ;
+    ebcov:rodinElement "phase" ;
+    ebcov:rationale "event: none; carrier: none; class: machine state; claim: phase variable. The variable records the phase. It is machine state and not a gUFO class."@en ;
+    rdfs:label "phase variable"@en .
+
+fo31:EventB-empty-flag-emptyTrueFlag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "14.1.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "EmptyCheck_flag.bum" ;
+    ebcov:rodinElement "emptyTrueFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: machine state; claim: flag emptyTrueFlag. The variable is the concrete flag for one phase. It is machine state and not a gUFO class."@en ;
+    rdfs:label "emptyTrueFlag"@en .
+
+fo31:EventB-empty-glue-glue_emptyTrueFlag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "14.1.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "EmptyCheck_flag.bum" ;
+    ebcov:rodinElement "glue_emptyTrueFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: machine state; claim: gluing invariant. The invariant is phase=emptyTrue⇔emptyTrueFlag=TRUE. The flag is not a second class."@en ;
+    rdfs:label "glue_emptyTrueFlag"@en .
+
+fo31:EventB-empty-checkEmpty a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "14.1.1" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/xdm#Sequence> ;
+    ebcov:rodinComponent "EmptyCheck.bum" ;
+    ebcov:rodinElement "checkEmpty" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "arg∈Sequence" ;
+    ebcov:guard "empty∈BOOL" ;
+    ebcov:action "phase:∈{emptyTrue,emptyFalse}" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#FunctionApplication; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Sequence; class: FunctionApplication; claim: behavioral transition. Clause 14.1.1: fn:empty returns one of two boolean results."@en ;
+    rdfs:label "checkEmpty"@en .
+
+fo31:EventB-empty-empty_yes a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "14.1.1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/xdm#Sequence> ;
+    ebcov:rodinComponent "EmptyCheck_flag.bum" ;
+    ebcov:rodinElement "empty_yes" ;
+    ebcov:refines "checkEmpty" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "arg∈Sequence" ;
+    ebcov:guard "empty∈BOOL" ;
+    ebcov:guard "empty=TRUE" ;
+    ebcov:action "phase ≔ emptyTrue" ;
+    ebcov:action "emptyTrueFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#FunctionApplication; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Sequence; class: FunctionApplication; claim: behavioral transition. The argument sequence is empty, so fn:empty returns true and the phase is emptyTrue."@en ;
+    rdfs:label "empty_yes"@en .
+
+fo31:EventB-empty-empty_no a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "14.1.1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/xdm#Sequence> ;
+    ebcov:rodinComponent "EmptyCheck_flag.bum" ;
+    ebcov:rodinElement "empty_no" ;
+    ebcov:refines "checkEmpty" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "arg∈Sequence" ;
+    ebcov:guard "empty∈BOOL" ;
+    ebcov:guard "empty=FALSE" ;
+    ebcov:action "phase ≔ emptyFalse" ;
+    ebcov:action "emptyTrueFlag ≔ FALSE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#FunctionApplication; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Sequence; class: FunctionApplication; claim: behavioral transition. The argument sequence is not empty, so fn:empty returns false and the phase is emptyFalse."@en ;
+    rdfs:label "empty_no"@en .
+
+fo31:EventB-exists-set-Sequence a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "14.1.2" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/xdm#Sequence> ;
+    ebcov:rodinComponent "ExistsTest.buc" ;
+    ebcov:rodinElement "Sequence" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Sequence; class: xdm:Sequence; claim: carrier set. The set is the argument of fn:exists. It is imported from XDM and is not redeclared."@en ;
+    rdfs:label "Sequence carrier"@en .
+
+fo31:EventB-exists-set-Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "14.1.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ExistsTest.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: machine state; claim: carrier set. Axiom phases partitions Phase into pending, existsTrue, and existsFalse. Those constants are machine state and not a gUFO class, and they are not the after-values of fn:empty."@en ;
+    rdfs:label "Phase carrier"@en .
+
+fo31:EventB-exists-axiom-phases a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "14.1.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ExistsTest.buc" ;
+    ebcov:rodinElement "phases" ;
+    ebcov:rationale "event: none; carrier: none; class: machine state; claim: phase partition. The axiom is partition(Phase,{pending},{existsTrue},{existsFalse}). The members are machine state and not a gUFO class."@en ;
+    rdfs:label "phase partition"@en .
+
+fo31:EventB-exists-var-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "14.1.2" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "ExistsCheck.bum" ;
+    ebcov:rodinElement "phase" ;
+    ebcov:rationale "event: none; carrier: none; class: machine state; claim: phase variable. The variable records the phase. It is machine state and not a gUFO class."@en ;
+    rdfs:label "phase variable"@en .
+
+fo31:EventB-exists-flag-existsTrueFlag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "14.1.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ExistsCheck_flag.bum" ;
+    ebcov:rodinElement "existsTrueFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: machine state; claim: flag existsTrueFlag. The variable is the concrete flag for one phase. It is machine state and not a gUFO class."@en ;
+    rdfs:label "existsTrueFlag"@en .
+
+fo31:EventB-exists-glue-glue_existsTrueFlag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "14.1.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ExistsCheck_flag.bum" ;
+    ebcov:rodinElement "glue_existsTrueFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: machine state; claim: gluing invariant. The invariant is phase=existsTrue⇔existsTrueFlag=TRUE. The flag is not a second class."@en ;
+    rdfs:label "glue_existsTrueFlag"@en .
+
+fo31:EventB-exists-checkExists a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "14.1.2" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/xdm#Sequence> ;
+    ebcov:rodinComponent "ExistsCheck.bum" ;
+    ebcov:rodinElement "checkExists" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "arg∈Sequence" ;
+    ebcov:guard "empty∈BOOL" ;
+    ebcov:action "phase:∈{existsTrue,existsFalse}" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#FunctionApplication; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Sequence; class: FunctionApplication; claim: behavioral transition. Clause 14.1.2: fn:exists returns one of two boolean results. The after-values are not those of fn:empty."@en ;
+    rdfs:label "checkExists"@en .
+
+fo31:EventB-exists-exists_yes a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "14.1.2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/xdm#Sequence> ;
+    ebcov:rodinComponent "ExistsCheck_flag.bum" ;
+    ebcov:rodinElement "exists_yes" ;
+    ebcov:refines "checkExists" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "arg∈Sequence" ;
+    ebcov:guard "empty∈BOOL" ;
+    ebcov:guard "empty=FALSE" ;
+    ebcov:action "phase ≔ existsTrue" ;
+    ebcov:action "existsTrueFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#FunctionApplication; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Sequence; class: FunctionApplication; claim: behavioral transition. The argument sequence is not empty, so fn:exists returns true and the phase is existsTrue."@en ;
+    rdfs:label "exists_yes"@en .
+
+fo31:EventB-exists-exists_no a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "14.1.2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/xdm#Sequence> ;
+    ebcov:rodinComponent "ExistsCheck_flag.bum" ;
+    ebcov:rodinElement "exists_no" ;
+    ebcov:refines "checkExists" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "arg∈Sequence" ;
+    ebcov:guard "empty∈BOOL" ;
+    ebcov:guard "empty=TRUE" ;
+    ebcov:action "phase ≔ existsFalse" ;
+    ebcov:action "existsTrueFlag ≔ FALSE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#FunctionApplication; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Sequence; class: FunctionApplication; claim: behavioral transition. The argument sequence is empty, so fn:exists returns false and the phase is existsFalse."@en ;
+    rdfs:label "exists_no"@en .
+
+fo31:EventB-bool-set-Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.2" ;
+    ebcov:clauseNumber "7.2.1" ;
+    ebcov:clauseNumber "7.2.2" ;
+    ebcov:clauseNumber "7.2.3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "BooleanCompare.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: machine state; claim: carrier set. Axiom phases partitions Phase into pending and comparedTrue. The constants are machine state and not a gUFO class. The boolean operands use the BOOL prelude."@en ;
+    rdfs:label "Phase carrier"@en .
+
+fo31:EventB-bool-axiom-phases a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.2" ;
+    ebcov:clauseNumber "7.2.1" ;
+    ebcov:clauseNumber "7.2.2" ;
+    ebcov:clauseNumber "7.2.3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "BooleanCompare.buc" ;
+    ebcov:rodinElement "phases" ;
+    ebcov:rationale "event: none; carrier: none; class: machine state; claim: phase partition. The axiom is partition(Phase,{pending},{comparedTrue}). The members are machine state and not a gUFO class."@en ;
+    rdfs:label "phase partition"@en .
+
+fo31:EventB-bool-var-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.2" ;
+    ebcov:clauseNumber "7.2.1" ;
+    ebcov:clauseNumber "7.2.2" ;
+    ebcov:clauseNumber "7.2.3" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "CompareBooleans.bum" ;
+    ebcov:rodinElement "phase" ;
+    ebcov:rationale "event: none; carrier: none; class: machine state; claim: phase variable. The variable records the phase. It is machine state and not a gUFO class."@en ;
+    rdfs:label "phase variable"@en .
+
+fo31:EventB-bool-flag-comparedFlag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.2" ;
+    ebcov:clauseNumber "7.2.1" ;
+    ebcov:clauseNumber "7.2.2" ;
+    ebcov:clauseNumber "7.2.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "CompareBooleans_flag.bum" ;
+    ebcov:rodinElement "comparedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: machine state; claim: flag comparedFlag. The variable is the concrete flag for one phase. It is machine state and not a gUFO class."@en ;
+    rdfs:label "comparedFlag"@en .
+
+fo31:EventB-bool-glue-glue_comparedFlag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.2" ;
+    ebcov:clauseNumber "7.2.1" ;
+    ebcov:clauseNumber "7.2.2" ;
+    ebcov:clauseNumber "7.2.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "CompareBooleans_flag.bum" ;
+    ebcov:rodinElement "glue_comparedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: machine state; claim: gluing invariant. The invariant is phase=comparedTrue⇔comparedFlag=TRUE. The flag is not a second class."@en ;
+    rdfs:label "glue_comparedFlag"@en .
+
+fo31:EventB-bool-compare a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.2" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "CompareBooleans.bum" ;
+    ebcov:rodinElement "compare" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "left∈BOOL" ;
+    ebcov:guard "right∈BOOL" ;
+    ebcov:action "phase ≔ comparedTrue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#FunctionApplication; carrier: none; class: FunctionApplication; claim: behavioral transition. Clauses 7.2 through 7.2.3: a boolean comparison may yield true. The concrete events are the three cases the edition states. A false result is not this event."@en ;
+    rdfs:label "compare"@en .
+
+fo31:EventB-bool-equal_same a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.2.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "CompareBooleans_flag.bum" ;
+    ebcov:rodinElement "equal_same" ;
+    ebcov:refines "compare" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "left∈BOOL" ;
+    ebcov:guard "right∈BOOL" ;
+    ebcov:guard "left=right" ;
+    ebcov:action "phase ≔ comparedTrue" ;
+    ebcov:action "comparedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#FunctionApplication; carrier: none; class: FunctionApplication; claim: behavioral transition. Clause 7.2.1: the two boolean values are the same element, so op:boolean-equal returns true. That is the equality the edition states for booleans."@en ;
+    rdfs:label "equal_same"@en .
+
+fo31:EventB-bool-less_than a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.2.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "CompareBooleans_flag.bum" ;
+    ebcov:rodinElement "less_than" ;
+    ebcov:refines "compare" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "left∈BOOL" ;
+    ebcov:guard "right∈BOOL" ;
+    ebcov:guard "left=FALSE" ;
+    ebcov:guard "right=TRUE" ;
+    ebcov:action "phase ≔ comparedTrue" ;
+    ebcov:action "comparedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#FunctionApplication; carrier: none; class: FunctionApplication; claim: behavioral transition. Clause 7.2.2: the first boolean is false and the second is true, so op:boolean-less-than returns true."@en ;
+    rdfs:label "less_than"@en .
+
+fo31:EventB-bool-greater_than a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.2.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "CompareBooleans_flag.bum" ;
+    ebcov:rodinElement "greater_than" ;
+    ebcov:refines "compare" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "left∈BOOL" ;
+    ebcov:guard "right∈BOOL" ;
+    ebcov:guard "left=TRUE" ;
+    ebcov:guard "right=FALSE" ;
+    ebcov:action "phase ≔ comparedTrue" ;
+    ebcov:action "comparedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#FunctionApplication; carrier: none; class: FunctionApplication; claim: behavioral transition. Clause 7.2.3: the first boolean is true and the second is false, so op:boolean-greater-than returns true."@en ;
+    rdfs:label "greater_than"@en .
+
+fo31:EventB-rec-promote a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.4" ;
+    ebcov:status "recorded" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/xsddt#Datatype> ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#FunctionApplication; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#Datatype; class: FunctionApplication; claim: numeric promotion, after the promoted value. EventBText rejects value ≔ promote(left): has unknown operator promote. The sentence is recorded. It is not a flag and it is not an action of a machine. Subtype substitution does not choose a different after-state of the call."@en ;
+    rdfs:label "numeric promotion"@en .
+
+fo31:EventB-rec-via-float a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#FunctionApplication; carrier: none; class: FunctionApplication; claim: promotion does not go via float. EventBText rejects it: not Event-B text at '¬' in ¬(viaFloat). The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "promotion avoids float"@en .
+
+fo31:EventB-rec-options a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#FunctionApplication; carrier: none; class: FunctionApplication; claim: unknown options removed. EventBText rejects it: not Event-B text at '∖' in kept ≔ options∖{extra}. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "ignore unknown options"@en .
+
+fo31:EventB-rec-option-meaning a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. The meaning of an implementation-defined option is not chosen by the edition, so there is no single after-state."@en ;
+    rdfs:label "implementation-defined options"@en .
+
+fo31:EventB-rec-conformance a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. The Unicode version and the choice between XML Schema 1.0 and 1.1 are implementation-defined, so there is no single after-state. Which host invokes a function is a classification of the host."@en ;
+    rdfs:label "implementation-defined conformance"@en .
+
+fo31:EventB-rec-identical a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.7.4" ;
+    ebcov:status "recorded" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/xdm#Sequence> ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#FunctionApplication; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Sequence; class: FunctionApplication; claim: pairwise identical results. EventBText rejects it: not Event-B text at '∀' in ∀item·item∈left⇒same(item). The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "identical results"@en .
+
+fo31:EventB-rec-ordering a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.7.4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Nondeterminism with respect to ordering, node identity, the fn:doc and fn:collection user option, and positive identity of function items is implementation-dependent, so there is no single after-state."@en ;
+    rdfs:label "implementation-dependent identity"@en .
+
+fo31:EventB-rec-never-returns a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#FunctionApplication; carrier: none; class: FunctionApplication; claim: fn:error does not return. EventBText rejects it: not Event-B text at '¬' in ¬(returned). The sentence is recorded. It is not a flag and it is not an action of a machine. The call is not given an event that fails every signature."@en ;
+    rdfs:label "fn:error never returns"@en .
+
+fo31:EventB-rec-error-detail a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. When fn:error omits the description or the error object, the edition leaves the value implementation-dependent, so there is no single after-state."@en ;
+    rdfs:label "omitted error detail"@en .
+
+fo31:EventB-rec-float-overflow a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. For xs:float and xs:double the edition lists several overflow and underflow options and does not choose, and limited-precision integer arithmetic is implementation-defined, so there is no single after-state. Decimal overflow is the decimal_overflow event."@en ;
+    rdfs:label "float overflow options"@en .
+
+fo31:EventB-rec-add a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#FunctionApplication; carrier: none; class: FunctionApplication; claim: numeric sum. EventBText rejects it: not Event-B text at '+' in sum ≔ left+right. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "op:numeric-add"@en .
+
+fo31:EventB-rec-sub a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#FunctionApplication; carrier: none; class: FunctionApplication; claim: numeric difference. EventBText rejects it: not Event-B text at '-' in diff ≔ left-right. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "op:numeric-subtract"@en .
+
+fo31:EventB-rec-mul a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#FunctionApplication; carrier: none; class: FunctionApplication; claim: numeric product. EventBText rejects it: not Event-B text at '*' in prod ≔ left*right. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "op:numeric-multiply"@en .
+
+fo31:EventB-rec-div a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2.4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#FunctionApplication; carrier: none; class: FunctionApplication; claim: numeric quotient. EventBText rejects it: not Event-B text at '/' in quot ≔ left/right. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "op:numeric-divide"@en .
+
+fo31:EventB-rec-idiv a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2.5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#FunctionApplication; carrier: none; class: FunctionApplication; claim: integer quotient. EventBText rejects result ≔ idiv(left↦right): has unknown operator idiv. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "op:numeric-integer-divide"@en .
+
+fo31:EventB-rec-mod a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2.6" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#FunctionApplication; carrier: none; class: FunctionApplication; claim: numeric remainder. EventBText rejects result ≔ mod(left↦right): has unknown operator mod. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "op:numeric-mod"@en .
+
+fo31:EventB-rec-uminus a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2.8" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#FunctionApplication; carrier: none; class: FunctionApplication; claim: numeric negation. EventBText rejects it: not Event-B text at '-' in result ≔ -arg. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "op:numeric-unary-minus"@en .
+
+fo31:EventB-rec-num-eq a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#FunctionApplication; carrier: none; class: FunctionApplication; claim: numeric equality. EventBText rejects result ≔ numericEqual(left↦right): has unknown operator numericEqual. Individual identity is not numeric equality. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "op:numeric-equal"@en .
+
+fo31:EventB-rec-num-lt a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#FunctionApplication; carrier: none; class: FunctionApplication; claim: numeric less-than. EventBText rejects result ≔ numericLess(left↦right): has unknown operator numericLess. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "op:numeric-less-than"@en .
+
+fo31:EventB-rec-num-gt a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#FunctionApplication; carrier: none; class: FunctionApplication; claim: numeric greater-than. EventBText rejects result ≔ numericGreater(left↦right): has unknown operator numericGreater. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "op:numeric-greater-than"@en .
+
+fo31:EventB-rec-concat a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/xdm#Sequence> ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#FunctionApplication; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Sequence; class: FunctionApplication; claim: string concatenation. EventBText rejects it: not Event-B text at '⌢' in result ≔ left⌢right. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "fn:concat"@en .
+
+fo31:EventB-rec-resolve a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#FunctionApplication; carrier: none; class: FunctionApplication; claim: resolved URI. EventBText rejects result ≔ resolve(left↦right): has unknown operator resolve. The sentence is recorded. It is not a flag and it is not an action of a machine. The XPath relative-URI machine is not restated."@en ;
+    rdfs:label "fn:resolve-uri"@en .
+
+fo31:EventB-rec-fn-true a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#FunctionApplication; carrier: none; class: FunctionApplication; claim: true constructor. EventBText rejects it: not Event-B text at '\"' in result ≔ xsBoolean(\"1\"). The edition defines fn:true as that constructor, so the result is not assigned the prelude constant. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "fn:true"@en .
+
+fo31:EventB-rec-fn-false a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#FunctionApplication; carrier: none; class: FunctionApplication; claim: false constructor. EventBText rejects it: not Event-B text at '\"' in result ≔ xsBoolean(\"0\"). The edition defines fn:false as that constructor, so the result is not assigned the prelude constant. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "fn:false"@en .
+
+fo31:EventB-rec-bool-ne a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.2.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#FunctionApplication; carrier: none; class: FunctionApplication; claim: boolean values differ, after false. EventBText rejects it: not Event-B text at '¬' in ¬(left=right). The sentence is recorded. It is not a flag and it is not an action of a machine. The true result is equal_same."@en ;
+    rdfs:label "op:boolean-equal false"@en .
+
+fo31:EventB-rec-ebv-zero a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.3.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/xdm#Sequence> ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#FunctionApplication; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Sequence; class: FunctionApplication; claim: zero-length effective boolean value. EventBText rejects it: not Event-B text at '0' in length=0. The sentence is recorded. It is not a flag and it is not an action of a machine. fn:not takes the value as a parameter and does not restate this rule."@en ;
+    rdfs:label "fn:boolean zero length"@en .
+
+fo31:EventB-rec-qname a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10.2.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#FunctionApplication; carrier: none; class: FunctionApplication; claim: QName equality. EventBText rejects it: not Event-B text at '∧' in same ≔ (nsLeft=nsRight)∧(localLeft=localRight). The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "op:QName-equal"@en .
+
+fo31:EventB-rec-deep a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "14.2.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/xdm#Sequence> ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#FunctionApplication; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Sequence; class: FunctionApplication; claim: pairwise deep equal. EventBText rejects it: not Event-B text at '∀' in ∀item·item∈left⇒same(item). The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "fn:deep-equal"@en .
+
+fo31:EventB-rec-map-get a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "17.1.6" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#FunctionApplication; carrier: none; class: FunctionApplication; claim: map entry. EventBText rejects result ≔ mapGet(left↦right): has unknown operator mapGet. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "map:get"@en .
+
+fo31:EventB-rec-array-get a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "17.3.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#FunctionApplication; carrier: none; class: FunctionApplication; claim: array member. EventBText rejects result ≔ arrayGet(left↦right): has unknown operator arrayGet. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "array:get"@en .
+
+fo31:EventB-rec-cast-value a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "19" ;
+    ebcov:clauseNumber "19.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/xsddt#Datatype> ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#Cast; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#Datatype; class: Cast; claim: converted value. EventBText rejects tv ≔ cast(sv): has unknown operator cast. The sentence is recorded. It is not a flag and it is not an action of a machine. The type-error outcomes are CastTypeError."@en ;
+    rdfs:label "cast conversion"@en .
+
+fo31:EventB-rec-cast-maybe a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "19.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/xsddt#Datatype> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#Datatype; class: Undetermined; claim: unresolved. A cast-table cell marked M may succeed or fail, so there is no single after-state. A cell marked N is the unsupported event."@en ;
+    rdfs:label "cast table maybe"@en .
+
+fo31:EventB-rec-cast-static a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "19" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. A literal cast may be reported as a static error, so the edition does not choose a single after-state. The XPath static-analysis machine is not restated."@en ;
+    rdfs:label "literal cast may be static"@en .
+
+fo31:EventB-rec-collation-set a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.3.5" ;
+    ebcov:status "recorded" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/xpath-functions#Collation> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath-functions#Collation; class: Undetermined; claim: unresolved. Which collation URIs an implementation supports is implementation-defined, so there is no single after-state. Given a support flag, the choice is ChooseCollation and the failure is collation_unsupported."@en ;
+    rdfs:label "supported collations"@en .
+
+fo31:EventB-rec-nan a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath-functions#FunctionApplication; carrier: none; class: FunctionApplication; claim: NaN operand, after NaN. EventBText rejects result ≔ NaN: uses undeclared NaN. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "NaN propagation"@en .

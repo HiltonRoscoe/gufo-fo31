@@ -1,0 +1,15 @@
+context NotValue
+
+sets
+  Sequence
+  Phase
+
+constants
+  pending
+  notTrue
+  notFalse
+
+axioms
+  @phases partition(Phase,{pending},{notTrue},{notFalse})
+
+end

@@ -1,0 +1,30 @@
+machine NotFlip
+
+sees NotValue
+
+variables
+  phase
+
+invariants
+  @phase_ty phase∈Phase
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+  end
+
+  event flip
+  any
+    arg
+    ebv
+  where
+    @g1 phase=pending
+    @g2 arg∈Sequence
+    @g3 ebv∈BOOL
+  then
+    @a1 phase:∈{notTrue,notFalse}
+  end
+
+end

@@ -1,0 +1,54 @@
+machine NotFlip_flag
+
+refines NotFlip
+
+sees NotValue
+
+variables
+  phase
+  notTrueFlag
+
+invariants
+  @phase_ty phase∈Phase
+  @notTrueFlag_ty notTrueFlag∈BOOL
+  @glue_notTrueFlag phase=notTrue⇔notTrueFlag=TRUE
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+    @a2 notTrueFlag ≔ FALSE
+  end
+
+  event not_from_false
+  refines flip
+  any
+    arg
+    ebv
+  where
+    @g1 phase=pending
+    @g2 arg∈Sequence
+    @g3 ebv∈BOOL
+    @g4 ebv=FALSE
+  then
+    @a1 phase ≔ notTrue
+    @a2 notTrueFlag ≔ TRUE
+  end
+
+  event not_from_true
+  refines flip
+  any
+    arg
+    ebv
+  where
+    @g1 phase=pending
+    @g2 arg∈Sequence
+    @g3 ebv∈BOOL
+    @g4 ebv=TRUE
+  then
+    @a1 phase ≔ notFalse
+    @a2 notTrueFlag ≔ FALSE
+  end
+
+end
