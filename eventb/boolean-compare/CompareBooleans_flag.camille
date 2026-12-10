@@ -1,0 +1,71 @@
+machine CompareBooleans_flag
+
+refines CompareBooleans
+
+sees BooleanCompare
+
+variables
+  phase
+  comparedFlag
+
+invariants
+  @phase_ty phase∈Phase
+  @comparedFlag_ty comparedFlag∈BOOL
+  @glue_comparedFlag phase=comparedTrue⇔comparedFlag=TRUE
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+    @a2 comparedFlag ≔ FALSE
+  end
+
+  event equal_same
+  refines compare
+  any
+    left
+    right
+  where
+    @g1 phase=pending
+    @g2 left∈BOOL
+    @g3 right∈BOOL
+    @g4 left=right
+  then
+    @a1 phase ≔ comparedTrue
+    @a2 comparedFlag ≔ TRUE
+  end
+
+  event less_than
+  refines compare
+  any
+    left
+    right
+  where
+    @g1 phase=pending
+    @g2 left∈BOOL
+    @g3 right∈BOOL
+    @g4 left=FALSE
+    @g5 right=TRUE
+  then
+    @a1 phase ≔ comparedTrue
+    @a2 comparedFlag ≔ TRUE
+  end
+
+  event greater_than
+  refines compare
+  any
+    left
+    right
+  where
+    @g1 phase=pending
+    @g2 left∈BOOL
+    @g3 right∈BOOL
+    @g4 left=TRUE
+    @g5 right=FALSE
+  then
+    @a1 phase ≔ comparedTrue
+    @a2 comparedFlag ≔ TRUE
+  end
+
+end

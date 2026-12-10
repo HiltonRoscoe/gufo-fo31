@@ -1,0 +1,54 @@
+machine ExistsCheck_flag
+
+refines ExistsCheck
+
+sees ExistsTest
+
+variables
+  phase
+  existsTrueFlag
+
+invariants
+  @phase_ty phase∈Phase
+  @existsTrueFlag_ty existsTrueFlag∈BOOL
+  @glue_existsTrueFlag phase=existsTrue⇔existsTrueFlag=TRUE
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+    @a2 existsTrueFlag ≔ FALSE
+  end
+
+  event exists_yes
+  refines checkExists
+  any
+    arg
+    empty
+  where
+    @g1 phase=pending
+    @g2 arg∈Sequence
+    @g3 empty∈BOOL
+    @g4 empty=FALSE
+  then
+    @a1 phase ≔ existsTrue
+    @a2 existsTrueFlag ≔ TRUE
+  end
+
+  event exists_no
+  refines checkExists
+  any
+    arg
+    empty
+  where
+    @g1 phase=pending
+    @g2 arg∈Sequence
+    @g3 empty∈BOOL
+    @g4 empty=TRUE
+  then
+    @a1 phase ≔ existsFalse
+    @a2 existsTrueFlag ≔ FALSE
+  end
+
+end

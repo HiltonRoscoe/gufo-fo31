@@ -1,0 +1,61 @@
+machine CastTypeError_flag
+
+refines CastTypeError
+
+sees CastType
+
+variables
+  phase
+  typeErrorFlag
+
+invariants
+  @phase_ty phase∈Phase
+  @typeErrorFlag_ty typeErrorFlag∈BOOL
+  @glue_typeErrorFlag phase=typeError⇔typeErrorFlag=TRUE
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+    @a2 typeErrorFlag ≔ FALSE
+  end
+
+  event unsupported
+  refines rejectCast
+  any
+    source
+    target
+    supported
+  where
+    @g1 phase=pending
+    @g2 source∈Sequence
+    @g3 target∈Datatype
+    @g4 supported∈BOOL
+    @g5 supported=FALSE
+  then
+    @a1 phase ≔ typeError
+    @a2 typeErrorFlag ≔ TRUE
+  end
+
+  event empty_required
+  refines rejectCast
+  any
+    source
+    target
+    empty
+    optional
+  where
+    @g1 phase=pending
+    @g2 source∈Sequence
+    @g3 target∈Datatype
+    @g4 empty∈BOOL
+    @g5 optional∈BOOL
+    @g6 empty=TRUE
+    @g7 optional=FALSE
+  then
+    @a1 phase ≔ typeError
+    @a2 typeErrorFlag ≔ TRUE
+  end
+
+end

@@ -1,0 +1,14 @@
+context CollationChoice
+
+sets
+  Collation
+  Phase
+
+constants
+  pending
+  chosen
+
+axioms
+  @phases partition(Phase,{pending},{chosen})
+
+end

@@ -1,0 +1,15 @@
+context EmptyTest
+
+sets
+  Sequence
+  Phase
+
+constants
+  pending
+  emptyTrue
+  emptyFalse
+
+axioms
+  @phases partition(Phase,{pending},{emptyTrue},{emptyFalse})
+
+end

@@ -1,0 +1,32 @@
+machine ApplySignature
+
+sees FunctionApply
+
+variables
+  phase
+
+invariants
+  @phase_ty phase∈Phase
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+  end
+
+  event apply
+  any
+    signature
+    argument
+    processor
+  where
+    @g1 phase=pending
+    @g2 signature∈Signature
+    @g3 argument∈Sequence
+    @g4 processor∈Processor
+  then
+    @a1 phase:∈{valued,failed}
+  end
+
+end

@@ -1,0 +1,30 @@
+machine CastTypeError
+
+sees CastType
+
+variables
+  phase
+
+invariants
+  @phase_ty phase∈Phase
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+  end
+
+  event rejectCast
+  any
+    source
+    target
+  where
+    @g1 phase=pending
+    @g2 source∈Sequence
+    @g3 target∈Datatype
+  then
+    @a1 phase ≔ typeError
+  end
+
+end

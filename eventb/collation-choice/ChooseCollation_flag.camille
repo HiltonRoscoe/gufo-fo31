@@ -1,0 +1,60 @@
+machine ChooseCollation_flag
+
+refines ChooseCollation
+
+sees CollationChoice
+
+variables
+  phase
+  chosenFlag
+
+invariants
+  @phase_ty phase∈Phase
+  @chosenFlag_ty chosenFlag∈BOOL
+  @glue_chosenFlag phase=chosen⇔chosenFlag=TRUE
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+    @a2 chosenFlag ≔ FALSE
+  end
+
+  event choose_explicit
+  refines choose
+  any
+    collation
+    supported
+    explicit
+  where
+    @g1 phase=pending
+    @g2 collation∈Collation
+    @g3 supported∈BOOL
+    @g4 supported=TRUE
+    @g5 explicit∈BOOL
+    @g6 explicit=TRUE
+  then
+    @a1 phase ≔ chosen
+    @a2 chosenFlag ≔ TRUE
+  end
+
+  event choose_default
+  refines choose
+  any
+    collation
+    supported
+    explicit
+  where
+    @g1 phase=pending
+    @g2 collation∈Collation
+    @g3 supported∈BOOL
+    @g4 supported=TRUE
+    @g5 explicit∈BOOL
+    @g6 explicit=FALSE
+  then
+    @a1 phase ≔ chosen
+    @a2 chosenFlag ≔ TRUE
+  end
+
+end
