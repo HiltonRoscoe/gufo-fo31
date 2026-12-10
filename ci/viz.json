@@ -1,0 +1,9 @@
+{
+  "title": "gufo-fo31",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "alignment": "alignment.ttl",
+    "library": "library.ttl",
+    "signatures": "signatures.ttl"
+  }
+}
